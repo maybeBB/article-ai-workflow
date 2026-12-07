@@ -8,5 +8,6 @@
 | `nine-steps-wf-map.svg` | 九步 ↔ WF1–5 挂载关系 |
 | `repo-slots.svg` | 目录角色与 `paper_project/` 槽位 |
 | `discipline-bans.svg` | 人机分工与全局禁区 |
+| `wf1-flow.png` … `wf5-flow.png` | 各子 WF 流程图（README 嵌入预览） |
 
 交互版九步图仍以 HTML 为准；PNG 仅作 GitHub README 预览。
