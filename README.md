@@ -1,7 +1,7 @@
 # 计算机专业论文写作工作流（workflow-first）
 
-本仓库是一套**可复用的 CS / 工科计算机论文写作工作流**，不是 Agent 产品，也不是网页 UI 产品。  
-中心在 [`workflows/`](workflows/)：九步总流程 + WF1–5。你用**自己的** Cursor / Claude Code / Codex / 其它智能体，读协议即可开跑。
+本仓库是一套**可复用的 CS / 工科计算机论文写作工作流** 
+中心在 [`workflows/`](workflows/)：九步总流程 + WF1–5。用**自己的** Cursor / Claude Code / Codex / 其它智能体，读协议即可开跑。
 
 ## 从这里开始（第一入口）
 
