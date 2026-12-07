@@ -18,6 +18,45 @@
 
 交互版（可缩放 / 主题切换）：[`workflows/diagrams/nine-steps-cs-paper.html`](workflows/diagrams/nine-steps-cs-paper.html)
 
+### 子工作流入口（WF1–WF5）
+
+<a id="sub-wf"></a>
+
+九步总览下的可单开入口；每条约四行说清「解决什么 / 输入 / 产出 / 验收」。细节以 `workflows/` 为准。
+
+**[WF1 写正文](workflows/WF1_文献综述轻量库内.md)** · 九步 **4**（综述叙事）/ **9**（引言润色） · [展开](AI论文工具总汇总.html#wf1)  
+解决：开题/组会综述，讲清领域（不强求会稿 English related work）。  
+输入：已入库 PDF/笔记 → 产出：`paper_project/outputs/wf1_lit_review/`  
+验收：仅用锁表材料；OpenAlex 抽检无假引。
+
+**[WF2 定主张与大纲](workflows/WF2_主张可核会稿.md)** · 九步 **3**（主张·大纲）· 验引见 **8** · [展开](AI论文工具总汇总.html#wf2)  
+解决：会议短文/严 related work——每条论断可回溯 DOI 或标 `[工程]`。  
+输入：文献锁表 + 人批准的主张清单 → 产出：`paper_project/outputs/wf2_claim_checked/`  
+验收：正文不越清单；存在性通过；关键句已人工蕴含。
+
+**[WF3 图表与结果 / 系统章 / 排版](workflows/WF3_工程系统论文.md)** · 九步 **4–7** · [展开](AI论文工具总汇总.html#wf3)  
+解决：系统/毕设实现章与仓库对齐；图表数字只来自实验日志。  
+输入：实验计划（结果位 `[待实测]`）+ 工程材料 → 产出：`paper_project/outputs/wf3_systems/`（及 latex）  
+验收：无编造数字；结果可回溯日志；系统主张可在代码/笔记核对。
+
+**[WF4 精读与证据综合](workflows/WF4_检索增强精读.md)** · 九步 **2**（必要时先于 **3**）· [展开](AI论文工具总汇总.html#wf4)  
+解决：多篇文献先问答定位原文，再落 related work / 对比段。  
+输入：建好的 PDF/笔记库（NotebookLM 或 PaperQA2）→ 产出：`paper_project/outputs/wf4_rag_synthesis/`  
+验收：段落可回链库内材料；无证据处不写。
+
+**[WF5 定稿 / 修订投稿](workflows/WF5_端到端投稿合并.md)** · 九步 **9**（合并后再跑 **8**）· [展开](AI论文工具总汇总.html#wf5)  
+解决：把可核主张 + 系统章合成接近投稿的合并稿。  
+输入：WF2 锁引 + WF3 系统 +（可选）WF1 润色 → 产出：`wf5_submission/` + `paper_project/latex/`  
+验收：无清单外文献/假数；存在性 + 人工蕴含完成；人终审可投。
+
+### 子工作流入口列表（WF1–WF5）
+
+- **[WF1 写正文](workflows/WF1_文献综述轻量库内.md)**（本页展开：[`#wf1`](AI论文工具总汇总.html#wf1)）；对应九步：主挂第 4 步写正文的综述叙事，并在第 9 步定稿时做引言润色。
+- **[WF2 定主张与大纲](workflows/WF2_主张可核会稿.md)**（本页展开：[`#wf2`](AI论文工具总汇总.html#wf2)）；对应九步：主挂第 3 步定主张·落大纲，并在第 8 步做双层验引补强。
+- **[WF3 图表与结果/系统章/排版](workflows/WF3_工程系统论文.md)**（本页展开：[`#wf3`](AI论文工具总汇总.html#wf3)）；对应九步：主挂第 4 步写正文的系统/实现章，并接到第 7 步排版；作图/表格纪律落在第 5/6 步。
+- **[WF4 精读与证据综合](workflows/WF4_检索增强精读.md)**（本页展开：[`#wf4`](AI论文工具总汇总.html#wf4)）；对应九步：主挂第 2 步精读·跨篇证据综合（证据不够时再前移到第 3 步先跑本流程）。
+- **[WF5 定稿/修订投稿](workflows/WF5_端到端投稿合并.md)**（本页展开：[`#wf5`](AI论文工具总汇总.html#wf5)）；对应九步：主挂第 9 步修订·合并·投稿，合并后必再跑第 8 步验存在性与蕴含。
+
 ## 一句话边界
 
 **可行**：换 Agent → 填 `paper_project/` → 按 WF 产出草稿。  

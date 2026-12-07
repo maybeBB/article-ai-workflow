@@ -128,6 +128,25 @@
     border-radius: 8px; padding: 8px 10px;
   }
 
+  .wf-overview {
+    display: grid; gap: 10px; margin: 0 0 18px;
+  }
+  .wf-overview article {
+    background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--accent2);
+    border-radius: 10px; padding: 12px 14px; box-shadow: 0 1px 2px rgba(0,0,0,.04);
+  }
+  .wf-overview h3 {
+    margin: 0 0 6px; font-size: 14.5px; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline;
+  }
+  .wf-overview h3 a { color: var(--accent2); text-decoration: none; }
+  .wf-overview h3 a:hover { text-decoration: underline; }
+  .wf-overview .map { font-size: 12.5px; color: var(--muted); font-weight: 500; }
+  .wf-overview p {
+    margin: 0; font-size: 13.5px; color: #374151; line-height: 1.55;
+  }
+  .wf-overview p + p { margin-top: 2px; }
+  .wf-overview .k { color: #0f766e; font-weight: 650; }
+
   details.wf-card {
     background: var(--card); border: 1px solid var(--line); border-radius: 12px; margin-bottom: 12px;
     box-shadow: 0 1px 3px rgba(0,0,0,.05); padding: 0 16px; scroll-margin-top: 60px;
@@ -251,6 +270,7 @@
     <li><a href="#stack">最小栈</a></li>
     <li><a href="workflows/diagrams/nine-steps-cs-paper.html">九步流程图</a></li>
     <li><a href="#nine">九步总表</a></li>
+    <li><a href="#sub-wf">子 WF 入口</a></li>
     <li><a href="#workflows">WF1–5</a></li>
     <li><a href="#s1">1</a></li>
     <li><a href="#s2">2</a></li>
@@ -330,6 +350,67 @@
     <a class="flow-entry-inline" href="workflows/WF0-九步总流程.md">打开总工作流 WF0（Markdown 主路径）</a>
     <a class="flow-entry-inline" href="workflows/diagrams/nine-steps-cs-paper.html" style="margin-left:8px;">查看可探索流程图 → 九步主路径 · 主推/可选 · WF 挂载</a>
     <p class="sub">主区按真实写作顺序 1→9。绿标=主推，灰标=可选，黄标=非 AI / 人工。行内「展开」为摘要；可照着做的完整 WF 见 <a href="#workflows">WF1–5 专区</a>（锚点 <code>#wf1</code>…<code>#wf5</code>）。</p>
+
+    <h3 id="sub-wf" style="margin-top:4px;">子工作流入口（WF1–WF5）</h3>
+    <div class="panel">
+      <h4>子工作流入口列表（WF1–WF5）</h4>
+      <ul>
+        <li><a href="workflows/WF1_文献综述轻量库内.md">WF1 写正文</a>（HTML：<a href="#wf1">#wf1</a>）；对应九步：主挂第 4 步写正文的综述叙事，并在第 9 步定稿时做引言润色。</li>
+        <li><a href="workflows/WF2_主张可核会稿.md">WF2 定主张与大纲</a>（HTML：<a href="#wf2">#wf2</a>）；对应九步：主挂第 3 步定主张·落大纲，并在第 8 步做双层验引补强。</li>
+        <li><a href="workflows/WF3_工程系统论文.md">WF3 图表与结果/系统章/排版</a>（HTML：<a href="#wf3">#wf3</a>）；对应九步：主挂第 4 步写正文的系统/实现章，并接到第 7 步排版；作图/表格纪律落在第 5/6 步。</li>
+        <li><a href="workflows/WF4_检索增强精读.md">WF4 精读与证据综合</a>（HTML：<a href="#wf4">#wf4</a>）；对应九步：主挂第 2 步精读·跨篇证据综合（证据不够时再前移到第 3 步先跑本流程）。</li>
+        <li><a href="workflows/WF5_端到端投稿合并.md">WF5 定稿/修订投稿</a>（HTML：<a href="#wf5">#wf5</a>）；对应九步：主挂第 9 步修订·合并·投稿，合并后必再跑第 8 步验存在性与蕴含。</li>
+      </ul>
+    </div>
+    <p class="sub">概览下可单开的协议入口；每条四行说清「解决什么 / 输入 / 产出 / 验收」。点标题进 Markdown；点「展开」跳本页专区。</p>
+    <div class="wf-overview">
+      <article>
+        <h3>
+          <a href="workflows/WF1_文献综述轻量库内.md">WF1 写正文</a>
+          <span class="map">九步 4（综述）/ 9（润色） · <a href="#wf1">展开</a></span>
+        </h3>
+        <p><span class="k">解决：</span>开题/组会综述，讲清领域（不强求会稿 English related work）。</p>
+        <p><span class="k">输入：</span>已入库 PDF/笔记 → <span class="k">产出：</span><code>paper_project/outputs/wf1_lit_review/</code></p>
+        <p><span class="k">验收：</span>仅用锁表材料；OpenAlex 抽检无假引。</p>
+      </article>
+      <article>
+        <h3>
+          <a href="workflows/WF2_主张可核会稿.md">WF2 定主张与大纲</a>
+          <span class="map">九步 3 · 验引见 8 · <a href="#wf2">展开</a></span>
+        </h3>
+        <p><span class="k">解决：</span>会议短文/严 related work——每条论断可回溯 DOI 或标 <code>[工程]</code>。</p>
+        <p><span class="k">输入：</span>文献锁表 + 人批准主张清单 → <span class="k">产出：</span><code>paper_project/outputs/wf2_claim_checked/</code></p>
+        <p><span class="k">验收：</span>正文不越清单；存在性通过；关键句已人工蕴含。</p>
+      </article>
+      <article>
+        <h3>
+          <a href="workflows/WF3_工程系统论文.md">WF3 图表与结果 / 系统章 / 排版</a>
+          <span class="map">九步 4–7 · <a href="#wf3">展开</a></span>
+        </h3>
+        <p><span class="k">解决：</span>系统/毕设实现章与仓库对齐；图表数字只来自实验日志。</p>
+        <p><span class="k">输入：</span>实验计划（结果位 <code>[待实测]</code>）+ 工程材料 → <span class="k">产出：</span><code>wf3_systems/</code>（及 latex）</p>
+        <p><span class="k">验收：</span>无编造数字；结果可回溯日志；系统主张可在代码/笔记核对。</p>
+      </article>
+      <article>
+        <h3>
+          <a href="workflows/WF4_检索增强精读.md">WF4 精读与证据综合</a>
+          <span class="map">九步 2（必要时先于 3）· <a href="#wf4">展开</a></span>
+        </h3>
+        <p><span class="k">解决：</span>多篇文献先问答定位原文，再落 related work / 对比段。</p>
+        <p><span class="k">输入：</span>建好的 PDF/笔记库 → <span class="k">产出：</span><code>paper_project/outputs/wf4_rag_synthesis/</code></p>
+        <p><span class="k">验收：</span>段落可回链库内材料；无证据处不写。</p>
+      </article>
+      <article>
+        <h3>
+          <a href="workflows/WF5_端到端投稿合并.md">WF5 定稿 / 修订投稿</a>
+          <span class="map">九步 9（合并后再跑 8）· <a href="#wf5">展开</a></span>
+        </h3>
+        <p><span class="k">解决：</span>把可核主张 + 系统章合成接近投稿的合并稿。</p>
+        <p><span class="k">输入：</span>WF2 锁引 + WF3 系统 +（可选）WF1 润色 → <span class="k">产出：</span><code>wf5_submission/</code> + <code>latex/</code></p>
+        <p><span class="k">验收：</span>无清单外文献/假数；存在性 + 人工蕴含完成；人终审可投。</p>
+      </article>
+    </div>
+
     <div class="wrap">
       <table>
         <thead>

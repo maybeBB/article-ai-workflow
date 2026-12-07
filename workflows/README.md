@@ -51,13 +51,15 @@
 
 ## 子 WF 一览
 
-| ID | 文件 | 本课题产出 |
+人读概览说明（解决什么 / 输入 / 产出 / 验收）：[`../README.md#子工作流入口wf1wf5`](../README.md#子工作流入口wf1wf5) · [`../AI论文工具总汇总.html#sub-wf`](../AI论文工具总汇总.html#sub-wf)
+
+| ID | 文件 | 一句话 | 本课题产出 |
 | --- | --- | --- |
-| WF1 | [WF1_文献综述轻量库内.md](WF1_文献综述轻量库内.md) | `paper_project/outputs/wf1_lit_review/` |
-| WF2 | [WF2_主张可核会稿.md](WF2_主张可核会稿.md) | `paper_project/outputs/wf2_claim_checked/` |
-| WF3 | [WF3_工程系统论文.md](WF3_工程系统论文.md) | `paper_project/outputs/wf3_systems/` |
-| WF4 | [WF4_检索增强精读.md](WF4_检索增强精读.md) | `paper_project/outputs/wf4_rag_synthesis/` |
-| WF5 | [WF5_端到端投稿合并.md](WF5_端到端投稿合并.md) | `paper_project/outputs/wf5_submission/` + `latex/` |
+| WF1 | [WF1_文献综述轻量库内.md](WF1_文献综述轻量库内.md) | 库内综述叙事；验收仅锁表材料 | `paper_project/outputs/wf1_lit_review/` |
+| WF2 | [WF2_主张可核会稿.md](WF2_主张可核会稿.md) | 主张清单 + 可核 related work | `paper_project/outputs/wf2_claim_checked/` |
+| WF3 | [WF3_工程系统论文.md](WF3_工程系统论文.md) | 系统章对齐工程；数字只来自日志 | `paper_project/outputs/wf3_systems/` |
+| WF4 | [WF4_检索增强精读.md](WF4_检索增强精读.md) | 先证据综合再落笔；可回链原文 | `paper_project/outputs/wf4_rag_synthesis/` |
+| WF5 | [WF5_端到端投稿合并.md](WF5_端到端投稿合并.md) | 合并 WF2+WF3(+WF1) 再验引定稿 | `paper_project/outputs/wf5_submission/` + `latex/` |
 
 ## 可选 / 非中心
 
