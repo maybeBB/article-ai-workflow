@@ -12,10 +12,18 @@
 给智能体的薄入口：[`AGENTS.md`](AGENTS.md)（内容以 `workflows/` 为准）。  
 可视化附录：[`AI论文工具总汇总.html`](AI论文工具总汇总.html)（导航用，细节链回 WF）。
 
+### 九步总览（预览）
+
+![计算机专业论文九步主路径总览](docs/images/nine-steps-overview.png)
+
+交互版（可缩放 / 主题切换）：[`workflows/diagrams/nine-steps-cs-paper.html`](workflows/diagrams/nine-steps-cs-paper.html)
+
 ## 一句话边界
 
 **可行**：换 Agent → 填 `paper_project/` → 按 WF 产出草稿。  
 **必须人做**：实验数字、引用**蕴含**、投稿终审。禁止编数 / 编文献；未测写 `[待实测]`。
+
+![人机分工与全局禁区](docs/images/discipline-bans.svg)
 
 ## 最短复用（6 步）
 
@@ -32,7 +40,11 @@
 5. 产出写入 `paper_project/outputs/`（勿把示范/试跑当协议）。  
 6. 投稿前：存在性抽检 + **人工蕴含**；可选 Overleaf 编译 `paper_project/latex/`。
 
+![目录角色与课题槽位](docs/images/repo-slots.svg)
+
 ## 九步 ↔ 子 WF（速查）
+
+![九步与子 WF 挂载关系](docs/images/nine-steps-wf-map.svg)
 
 | 九步 | 子 WF |
 | --- | --- |
@@ -65,6 +77,7 @@
 | **`workflows/`** | **中心：总 WF、子 WF、流程图** |
 | `templates/` → `paper_project/` | 课题槽位 |
 | `AGENTS.md` | 给任意智能体的薄入口 |
+| `docs/images/` | README 配图（九步预览 / 关系简图） |
 | `AI论文工具总汇总.html` | 人用可视化导航（链回 WF） |
 | `overleaf_infosample/` | LaTeX 结构样例（非课题事实） |
 | `optional/` | 可选执行器 / RAG 探针（**非主路径**） |
