@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 论文工具 · 精简版</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; background: #f6f7fb; color: #1f2330; line-height: 1.6; }
+  header { background: #312e81; color: #fff; padding: 32px 24px; }
+  header h1 { margin: 0 0 6px; font-size: 26px; }
+  header p { margin: 0; opacity: .9; font-size: 15px; }
+  main { max-width: 1200px; margin: 0 auto; padding: 24px; }
+  h2 { font-size: 19px; margin: 28px 0 6px; }
+  .sub { color: #6b7280; font-size: 13.5px; margin: 0 0 10px; }
+  .wrap { overflow-x: auto; background: #fff; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.05); margin-bottom: 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { padding: 9px 12px; border-bottom: 1px solid #e5e7eb; text-align: left; vertical-align: top; }
+  th { background: #f9fafb; font-weight: 600; color: #374151; white-space: nowrap; }
+  td.name { font-weight: 600; white-space: nowrap; }
+  td.url { font-size: 12.5px; word-break: break-all; min-width: 200px; }
+  td.url a { color: #4f46e5; text-decoration: none; }
+  td.url a:hover { text-decoration: underline; }
+  .star { color: #b45309; font-weight: 600; margin-top: 3px; white-space: nowrap; }
+  .star.na { color: #9ca3af; font-weight: 400; }
+  tr:last-child td { border-bottom: none; }
+  .free { color: #047857; font-weight: 600; }
+  .tag { display: inline-block; font-size: 11.5px; padding: 1px 8px; border-radius: 999px; background: #eef2ff; color: #3730a3; margin-right: 4px; }
+  footer { color: #6b7280; font-size: 13px; text-align: center; padding: 20px 0 36px; }
+</style>
+</head>
+<body>
+
+<div style="background:#fff7ed;border-bottom:1px solid #fed7aa;color:#9a3412;padding:10px 20px;font-size:13.5px;text-align:center;">
+  <b>归档页</b> · 工具清单表，非主路径。选工具请走
+  <a href="AI论文工具总汇总.html#nine" style="color:#0f766e;font-weight:600;">计算机专业 · 九步写论文</a>
+  （最小栈：arXiv+OpenAlex→Zotero→NotebookLM→Cursor→Overleaf）。
+</div>
+
+<header>
+  <h1>AI 论文工具 · 精简版</h1>
+  <p>每项只保留核心功能、费用、适合场景、不适合场景、项目地址和 GitHub 星数。价格和版本以官网与仓库为准，截至 2026-12-06；本轮补充了 OpenScholar、PaperQA2、Paper2Agent、ASReview 等。</p>
+</header>
+
+<main>
+
+  <h2>1. 文献与写作工具</h2>
+  <p class="sub">按“找文献 → 读文献 → 写与查 → 管理”的顺序排列。★ 为 GitHub 星数，通过 GitHub API 于 2026-12-03 查询；网站类工具没有星数。</p>
+  <div class="wrap">
+    <table>
+      <tr><th>工具</th><th>核心功能</th><th>费用</th><th>适合</th><th>不适合</th><th>项目地址</th></tr>
+      <tr>
+        <td class="name">Semantic Scholar</td>
+        <td>覆盖超过 2 亿篇论文，含 TLDR 摘要，可设提醒跟踪新论文</td>
+        <td class="free">免费（非营利机构 Ai2 运营）</td>
+        <td>快速检索、跟踪某个方向的新论文</td>
+        <td>不做综合、不写作</td>
+        <td class="url"><a href="https://www.semanticscholar.org" target="_blank">semanticscholar.org</a><div class="star na">无星数（网站）</div></td>
+      </tr>
+      <tr>
+        <td class="name">ResearchRabbit</td>
+        <td>以几篇种子论文生成引文图谱，发现关键词搜不到的相关文章</td>
+        <td>免费；RR+ 每月约 $10 起</td>
+        <td>从已知论文向外扩展</td>
+        <td>不做摘要和写作</td>
+        <td class="url"><a href="https://www.researchrabbit.ai" target="_blank">researchrabbit.ai</a><div class="star na">无星数（网站）</div></td>
+      </tr>
+      <tr>
+        <td class="name">Consensus</td>
+        <td>围绕是非题给出带引用的回答；Consensus Meter 显示研究结论的分布；可导出 BibTeX、RIS</td>
+        <td>免费版每月 10 条 Pro 消息、3 次深度综述；Pro 约 $12/月（年付）</td>
+        <td>快速判断一个问题有没有证据基础</td>
+        <td>综述级别的全面检索；文献库以英文为主</td>
+        <td class="url"><a href="https://consensus.app" target="_blank">consensus.app</a><div class="star na">无星数（网站）</div></td>
+      </tr>
+      <tr>
+        <td class="name">Elicit</td>
+        <td>覆盖约 1.38 亿篇论文；系统综述流程（PRISMA 2020）；数据提取表，每个单元格可看原文引述；付费版可导出 CSV、RIS、BIB</td>
+        <td>Basic 免费（检索不限次）；Pro 每月 $49，年付 $588，系统综述需 Pro</td>
+        <td>系统综述、批量提取同一组字段（样本量、方法、结果）</td>
+        <td>不是稿件编辑器，产出的是表格和报告</td>
+        <td class="url"><a href="https://elicit.com" target="_blank">elicit.com</a><div class="star na">无星数（网站）</div></td>
+      </tr>
+      <tr>
+        <td class="name">Scite</td>
+        <td>Smart Citations 把每条引用标为支持、反驳或提及；Reference Check 可上传稿件核查撤稿和矛盾结论</td>
+        <td>订阅制，有试用；浏览器扩展免费</td>
+        <td>判断一篇论文后来是否被支持或推翻；投稿前查参考文献</td>
+        <td>不负责阅读、整理和写作</td>
+        <td class="url"><a href="https://scite.ai" target="_blank">scite.ai</a><div class="star na">无星数（网站）</div></td>
+      </tr>
+      <tr>
+        <td class="name">NotebookLM（Gemini Notebook）</td>
+        <td>只根据你上传的资料回答，可跨多份文件综合；引用来源清楚</td>
+        <td class="free">免费（有额度）；Google AI 套餐可提高额度</td>
+        <td>精读一组固定 PDF，回答“作者怎么说”</td>
+        <td>不负责找新文献</td>
+        <td class="url"><a href="https://notebooklm.google.com" target="_blank">notebooklm.google.com</a><div class="star na">无星数（网站）</div></td>
+      </tr>
+      <tr>
+        <td class="name">SciSpace</td>
+        <td>逐篇讲解 PDF，包括公式和图表；有 AI Writer</td>
+        <td>Premium 约 $12/月（年付）；按积分使用，重度使用可能用完</td>
+        <td>读不懂的论文，逐段让它解释</td>
+        <td>额度有限，不适合大批量处理</td>
+        <td class="url"><a href="https://scispace.com" target="_blank">scispace.com</a><div class="star na">无星数（网站）</div></td>
+      </tr>
+      <tr>
+        <td class="name">Paperguide</td>
+        <td>Research Agent 跨源对话；Dual Review 双人盲筛；Reference Checker；MCP 接入 AI Writer；可写较长综述/章节</td>
+        <td>免费版每月 1,500 积分；Plus 每座约 $12</td>
+        <td>系统综述流程、长文档带引用写作</td>
+        <td>生成的引文与论断仍需逐条核对</td>
+        <td class="url"><a href="https://paperguide.ai" target="_blank">paperguide.ai</a><div class="star na">无星数（网站）</div></td>
+      </tr>
+      <tr>
+        <td class="name">Writefull</td>
+        <td>学术英语润色，支持 Word 和 Overleaf</td>
+        <td>有免费版，付费版另计</td>
+        <td>英文稿的语言修改，不改变内容</td>
+        <td>不做检索和结构设计</td>
+        <td class="url"><a href="https://www.writefull.com" target="_blank">writefull.com</a><div class="star na">无星数（网站）</div></td>
+      </tr>
+      <tr>
+        <td class="name">Paperpal</td>
+        <td>稿件润色，投稿前 30 多项检查，按期刊要求调整格式</td>
+        <td>免费版；Prime 约 $12/月（年付）起</td>
+        <td>投稿前的语言和格式检查</td>
+        <td>不负责检索文献</td>
+        <td class="url"><a href="https://paperpal.com" target="_blank">paperpal.com</a><div class="star na">无星数（网站）</div></td>
+      </tr>
+      <tr>
+        <td class="name">Trinka</td>
+        <td>语法校对；引用质量检查，可标出撤稿和掠夺性期刊的参考文献</td>
+        <td>有免费版，付费版另计</td>
+        <td>投稿前核查参考文献质量</td>
+        <td>不做检索和综合</td>
+        <td class="url"><a href="https://www.trinka.ai" target="_blank">trinka.ai</a><div class="star na">无星数（网站）</div></td>
+      </tr>
+      <tr>
+        <td class="name">Claude</td>
+        <td>综合长文档，适合一次性读入多篇论文或整篇草稿；有研究模式</td>
+        <td>Pro 约 $17–20/月</td>
+        <td>综合多篇论文、改写长段落</td>
+        <td>没有内置的学术数据库检索，引文需自己核实</td>
+        <td class="url"><a href="https://claude.ai" target="_blank">claude.ai</a><div class="star na">无星数（网站）</div></td>
+      </tr>
+      <tr>
+        <td class="name">Zotero</td>
+        <td>管理 PDF 和文献元数据，可在 Word、Overleaf 里插入引用</td>
+        <td class="free">免费开源；云存储超免费额度另付费</td>
+        <td>统一管理参考文献，是其他工具的基础</td>
+        <td>不负责检索和写作</td>
+        <td class="url"><a href="https://www.zotero.org" target="_blank">zotero.org</a><div class="star na">无星数（网站）</div></td>
+      </tr>
+      <tr>
+        <td class="name">Mendeley</td>
+        <td>PDF 管理与 Word 引用插件</td>
+        <td class="free">免费（含免费存储）</td>
+        <td>偏向 Word 用户的文献管理</td>
+        <td>功能与 Zotero 类似，插件生态较小</td>
+        <td class="url"><a href="https://www.mendeley.com" target="_blank">mendeley.com</a><div class="star na">无星数（网站）</div></td>
+      </tr>
+      <tr>
+        <td class="name">paper-search-mcp</td>
+        <td>同时搜索 arXiv、PubMed、OpenAlex、Crossref、Semantic Scholar 等；自动去重；优先下载开放获取 PDF；可在 AI 对话中直接调用</td>
+        <td class="free">开源（MIT），可选 API Key</td>
+        <td>在 AI 助手里直接搜文献、批量下 PDF</td>
+        <td>只负责检索和下载；可选的 Sci-Hub 通道有版权风险</td>
+        <td class="url"><a href="https://github.com/openags/paper-search-mcp" target="_blank">github.com/openags/paper-search-mcp</a><div class="star">★ 3,253</div></td>
+      </tr>
+      <tr>
+        <td class="name">OpenScholar</td>
+        <td>在约 4500 万 OA 论文上做检索增强综合；有支撑段落才插入引用；Nature 2026</td>
+        <td class="free">开源；可接自有模型</td>
+        <td>跨多篇文献的有据问答与综述草稿</td>
+        <td>依赖 OA 覆盖；关键论断仍需回原文</td>
+        <td class="url"><a href="https://github.com/AkariAsai/OpenScholar" target="_blank">github.com/AkariAsai/OpenScholar</a><div class="star">★ 1,700</div></td>
+      </tr>
+      <tr>
+        <td class="name">PaperQA2</td>
+        <td>FutureHouse agentic RAG：搜文献 → 收集证据 → 重排 → 带引用作答；支持表/图/公式</td>
+        <td class="free">开源；需 LLM API</td>
+        <td>本地论文库或检索式高精度文献问答</td>
+        <td>需自行配置模型与文献源</td>
+        <td class="url"><a href="https://github.com/Future-House/paper-qa" target="_blank">github.com/Future-House/paper-qa</a><div class="star">★ 9,740</div></td>
+      </tr>
+      <tr>
+        <td class="name">Paper2Agent</td>
+        <td>把论文+代码转成 MCP Agent，用自然语言调用原方法与工作流；工具对照原文结果锁定</td>
+        <td class="free">开源（MIT）</td>
+        <td>复现方法论文、当「虚拟通讯作者」提问</td>
+        <td>依赖配套代码仓库与可运行环境</td>
+        <td class="url"><a href="https://github.com/jmiao24/Paper2Agent" target="_blank">github.com/jmiao24/Paper2Agent</a><div class="star">★ 4,160</div></td>
+      </tr>
+      <tr>
+        <td class="name">ASReview</td>
+        <td>系统综述主动学习：根据你的纳入/排除标注优先排序题录</td>
+        <td class="free">开源</td>
+        <td>大批量 title/abstract 筛选提速</td>
+        <td>不能自动决定纳入；停止规则必须文档化</td>
+        <td class="url"><a href="https://github.com/asreview/asreview" target="_blank">github.com/asreview/asreview</a><div class="star">★ 1,083</div></td>
+      </tr>
+    </table>
+  </div>
+
+  <h2>2. 科研 Skill：按学科选</h2>
+  <p class="sub">Skill 主要用于 Claude Code、Codex 等 Agent 平台，需要先安装到对应的 skills 目录</p>
+  <div class="wrap">
+    <table>
+      <tr><th>Skill</th><th>适用学科</th><th>核心功能</th><th>适合场景</th><th>不适合场景</th><th>项目地址</th></tr>
+      <tr>
+        <td class="name">Academic Research Skills</td>
+        <td><span class="tag">各学科通用</span></td>
+        <td>Deep Research（文献综述、事实核查、PRISMA）；Academic Paper（大纲、写作、引用检查、修订、LaTeX）；7 视角模拟审稿；10 阶段流水线，每阶段需确认。命令包括 /ars-plan、/ars-lit-review、/ars-outline、/ars-citation-check、/ars-reviewer、/ars-revision-coach</td>
+        <td>从选题到投稿的全流程；投稿前模拟审稿；拿到审稿意见后整理修改计划</td>
+        <td>不要用 /ars-full 直接生成提交用的正文</td>
+        <td class="url"><a href="https://github.com/Imbad0202/academic-research-skills" target="_blank">github.com/Imbad0202/academic-research-skills</a><div class="star">★ 59,473</div></td>
+      </tr>
+      <tr>
+        <td class="name">Nature Skills</td>
+        <td><span class="tag">各学科通用</span></td>
+        <td>nature-reader（图文对应、公式保留的中英对照 Markdown）；nature-paper-card（01–16 节精读卡）；nature-reviewer（3 份互盲审稿报告）；nature-response（逐点回复、cover letter、标红稿）；nature-polishing、nature-figure</td>
+        <td>精读外文论文；Nature 风格英文投稿；返修回复</td>
+        <td>部分子技能仍是 Draft 或 Beta；Claude Code 需要自己写 wrapper</td>
+        <td class="url"><a href="https://github.com/Yuan1z0825/nature-skills" target="_blank">github.com/Yuan1z0825/nature-skills</a><div class="star">★ 55,974</div></td>
+      </tr>
+      <tr>
+        <td class="name">Supervisor Skills</td>
+        <td><span class="tag">各学科通用</span></td>
+        <td>pre-submission-reviewer 从宏观逻辑、写作、语法、LaTeX、图表五个维度审查，输出 CRITICAL / MAJOR / MINOR 清单；idea-evaluator 评估研究想法，给出推荐、修改或放弃三种结论</td>
+        <td>投稿前 3–5 天做外部审查；选题阶段评估想法</td>
+        <td>只给问题清单，不直接改稿；查新需要检索能力</td>
+        <td class="url"><a href="https://github.com/HKUSTDial/Supervisor-Skills" target="_blank">github.com/HKUSTDial/Supervisor-Skills</a><div class="star">★ 14,119</div></td>
+      </tr>
+      <tr>
+        <td class="name">PaperSpine</td>
+        <td><span class="tag">各学科通用</span></td>
+        <td>证据账本，记录每个结果对应的数据与引用；贡献优先，写作前先确认贡献；结果即验证，每个主要结果要支撑至少一条贡献；输出 LaTeX、PDF、Word</td>
+        <td>从素材构建期刊、会议或课程报告；改写已有论文并核对证据</td>
+        <td>流程较重，需要多轮确认；Web 工作台仅支持 Windows x64</td>
+        <td class="url"><a href="https://github.com/WUBING2023/PaperSpine" target="_blank">github.com/WUBING2023/PaperSpine</a><div class="star">★ 6,474</div></td>
+      </tr>
+      <tr>
+        <td class="name">Codex Claude Academic Skills</td>
+        <td><span class="tag">中文用户</span> 计算部分偏光电</td>
+        <td>office-academic-skill（PDF 转阅读报告，生成组会和答辩 PPT）；research-writing-skill（章节撰写、润色、审稿回复，不编造数据和 DOI）；scientific-toolkit-skill（MATLAB/Python 计算、统计、期刊级图表，DOI 转 BibTeX）</td>
+        <td>中文论文写作；组会汇报；用计算结果生成论文配图</td>
+        <td>计算部分偏光电信息工程，其他学科需要调整</td>
+        <td class="url"><a href="https://github.com/zLanqing/codex-claude-academic-skills" target="_blank">github.com/zLanqing/codex-claude-academic-skills</a><div class="star">★ 6,475</div></td>
+      </tr>
+      <tr>
+        <td class="name">Scientific Agent Skills</td>
+        <td><span class="tag">自然科学</span></td>
+        <td>177 个技能，其中 database-lookup 覆盖 80 个数据库，检索结果可复现；statistical-analysis 涵盖检验选择、假设检查、效应量、功效分析、APA 格式报告；experimental-design 涵盖随机化、区组、析因设计，避免伪重复</td>
+        <td>物理、化学、生物等实验数据的统计分析；实验开始前的设计和样本量规划</td>
+        <td>数值检查不能证明假设成立，统计结论需要研究者判断</td>
+        <td class="url"><a href="https://github.com/K-Dense-AI/scientific-agent-skills" target="_blank">github.com/K-Dense-AI/scientific-agent-skills</a><div class="star">★ 59,388</div></td>
+      </tr>
+      <tr>
+        <td class="name">AI Research Skills</td>
+        <td><span class="tag">人工智能</span></td>
+        <td>98 个技能，覆盖微调（Axolotl、LLaMA-Factory、Unsloth、PEFT）、后训练（TRL、GRPO、OpenRLHF）、分布式训练（DeepSpeed、FSDP）、评测（lm-evaluation-harness）、推理（vLLM、SGLang）、ML 论文 LaTeX 模板与引用验证</td>
+        <td>机器学习实验从搭建、训练到评测；ML 论文排版与引用核对</td>
+        <td>主要面向机器学习工程，非 AI 方向帮助有限</td>
+        <td class="url"><a href="https://github.com/Orchestra-Research/AI-research-SKILLs" target="_blank">github.com/Orchestra-Research/AI-research-SKILLs</a><div class="star">★ 14,990</div></td>
+      </tr>
+      <tr>
+        <td class="name">Auto Research in Sleep（ARIS）</td>
+        <td><span class="tag">人工智能</span></td>
+        <td>W1 找想法（8–12 个方向，查新，GPU 小规模验证）；W1.5 实现实验并跨模型审查代码；W2 自动审稿循环（最多 4 轮）；W3 写论文到 PDF；W4 返修；W5 换刊。审稿模型必须与执行模型属于不同系列</td>
+        <td>有 GPU 服务器的 AI/ML 课题，想让多个模型互相审查</td>
+        <td>需要 GPU 服务器、LaTeX 环境和多个模型 API，配置成本高</td>
+        <td class="url"><a href="https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep" target="_blank">github.com/wanshuiyin/Auto-claude-code-research-in-sleep</a><div class="star">★ 20,356</div></td>
+      </tr>
+      <tr>
+        <td class="name">medical-research-skills</td>
+        <td><span class="tag">医学 / 生物医学</span></td>
+        <td>550+ 技能，覆盖证据检索（PubMed 检索式、证据分级、批判性评价）、研究方案设计、样本量计算、R/Python 数据分析、SCI 稿件写作；技能上线前经 MedSkillAudit 审核</td>
+        <td>临床与基础医学课题的选题、检索、设计和写作</td>
+        <td>只适用于医学领域；按需安装，不建议整体安装</td>
+        <td class="url"><a href="https://github.com/aipoch/medical-research-skills" target="_blank">github.com/aipoch/medical-research-skills</a><div class="star">★ 2,104</div></td>
+      </tr>
+      <tr>
+        <td class="name">Codex Autoresearch</td>
+        <td><span class="tag">计算实验</span></td>
+        <td>固定指标循环：每次只改一处 → 运行验证命令取数 → 指标变好且守护检查通过则保留，否则回滚。每次实验都是 Git 提交；支持前台和后台运行；连续 3 次崩溃会停止</td>
+        <td>测试耗时、内存、模型 loss、包体积等可以用命令输出的指标</td>
+        <td>指标主观、基准测试很慢或噪声大时效果有限；需要干净的 Git 分支</td>
+        <td class="url"><a href="https://github.com/leo-lilinxiao/codex-autoresearch" target="_blank">github.com/leo-lilinxiao/codex-autoresearch</a><div class="star">★ 3,317</div>另一版本：<a href="https://github.com/TheGreenCedar/codex-autoresearch" target="_blank">github.com/TheGreenCedar/codex-autoresearch</a><div class="star">★ 841</div></td>
+      </tr>
+      <tr>
+        <td class="name">Superpowers</td>
+        <td><span class="tag">软件工程</span></td>
+        <td>brainstorming（先澄清需求）→ writing-plans（拆成 2–5 分钟的任务）→ test-driven-development（红-绿-重构）→ systematic-debugging（先找根因，再修复）→ verification-before-completion（确认真的修好才算完成）</td>
+        <td>科研代码、数据处理脚本、仿真程序的开发与调试</td>
+        <td>解决的是代码问题，不处理论文写作</td>
+        <td class="url"><a href="https://github.com/obra/superpowers" target="_blank">github.com/obra/superpowers</a><div class="star">★ 331,720</div></td>
+      </tr>
+    </table>
+  </div>
+
+  <h2>3. 写作表达类</h2>
+  <p class="sub">各工具目标不同，选一个主力即可；AI 文本检测类仅供研究参考</p>
+  <div class="wrap">
+    <table>
+      <tr><th>工具</th><th>核心功能</th><th>适合</th><th>不适合</th><th>项目地址</th></tr>
+      <tr>
+        <td class="name">academic-humanizer<br><span class="tag">学术版</span></td>
+        <td>去除 AI 套话和过长从句；把“显著”“最优”等过强的说法改为与证据一致的表述；保留数字、公式、引文和合理的学术对冲语；遇到缺证据的论断，用 [[EVIDENCE: …]] 占位，提醒补充</td>
+        <td>英文期刊稿、会议稿、rebuttal、基金申请书（NSF、NIH 格式）；中文版见 zkrun、sin0317</td>
+        <td>不是用来规避 AI 披露义务的；改后仍需逐句核对</td>
+        <td class="url"><a href="https://github.com/AIScientists-Dev/academic-humanizer" target="_blank">github.com/AIScientists-Dev/academic-humanizer</a><div class="star">★ 7,066</div></td>
+      </tr>
+      <tr>
+        <td class="name">Humanizer（blader）<br><span class="tag">通用版</span></td>
+        <td>依据 Wikipedia “AI 写作标志”指南，检查 26 类模式（如“不是 X 而是 Y”、三连排比、过度加粗），先标出痕迹，再重写，最后核对事实和数字</td>
+        <td>博客、报告、说明文档，以及需要自然语气的非学术文本</td>
+        <td>学术稿件中可能误改限定语和术语，建议改用学术版</td>
+        <td class="url"><a href="https://github.com/blader/humanizer" target="_blank">github.com/blader/humanizer</a><div class="star">★ 76,435</div></td>
+      </tr>
+      <tr>
+        <td class="name">Anti-defensive Writing<br><span class="tag">写作原则</span></td>
+        <td>删除不必要的免责声明和层层叠加的对冲；把“我们不声称……”改为正向界定研究范围；把真正的方法局限集中到方法或局限章节</td>
+        <td>摘要、引言、结论的改写；rebuttal 前自查；可以直接复制提示词给任何 AI 使用</td>
+        <td>有第三方评测认为部分规则可能掩盖真实局限，使用时要保留影响效度、伦理和可复现性的限定</td>
+        <td class="url"><a href="https://github.com/Kiterlin/anti-defensive-writing" target="_blank">github.com/Kiterlin/anti-defensive-writing</a><div class="star">★ 2,555</div>另一版本：<a href="https://github.com/Adkid-Zephyr/anti-defensive-writing-Skill" target="_blank">github.com/Adkid-Zephyr/anti-defensive-writing-Skill</a><div class="star">★ 7,736</div></td>
+      </tr>
+      <tr>
+        <td class="name">stop-slop<br><span class="tag">去 AI 味</span></td>
+        <td>以 Skill 文件的形式去除文本中的 AI 痕迹（仓库描述为“removing AI tells from prose”，具体规则请以仓库 README 为准）</td>
+        <td>快速清理通用文本的 AI 腔，直接放进 Agent 的 skills 目录即可使用</td>
+        <td>学术稿件改写后仍需核对数字、引文和限定语，不能直接替代人工校对</td>
+        <td class="url"><a href="https://github.com/hardikpandya/stop-slop" target="_blank">github.com/hardikpandya/stop-slop</a><div class="star">★ 19,402</div>（MIT 许可，最近更新 2026-03-17）</td>
+      </tr>
+      <tr>
+        <td class="name">writing-agent<br><span class="tag">写作助手（客户端）</span></td>
+        <td>开源多智能体对话写作助手，独立 Windows 客户端，无需 Claude Code。写作导演协调主笔、读者审校、去 AI 味等专家，从选题到成稿逐步确认；阶段确认、版本保存、中断恢复；内置 99 个模型接口预设（DeepSeek、智谱 GLM、MiniMax 等），可自定义接口；可选 Parallel 免费搜索和 Tavily 事实核查；支持排版导出</td>
+        <td>想要图形界面、从选题到成稿的对话式写作；自带模型 API 的用户</td>
+        <td>目前为公开 RC 测试版，部分能力仍在迁移；需要自己配置模型 API</td>
+        <td class="url"><a href="https://github.com/dongbeixiaohuo/writing-agent" target="_blank">github.com/dongbeixiaohuo/writing-agent</a><div class="star">★ 470</div>（MIT 许可，最近更新 2026-12-02）</td>
+      </tr>
+      <tr>
+        <td class="name">chatgpt-comparison-detection（HC3）<br><span class="tag">AI 文本检测</span></td>
+        <td>人类与 ChatGPT 对比语料库（HC3），附带用于区分 AI 生成文本与人工文本的检测器（Python）</td>
+        <td>研究 AI 文本检测、准备分类器训练数据；了解检测方法本身</td>
+        <td>不是写作工具，不能用来改稿；检测结果不能作为“是否使用 AI”的定论；最近更新为 2023-12-01，较旧；仓库未声明许可证</td>
+        <td class="url"><a href="https://github.com/Hello-SimpleAI/chatgpt-comparison-detection" target="_blank">github.com/Hello-SimpleAI/chatgpt-comparison-detection</a><div class="star">★ 1,519</div>（未声明许可证）</td>
+      </tr>
+    </table>
+  </div>
+
+</main>
+
+<footer>精简版（归档）· 正式入口 <a href="AI论文工具总汇总.html#nine">计算机专业 · 九步写论文</a> · 仅供参考</footer>
+
+</body>
+</html>

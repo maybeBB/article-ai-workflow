@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>工科 · 计算机 · 智能体 · 最小工作流</title>
+<style>
+  :root {
+    --bg: #f4f6f8; --card: #fff; --text: #1a2332; --muted: #5b6573; --line: #e2e8f0;
+    --accent: #0f766e; --accent2: #1d4ed8; --warn: #b45309;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "IBM Plex Sans", "PingFang SC", "Microsoft YaHei", sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+  header {
+    background:
+      radial-gradient(ellipse 80% 60% at 10% 0%, rgba(15,118,110,.35), transparent 55%),
+      radial-gradient(ellipse 70% 50% at 90% 20%, rgba(29,78,216,.25), transparent 50%),
+      linear-gradient(160deg, #0b1220 0%, #134e4a 55%, #0f172a 100%);
+    color: #fff; padding: 44px 24px 36px;
+  }
+  header h1 { margin: 0 0 8px; font-size: 28px; letter-spacing: -.02em; }
+  header p { margin: 0; max-width: 820px; opacity: .9; font-size: 15px; }
+  .badge { display: inline-block; margin-top: 14px; font-size: 12px; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2); }
+  main { max-width: 980px; margin: 0 auto; padding: 24px; }
+  h2 { font-size: 20px; margin: 28px 0 8px; scroll-margin-top: 16px; }
+  h3 { font-size: 16px; margin: 18px 0 8px; }
+  #发现, #写稿, #排版 { scroll-margin-top: 16px; }
+  .sub { color: var(--muted); font-size: 14px; margin: 0 0 14px; }
+  .panel { background: var(--card); border-radius: 12px; padding: 16px 18px; margin-bottom: 12px; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+  .flow { display: grid; gap: 10px; }
+  .step {
+    display: grid; grid-template-columns: 52px 1fr; gap: 12px; align-items: start;
+    background: var(--card); border-radius: 12px; padding: 14px 16px; box-shadow: 0 1px 2px rgba(0,0,0,.04);
+    border-left: 4px solid var(--accent);
+  }
+  .step .n { font-weight: 700; font-size: 22px; color: var(--accent); line-height: 1.1; }
+  .step h4 { margin: 0 0 4px; font-size: 15px; }
+  .step p { margin: 0; font-size: 14px; color: #334155; }
+  .step .tools { margin-top: 6px; font-size: 13px; color: var(--accent2); }
+  .wrap { overflow-x: auto; background: var(--card); border-radius: 12px; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { padding: 9px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  th { background: #f8fafc; color: #334155; white-space: nowrap; }
+  td.name { font-weight: 600; white-space: nowrap; }
+  .tag { display: inline-block; font-size: 11.5px; padding: 1px 8px; border-radius: 999px; background: #ccfbf1; color: #115e59; margin-right: 4px; }
+  .tag.b { background: #dbeafe; color: #1e40af; }
+  .tag.o { background: #ffedd5; color: #9a3412; }
+  .note { background: #fff7ed; border: 1px solid #fed7aa; color: #9a3412; padding: 12px 14px; border-radius: 10px; font-size: 14px; margin: 12px 0; }
+  .info { background: #ecfeff; border: 1px solid #a5f3fc; color: #155e75; padding: 12px 14px; border-radius: 10px; font-size: 14px; margin: 12px 0; }
+  ul.tight { margin: 6px 0 0; padding-left: 18px; font-size: 14px; }
+  ul.tight li { margin-bottom: 4px; }
+  a { color: var(--accent2); }
+  footer { color: var(--muted); font-size: 13px; text-align: center; padding: 20px 0 40px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 760px) { .two { grid-template-columns: 1fr; } .step { grid-template-columns: 40px 1fr; } }
+</style>
+</head>
+<body>
+
+<div style="background:#ecfeff;border-bottom:1px solid #a5f3fc;color:#155e75;padding:10px 20px;font-size:13.5px;text-align:center;">
+  专题附录 · 挂在九步的 <b>1–4 / 7</b>（发现到写稿、排版）。正式入口：<a href="AI论文工具总汇总.html#nine" style="color:#0f766e;font-weight:600;">计算机专业 · 九步写论文</a>
+  · 最小栈与 WF 正文已在总汇总页内嵌：arXiv+OpenAlex→Zotero→NotebookLM→Cursor→Overleaf。
+</div>
+
+<header>
+  <h1>工科 · 计算机 · 智能体</h1>
+  <p>面向 CS / 智能体 / 工科算法类课题的补充工作流说明：强调可复现实验日志、引用核实与 Agent 工具链，而不是医学式系统综述全家桶。主路径请走九步入口。</p>
+  <span class="badge">附录页 · 结论对齐 2026-12 · 主入口＝计算机专业总汇总（内嵌 WF）</span>
+</header>
+
+<main>
+
+  <div class="info">
+    <b>一句话选型（已对齐实测）：</b>日常用 <b>arXiv + OpenAlex → Zotero → NotebookLM → Cursor → Overleaf</b>；有 Key 时 PaperQA2 可并列精读；投稿前 <b>OpenAlex 存在性 + 人工蕴含</b>（存在性 ≠ 蕴含）；定稿 <b>WF5</b>。Agent 复现可加 Paper2Agent。
+  </div>
+
+  <h2 id="发现">1. 最小可用工作流（6 步）</h2>
+  <p class="sub">按一篇顶会/期刊短文的完整环设计；每步只保留 1–2 个主工具，避免工具膨胀。锚点 <code>#发现</code> 对应九步第 1 步深链。</p>
+  <div class="flow">
+    <div class="step" id="发现-摸清">
+      <div class="n">01</div>
+      <div>
+        <h4>摸清问题与 SOTA</h4>
+        <p>用英文研究问题在 Semantic Scholar / arXiv 搜；看 TLDR、引用量、最近 2 年会议（NeurIPS / ICML / ICLR / ACL / AAAI / CVPR 等）。不确定边界时用 Consensus 或 Scholar Labs 做「有没有人做过 X」快答。</p>
+        <div class="tools">主工具：Semantic Scholar · arXiv ·（可选）Consensus / Google Scholar Labs</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="n">02</div>
+      <div>
+        <h4>从种子论文扩图谱</h4>
+        <p>选 3–5 篇核心论文做种子，用 ResearchRabbit / Connected Papers / Litmaps 扩 related work；把 PDF 统一进 Zotero，标签按「方法 / 基线 / 评测 / 应用」分。</p>
+        <div class="tools">主工具：ResearchRabbit 或 Connected Papers · Zotero</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="n">03</div>
+      <div>
+        <h4>精读与跨篇综合（有据）</h4>
+        <p>对核心库做有据问答：本地 PaperQA2，或 NotebookLM（只答你上传的 PDF）。问「方法差异 / 评测协议 / 失败模式」，每条结论点开原文段落。智能体方向优先找带开源代码的论文，准备下一步复现。</p>
+        <div class="tools">主工具：PaperQA2（≈9.7k★）或 NotebookLM ·（可选）OpenScholar</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="n">04</div>
+      <div>
+        <h4>实验 → 可写进论文的日志</h4>
+        <p>在 Cursor / Claude Code 里做实验与消融；把配置、指标表、失败尝试写成「实验日志」（experimental log）。智能体课题尤其要记录：工具调用轨迹、MCP/技能版本、种子与温度、评测集切分。不要让模型事后「编结果」。</p>
+        <div class="tools">主工具：Cursor / Claude Code · 你的实验框架 ·（可选）AI Research Skills / ARIS</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="n">05</div>
+      <div>
+        <h4>LaTeX 成稿（会稿向）</h4>
+        <p>用会议模板 + 实验日志生成图表与章节。PaperOrchestra 路线：Outline → 作图 → 文献（web 搜候选 + <b>Semantic Scholar 验真</b> → BibTeX）→ 分节写作 → 模拟审稿迭代。Spark-to-Paper 思路：实验计划先于报告，主张随实测结果修订。</p>
+        <div class="tools">主工具：Overleaf / Papers AI · PaperOrchestra Skill（≈0.8k–7k★ 系）· Writefull（Overleaf 润色）</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="n">06</div>
+      <div>
+        <h4>投稿前双层核查</h4>
+        <p>① 每条参考文献在 Semantic Scholar / CrossRef / DBLP 能查到；② Related Work 与正文 claim 能在原文找到支撑句。可用 Scite、Antigravity Citation Checker，或按 PaperOrchestra 的「先验真再写入 .bib」纪律手工做。</p>
+        <div class="tools">主工具：Semantic Scholar / DBLP · Scite 或 Citation Checker · 人工抽检 DOI</div>
+      </div>
+    </div>
+  </div>
+
+  <h2>2. 智能体方向加料（强烈相关）</h2>
+  <div class="two">
+    <div class="panel">
+      <h3>复现别人的 Agent 论文</h3>
+      <ul class="tight">
+        <li><b>Paper2Agent</b>（Nature，≈4.2k★）：论文+代码 → MCP Agent，当「虚拟通讯作者」跑原工作流</li>
+        <li>适合：带官方 repo 的方法文、工具调用协议、benchmark 脚本</li>
+        <li>不适合：纯理论、无代码、或环境不可复现的论文</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>自己做 Agent 研究时</h3>
+      <ul class="tight">
+        <li>能力接入统一用 <b>MCP</b>（检索、Zotero、实验工具）</li>
+        <li>文献 MCP：paper-search-mcp（arXiv / S2 / OpenAlex…）或 academic-opencode 多库</li>
+        <li>写稿 Skill：PaperOrchestra / Spark-to-Paper 式「可组合 skill」，挂在 Cursor 上</li>
+        <li>端到端探索：PARNESS、ScholForge（SE 向）、AI-Scientist 系——当实验台，不当事后编造器</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>3. 工科 CS 推荐栈 vs 少用栈</h2>
+  <div class="wrap">
+    <table>
+      <tr><th>阶段</th><th>优先用</th><th>可选用</th><th>通常少用（原因）</th></tr>
+      <tr id="发现-表">
+        <td class="name">发现</td>
+        <td>Semantic Scholar、arXiv、DBLP</td>
+        <td>Consensus、Scholar Labs、Undermind、IEEE/ACM（学校库）</td>
+        <td>偏医学系统综述工具的「PRISMA 全家桶」——CS 短文 related work 不是 Cochrane 流程</td>
+      </tr>
+      <tr>
+        <td class="name">扩展</td>
+        <td>ResearchRabbit、Connected Papers</td>
+        <td>Litmaps</td>
+        <td>—</td>
+      </tr>
+      <tr>
+        <td class="name">精读综合</td>
+        <td>PaperQA2、NotebookLM</td>
+        <td>OpenScholar、SciSpace、Claude 长上下文</td>
+        <td>让通用聊天模型「随便给参考文献」</td>
+      </tr>
+      <tr>
+        <td class="name">筛选大批量</td>
+        <td>人工 + Zotero 标签</td>
+        <td>Elicit（真要做 survey 长文时）、ASReview</td>
+        <td>Rayyan 双人盲筛——除非你做正式 systematic survey</td>
+      </tr>
+      <tr id="写稿">
+        <td class="name">写作</td>
+        <td>LaTeX + Overleaf/Papers AI + Cursor</td>
+        <td>PaperOrchestra、Writefull、Paperpal</td>
+        <td>只产出 Word 综述初稿、无实验日志的「一键成稿」</td>
+      </tr>
+      <tr>
+        <td class="name">核查</td>
+        <td>Semantic Scholar 验引 + 人工 DOI</td>
+        <td>Scite、Antigravity Citation Checker</td>
+        <td>只靠模型说「引用没问题」</td>
+      </tr>
+      <tr>
+        <td class="name">复现 Agent</td>
+        <td>Paper2Agent + 官方 repo</td>
+        <td>官方 Docker / HuggingFace Space</td>
+        <td>无代码仓库硬「代理化」</td>
+      </tr>
+    </table>
+  </div>
+
+  <h2>4. 本方向重点工具速查</h2>
+  <div class="wrap">
+    <table>
+      <tr><th>工具</th><th>定位</th><th>为何适合 CS/Agent</th><th>地址</th></tr>
+      <tr>
+        <td class="name">Semantic Scholar</td>
+        <td>检索 + TLDR + API</td>
+        <td>CS 覆盖好；PaperOrchestra 用它验引存在性</td>
+        <td><a href="https://www.semanticscholar.org" target="_blank">semanticscholar.org</a></td>
+      </tr>
+      <tr>
+        <td class="name">PaperQA2</td>
+        <td>Agentic 文献 RAG</td>
+        <td>本地 PDF 库高精度问答；开源 ≈9.7k★</td>
+        <td><a href="https://github.com/Future-House/paper-qa" target="_blank">Future-House/paper-qa</a></td>
+      </tr>
+      <tr>
+        <td class="name">Paper2Agent</td>
+        <td>论文 → MCP Agent</td>
+        <td>智能体方向「方法可调用」；Nature 2026 ≈4.2k★</td>
+        <td><a href="https://github.com/jmiao24/Paper2Agent" target="_blank">jmiao24/Paper2Agent</a></td>
+      </tr>
+      <tr>
+        <td class="name">PaperOrchestra</td>
+        <td>多代理写 AI 会稿</td>
+        <td>面向 AI 会议材料→LaTeX；S2 验引；Skill 可挂 Cursor</td>
+        <td><a href="https://github.com/google-research/paper-orchestra" target="_blank">google-research/paper-orchestra</a> · <a href="https://github.com/Ar9av/PaperOrchestra" target="_blank">Ar9av Skill 版</a></td>
+      </tr>
+      <tr>
+        <td class="name">Spark-to-Paper</td>
+        <td>可组合研究 Skill</td>
+        <td>实验计划先于报告；主张随结果修订；引用有效率宣称很高</td>
+        <td><a href="https://arxiv.org/abs/2608.11924" target="_blank">arXiv:2608.11924</a></td>
+      </tr>
+      <tr>
+        <td class="name">paper-search-mcp</td>
+        <td>多源检索 MCP</td>
+        <td>在 Agent 对话里搜 arXiv/S2 等并下 OA PDF</td>
+        <td><a href="https://github.com/openags/paper-search-mcp" target="_blank">openags/paper-search-mcp</a></td>
+      </tr>
+      <tr id="排版">
+        <td class="name">Papers AI / Overleaf</td>
+        <td>研究工作区 / LaTeX</td>
+        <td>工科会稿主流格式；可接 Writefull</td>
+        <td>Digital Science Papers AI · overleaf.com</td>
+      </tr>
+      <tr>
+        <td class="name">PARNESS / ScholForge</td>
+        <td>端到端研究 harness</td>
+        <td>探索「声明式流水线 / SE 自主研究」；当实验平台</td>
+        <td><a href="https://arxiv.org/abs/2605.05258" target="_blank">PARNESS</a> · ScholForge（ASE 相关）</td>
+      </tr>
+    </table>
+  </div>
+
+  <h2>5. 三套现成组合</h2>
+  <div class="panel">
+    <h3><span class="tag">轻量</span> 课程作业 / 短文 related work</h3>
+    <p class="sub" style="margin:0">Semantic Scholar → 下 10–20 篇 PDF → NotebookLM 综合 → Cursor 写 LaTeX 段落 → 人工点开每条引用</p>
+  </div>
+  <div class="panel">
+    <h3><span class="tag b">标准</span> 硕博会稿（有实验）</h3>
+    <p class="sub" style="margin:0">S2 + ResearchRabbit → Zotero → PaperQA2 精读 → Cursor 实验并维护实验日志 → Overleaf 成稿（可挂 PaperOrchestra Skill）→ Scite/Citation Checker → 人工抽检</p>
+  </div>
+  <div class="panel">
+    <h3><span class="tag o">Agent 向</span> 做智能体 / 工具调用课题</h3>
+    <p class="sub" style="margin:0">paper-search-mcp 进对话 → Paper2Agent 复现竞品方法 → 自研 Agent（MCP 工具）→ 评测轨迹入库 → Spark-to-Paper / PaperOrchestra 纪律写稿（主张对齐实测）→ 双层引用审计</p>
+  </div>
+
+  <div class="note">
+    <b>工科注意：</b>会议审稿最在意「方法是否可复现、实验是否诚实、related work 是否漏了同期工作」。AI 适合加速检索、润色和画图迭代，不适合代替你跑实验或编造基线数字。披露按目标会议政策来。
+  </div>
+
+  <h2>6. 和九步入口的关系</h2>
+  <p class="sub">本页是 CS 专题附录，不是总入口。医学/社科的 PRISMA 全家桶仍有价值，但不是 CS 短文默认路径。</p>
+  <div class="panel">
+    <ul class="tight">
+      <li><a href="AI论文工具总汇总.html#nine">计算机专业九步（正式入口 · 内嵌 WF1–5）</a></li>
+      <li><a href="如何验证.html">如何验证（步 2/6/8）</a></li>
+      <li><a href="CS论文工具评测与推荐报告.md">2026-12 评测报告</a></li>
+      <li><a href="index.html">index.html（镜像入口）</a></li>
+    </ul>
+  </div>
+
+</main>
+
+<footer>面向工科 / 计算机 / 智能体的最小工作流 · 信息来自公开资料 · 以官网与仓库为准</footer>
+
+</body>
+</html>

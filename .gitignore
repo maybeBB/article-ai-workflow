@@ -1,0 +1,74 @@
+# 密钥与本地环境（切勿提交）
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+**/secrets/
+**/*credentials*
+**/*secret*
+
+# Node / 可选 Agent 工作台
+node_modules/
+**/node_modules/
+optional/agent-ui/agent-server/config.local.json
+package-lock.json
+**/package-lock.json
+
+# Python / 本地 venv（含 optional/paperqa2-probe/.venv）
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+.venv/
+venv/
+**/.venv/
+.env.venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# 工具缓存 / 日志 / 临时
+.cache/
+*.log
+.DS_Store
+Thumbs.db
+tmp/
+.tmp/
+
+# archify 生成缓存（稳定流程图在 workflows/diagrams/）
+.archify/
+
+# PaperQA / LLM 本地索引与缓存（可重建）
+**/.paperqa/
+**/.litellm_cache/
+**/pqa_*/
+
+# 编辑器
+.idea/
+.vscode/
+*.swp
+*~
+
+# LaTeX 中间文件与本机编译 PDF
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.out
+*.synctex.gz
+*.toc
+*.lof
+*.lot
+overleaf_infosample/**/*.pdf
+
+# 示范/试跑产出（协议在 workflows/；课题产出在 paper_project/）
+outputs/**
+!outputs/.gitkeep
+!outputs/README.md
+paper_project/outputs/**
+!paper_project/outputs/.keep.md

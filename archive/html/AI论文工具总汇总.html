@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 论文工具与 Skills 总汇总（归档）</title>
+<style>
+  :root {
+    --bg: #f6f7fb; --card: #fff; --text: #1f2330; --muted: #6b7280; --line: #e5e7eb; --accent: #0f766e;
+  }
+  .archive-bar {
+    background: #fff7ed; border-bottom: 1px solid #fed7aa; color: #9a3412;
+    padding: 12px 24px; font-size: 14px; text-align: center;
+  }
+  .archive-bar a { color: #0f766e; font-weight: 600; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+  header { background: linear-gradient(135deg, #0f172a, #312e81 55%, #7c3aed); color: #fff; padding: 52px 24px 44px; }
+  header h1 { margin: 0 0 10px; font-size: 32px; }
+  header p { margin: 0; opacity: .9; max-width: 900px; }
+  .stats { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+  .stat { background: rgba(255,255,255,.12); border-radius: 12px; padding: 12px 18px; min-width: 140px; }
+  .stat b { display: block; font-size: 24px; }
+  .stat span { font-size: 13px; opacity: .85; }
+
+  nav.toc { position: sticky; top: 0; z-index: 10; background: rgba(246,247,251,.96); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+  nav.toc ul { list-style: none; margin: 0 auto; padding: 10px 24px; max-width: 1140px; display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 14px; }
+  nav.toc a { color: var(--accent); text-decoration: none; padding: 4px 2px; }
+  nav.toc a:hover { text-decoration: underline; }
+
+  main { max-width: 1140px; margin: 0 auto; padding: 24px; }
+  section { margin-bottom: 44px; scroll-margin-top: 60px; }
+  h2 { font-size: 23px; margin: 0 0 6px; padding-top: 6px; }
+  h3 { font-size: 17px; margin: 22px 0 10px; }
+  .sub { color: var(--muted); margin: 0 0 16px; font-size: 14px; }
+  .note { background: #fff8e6; border: 1px solid #f7d98a; color: #7a5a00; padding: 12px 16px; border-radius: 10px; font-size: 14px; margin: 14px 0; }
+  .info { background: #eef2ff; border: 1px solid #c7d2fe; color: #312e81; padding: 12px 16px; border-radius: 10px; font-size: 14px; margin: 14px 0; }
+  .panel { background: var(--card); border-radius: 14px; padding: 20px 24px; box-shadow: 0 1px 3px rgba(0,0,0,.05); margin-bottom: 16px; }
+  .panel h4 { margin: 0 0 8px; font-size: 15px; }
+  .panel ul { margin: 0; padding-left: 20px; font-size: 14.5px; color: #374151; }
+  .panel li { margin-bottom: 5px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 800px) { .two { grid-template-columns: 1fr; } }
+
+  table { border-collapse: collapse; width: 100%; font-size: 14px; background: var(--card); border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,.05); }
+  th, td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  th { background: #f9fafb; font-size: 13px; color: #374151; font-weight: 600; white-space: nowrap; }
+  td.nw { white-space: nowrap; }
+  .wrap { overflow-x: auto; }
+  .tag { display: inline-block; font-size: 12px; padding: 1px 9px; border-radius: 999px; background: #eef2ff; color: #3730a3; margin: 1px 3px 1px 0; }
+  .tag.g { background: #ecfdf5; color: #065f46; }
+  .tag.o { background: #fff7ed; color: #9a3412; }
+  .tag.r { background: #fff1f2; color: #9f1239; }
+  .tag.gray { background: #f3f4f6; color: #374151; }
+
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; }
+  .filters button { border: 1px solid var(--line); background: #fff; padding: 6px 14px; border-radius: 999px; cursor: pointer; font-size: 13px; color: var(--text); }
+  .filters button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  .timeline { position: relative; padding-left: 22px; }
+  .timeline::before { content: ""; position: absolute; left: 6px; top: 6px; bottom: 6px; width: 2px; background: #c7d2fe; }
+  .tl { position: relative; background: var(--card); border-radius: 12px; padding: 12px 16px; margin-bottom: 12px; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+  .tl::before { content: ""; position: absolute; left: -21px; top: 18px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
+  .tl .date { font-size: 13px; color: var(--accent); font-weight: 600; }
+  .tl h4 { margin: 2px 0 4px; font-size: 15px; }
+  .tl p { margin: 0; font-size: 14px; color: #374151; }
+
+  .scen { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+  .scen-item { background: var(--card); border-radius: 12px; padding: 16px 18px; box-shadow: 0 1px 2px rgba(0,0,0,.04); border-top: 4px solid var(--c, var(--accent)); }
+  .scen-item h4 { margin: 0 0 6px; font-size: 15px; }
+  .scen-item .use { color: var(--accent); font-weight: 600; font-size: 14px; margin: 0 0 6px; }
+  .scen-item p { margin: 0; font-size: 14px; color: #374151; }
+
+  .vid-head { display: flex; flex-wrap: wrap; gap: 14px; align-items: baseline; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin: 12px 0; }
+  .kpi { background: var(--card); border-radius: 10px; padding: 12px 14px; text-align: center; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+  .kpi b { display: block; font-size: 20px; color: var(--accent); }
+  .kpi span { font-size: 12.5px; color: var(--muted); }
+
+  .links a { display: inline-block; margin: 4px 10px 4px 0; padding: 8px 14px; border-radius: 8px; background: var(--card); color: var(--accent); text-decoration: none; border: 1px solid var(--line); font-size: 14px; }
+  .links a:hover { border-color: var(--accent); }
+
+  footer { color: var(--muted); font-size: 13px; text-align: center; padding: 24px 0 40px; }
+</style>
+</head>
+<body>
+
+<div class="archive-bar">
+  <b>归档页</b> · 本页按「工具/Skill 分类」堆叠，已不再作为入口。
+  请从 <a href="index.html">九步写论文（index.html）</a> 进入：最小栈 → 九步主表 → 专题附录。
+</div>
+
+<header>
+  <h1>AI 论文工具与 Skills 总汇总</h1>
+  <p>归档清单：小红书视频、工具表、方法范式、Skill 对比等。日常选工具请走 <a href="index.html" style="color:#a5f3fc">九步入口</a>。方法摘录截至 2026-12-06；最小栈结论以 2026-12 实测报告为准。</p>
+  <div class="stats">
+    <div class="stat"><b>18</b><span>去重后的工具与 Skill 条目</span></div>
+    <div class="stat"><b>7</b><span>最新方法范式</span></div>
+    <div class="stat"><b>16+</b><span>2026 年动态时间线</span></div>
+    <div class="stat"><b>1</b><span>小红书视频（未能观看正文）</span></div>
+  </div>
+</header>
+
+<nav class="toc">
+  <ul>
+    <li><a href="#video">一、小红书视频</a></li>
+    <li><a href="#tools">二、AI 论文工具</a></li>
+    <li><a href="#methods">三、最新方法</a></li>
+    <li><a href="#timeline">四、2026 动态</a></li>
+    <li><a href="#skills">五、Skill 总表</a></li>
+    <li><a href="#scenario">六、选择指南</a></li>
+    <li><a href="#notes">七、注意事项</a></li>
+    <li><a href="#links">八、详细页面</a></li>
+  </ul>
+</nav>
+
+<main>
+
+  <!-- 一、小红书 -->
+  <section id="video">
+    <h2>一、小红书视频：5 分钟将 Origin 接入 Codex</h2>
+    <p class="sub">来源：用户提供的小红书链接。浏览器打开后弹出登录框，播放器停在 00:00，视频画面和口播没有取到，以下内容来自页面文字与前 10 条评论。</p>
+
+    <div class="kpis">
+      <div class="kpi"><b>约 15.5 分钟</b><span>视频时长（932 秒）</span></div>
+      <div class="kpi"><b>3461</b><span>点赞</span></div>
+      <div class="kpi"><b>5053</b><span>收藏</span></div>
+      <div class="kpi"><b>354</b><span>评论</span></div>
+    </div>
+
+    <div class="two">
+      <div class="panel">
+        <h4>笔记信息</h4>
+        <ul>
+          <li><b>标题</b>：5 分钟将 Origin 接入 Codex，实现绘图自由</li>
+          <li><b>作者</b>：爱研究的杨师兄</li>
+          <li><b>正文</b>：5 分钟完成 Origin 接入 Codex 的实操，面向硕博科研绘图，告别反复改图</li>
+          <li><b>标签</b>：#Origin绘图 #Codex #科研绘图 #硕博科研 #SCI绘图</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h4>大致内容（基于标题、简介和评论推断）</h4>
+        <ul>
+          <li>这是一条科研绘图教程，目标是让 Codex 这类编程代理协助完成 Origin 绘图流程</li>
+          <li>Origin 很可能指科研绘图软件 OriginLab，具体步骤需要看视频确认</li>
+          <li>评论区的主要诉求是现成的 skill 或提示词模板</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h4>前 10 条热门评论概要</h4>
+      <ul>
+        <li>RYU22 质疑：直接指令 Codex 操作软件就行，为什么还要接入？（5 赞）</li>
+        <li>Vodka 请求：将视频中的画图方式总结为一段 prompt</li>
+        <li>多位用户（。、iftameme、Zealon、枫溪、JiChangWook、Estel、Gypsum🥑、我系馒头公主呀）：大多在求 skill，其中有人表示已三连</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 二、工具 -->
+  <section id="tools">
+    <h2>二、AI 论文工具（按用途分类）</h2>
+    <p class="sub">根据公开网页搜索整理，主要来自厂商官网和第三方评测。价格与功能变化较快，使用前请到官网确认。</p>
+    <div class="wrap">
+      <table>
+        <thead><tr><th>类别</th><th>工具</th><th>定位与特点</th><th>价格/免费情况（以官网为准）</th></tr></thead>
+        <tbody>
+          <tr><td rowspan="4" class="nw">文献检索与发现</td><td>Semantic Scholar</td><td>免费，覆盖广，含 TLDR 摘要</td><td>免费</td></tr>
+          <tr><td>ResearchRabbit / Litmaps</td><td>种子论文引文图谱；Litmaps 带时间线与主题监控</td><td>有免费版；进阶功能付费</td></tr>
+          <tr><td>Consensus</td><td>是非问题 + Consensus Meter；2026-09 起引用可定位原文句，含 Research Agent</td><td>有免费额度，Pro 每月约 $12（按年）</td></tr>
+          <tr><td>Google Scholar Labs / Undermind</td><td>实验性多角度学术问答；迭代深度检索</td><td>Scholar Labs 需 Google 账号；Undermind 按官网</td></tr>
+          <tr><td rowspan="3" class="nw">系统综述与筛选</td><td>Elicit</td><td>筛选、数据提取、系统综述（PRISMA 2020）；Research Agent / Routines</td><td>免费 Basic，Pro 每月 $49 起</td></tr>
+          <tr><td>Paperguide</td><td>Research Agent、Dual Review 双人盲筛、Reference Checker、MCP Writer</td><td>有免费试用或免费版</td></tr>
+          <tr><td>ASReview / Rayyan</td><td>主动学习优先排序（开源）；协作筛选与去重</td><td>ASReview 开源；Rayyan 有免费/付费</td></tr>
+          <tr><td rowspan="3" class="nw">阅读 / RAG 综合</td><td>NotebookLM / SciSpace / Claude</td><td>上传库问答；逐篇讲解；长文档综合</td><td>按各家定价</td></tr>
+          <tr><td>OpenScholar / PaperQA2</td><td>大规模 OA 检索增强综合；本地/检索式 agentic RAG（≈1.7k / 9.7k★）</td><td>开源；需自备模型或 API</td></tr>
+          <tr><td>ScholarRAG（SoftwareX）</td><td>OpenAlex 筛选 + 仅库内起草 + claim 级核对</td><td>开源可自托管</td></tr>
+          <tr><td rowspan="2" class="nw">引用核查</td><td>Scite / Antigravity Citation Checker</td><td>Smart Citations；存在性 + 论断蕴含双层审计</td><td>Scite 订阅；Antigravity 为科研工作台功能</td></tr>
+          <tr><td>BibAgent / CiteAudit / Trinka</td><td>Agent 式错引检测与评测基准；撤稿与掠夺性期刊提示</td><td>研究原型 / 付费工具</td></tr>
+          <tr><td rowspan="2" class="nw">写作与润色</td><td>Paperpal / Writefull</td><td>稿件润色与投稿前检查；学术英语润色</td><td>Paperpal Prime 每月约 $12（按年）起；Writefull 有免费版</td></tr>
+          <tr><td>Jenni AI / Grammarly / Thesify</td><td>有来源依据的写作补全；成稿校对；投稿前反馈</td><td>按各家定价</td></tr>
+          <tr><td class="nw">论文→Agent</td><td>Paper2Agent</td><td>论文+代码转为 MCP Agent，可自然语言调用原方法（Nature 2026，≈4.2k★）</td><td>开源 MIT</td></tr>
+          <tr><td rowspan="2" class="nw">文献管理</td><td>Zotero</td><td>免费开源，可配合 AI 插件使用</td><td>免费，存储可选付费</td></tr>
+          <tr><td>Mendeley / Obsidian</td><td>Mendeley 免费，适合 Word；Obsidian 本地 Markdown 笔记</td><td>免费，同步等功能可选付费</td></tr>
+          <tr><td class="nw">学术检索与下载（MCP）</td><td>paper-search-mcp</td><td>多源检索 + 开放获取 PDF 下载，为 AI 助手接入文献能力</td><td>开源 MIT</td></tr>
+          <tr><td class="nw">综合科研工作台</td><td>Claude Science / Papers AI / SciX / CITAE / PARNESS</td><td>科研工作台、Overleaf 研究区、定量助手、可验证 RAG、声明式端到端研究 harness</td><td>按各家政策 / 开源</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>选工具时先看什么</h3>
+    <div class="two">
+      <div class="panel">
+        <h4>出处与可追溯性</h4>
+        <ul><li>AI 生成的每条论断，能否点进去看到原文？语言模型可能说出来源里没有的内容。</li></ul>
+      </div>
+      <div class="panel">
+        <h4>检索覆盖面</h4>
+        <ul><li>检索哪些数据库？读的是全文还是只读摘要？</li></ul>
+      </div>
+      <div class="panel">
+        <h4>导出与格式</h4>
+        <ul><li>能否导出 BibTeX、RIS、CSV，保证参考文献和笔记可以迁移。</li></ul>
+      </div>
+      <div class="panel">
+        <h4>收费方式</h4>
+        <ul><li>免费、免费增值还是订阅；AI 功能通常有用量限制。</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 三、最新方法 -->
+  <section id="methods">
+    <h2>三、最新方法范式（2025 末–2026）</h2>
+    <p class="sub">重点从「有哪些工具」转向「工作流怎么设计」。学术 AI 正从聊天润色转向可追溯、可核查、可编排的代理式流程。</p>
+    <div class="wrap">
+      <table>
+        <thead><tr><th>范式</th><th>代表</th><th>核心做法</th><th>写论文时怎么用</th></tr></thead>
+        <tbody>
+          <tr><td>论文即 Agent（MCP）</td><td>Paper2Agent</td><td>论文+代码 → MCP Server；工具对照原文结果测试锁定</td><td>复现与「问虚拟通讯作者」</td></tr>
+          <tr><td>检索增强文献综合</td><td>OpenScholar、PaperQA2</td><td>先检索再综合；有支撑段落才插入引用</td><td>跨多篇综述问答，降低幻觉</td></tr>
+          <tr><td>主张级可验证写作</td><td>ScholarRAG、CiteAudit</td><td>每条 claim 对照被引原文做蕴含判定</td><td>从「带引用的流畅文」到「逐条可核」</td></tr>
+          <tr><td>双层引用审计</td><td>Antigravity Citation Checker</td><td>① 文献是否存在 ② 论断是否被支撑</td><td>投稿前批量抓幻觉引用与错引</td></tr>
+          <tr><td>强制人机检查点 SLR</td><td>CoSLR、Paperguide Dual Review</td><td>规划/筛选/综合均需人工确认；双人盲筛</td><td>对齐 PRISMA；好用≠自动可信</td></tr>
+          <tr><td>主动学习筛选</td><td>ASReview、Rayyan</td><td>用标注训练排序，优先相关条目</td><td>大题录提速；纳入决定仍由人做</td></tr>
+          <tr><td>声明式科研流水线</td><td>PARNESS、FutureHouse 分层</td><td>YAML/DAG 编排；全文+代码索引；跨轮知识</td><td>从单次问答到可复用研究代理</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 四、时间线 -->
+  <section id="timeline">
+    <h2>四、2026 年动态时间线</h2>
+    <p class="sub">按时间整理；本轮（2026-12-06）补充了方法与开源项目节点</p>
+    <div class="timeline">
+      <div class="tl"><div class="date">2026-02</div><h4>OpenScholar（Nature）</h4><p>4500 万 OA 论文上的检索增强综合；ScholarQABench；开源约 1.7k★。</p></div>
+      <div class="tl"><div class="date">2026-06-30</div><h4>Claude Science（Anthropic）</h4><p>面向科研人员的 AI 工作台，测试版。支持文献分析、可复现图表与稿件。</p></div>
+      <div class="tl"><div class="date">2026-08</div><h4>PaperQA2 v2026.08</h4><p>FutureHouse agentic RAG：支持表格/图/公式/多语言；Docling 与 nemotron-parse 阅读器（≈9.7k★）。</p></div>
+      <div class="tl"><div class="date">2026-08-04</div><h4>Digital Science Papers AI</h4><p>Overleaf 团队：Word、Markdown、Typst、LaTeX 和 Jupyter 研究工作区。</p></div>
+      <div class="tl"><div class="date">2026-09</div><h4>Paper2Agent（Nature）+ Elicit / Consensus 更新</h4><p>论文转 MCP Agent（≈4.2k★）。Elicit 并入 Research Agent；Consensus 引用映射原文高亮句。</p></div>
+      <div class="tl"><div class="date">2026-10</div><h4>SciX + Paperguide MCP</h4><p>SciX 定量研究助手；Paperguide 开放 MCP，外部助手可读写带真实引用的文档。</p></div>
+      <div class="tl"><div class="date">2026-11</div><h4>ScholarRAG（SoftwareX）+ Paperguide Dual Review</h4><p>开源 claim 级核对写作平台；Paperguide 增加双人盲筛与 Reference Checker。</p></div>
+      <div class="tl"><div class="date">2026-11-19 / 11-26</div><h4>Humanizer / ARS-Codex</h4><p>去 AI 味 Skill；Codex 原生版 ARS 3.24.5+codex.1。</p></div>
+      <div class="tl"><div class="date">2026-12-01</div><h4>Google Antigravity 科研定制</h4><p>Dataset Curator + Citation Checker（存在性与论断支撑双层审计）。</p></div>
+    </div>
+  </section>
+
+  <!-- 五、Skill 总表 -->
+  <section id="skills">
+    <h2>五、Skill 总表（去重后 18 个）</h2>
+    <p class="sub">第一批（上一张图的 8 个）与第二批（研究生科研 Skill 的 13 个）合并。重复的 3 个标注了两批来源。</p>
+
+    <div class="filters" id="filters">
+      <button class="active" data-filter="all">全部</button>
+      <button data-filter="flow">全流程</button>
+      <button data-filter="write">写作与表达</button>
+      <button data-filter="review">审稿与修改</button>
+      <button data-filter="search">检索与下载</button>
+      <button data-filter="science">自然科学</button>
+      <button data-filter="ai">AI / 计算</button>
+      <button data-filter="code">代码开发</button>
+      <button data-filter="medical">医学</button>
+    </div>
+
+    <div class="wrap">
+      <table id="skill-table">
+        <thead>
+          <tr><th>名称</th><th>类别</th><th>主要功能</th><th>主要场景</th><th>平台</th><th>来源批次</th></tr>
+        </thead>
+        <tbody>
+          <tr data-tags="flow review"><td><b>Academic Research Skills</b><br><span class="tag gray">图中 55,840 ★</span></td><td>全流程</td><td>选题、文献综述、写作、模拟审稿、修改，10 阶段流水线</td><td>从选题到投稿的全流程；投稿前模拟审稿</td><td>Claude Code 插件</td><td><span class="tag">第一批</span><span class="tag">第二批</span></td></tr>
+          <tr data-tags="flow review"><td><b>ARS-Codex</b></td><td>全流程</td><td>与上一条同源，以单个 skill 形式调用，内部路由到六类工作流</td><td>使用 Codex 的用户</td><td>Codex 插件（CC BY-NC 4.0）</td><td><span class="tag">第一批</span></td></tr>
+          <tr data-tags="flow"><td><b>Auto Research in Sleep（ARIS）</b><br><span class="tag gray">图中 18,872 ★</span></td><td>AI 研究 / 全流程</td><td>找想法、GPU 小实验、跨模型审稿（最多 4 轮）、写论文、返修</td><td>有 GPU 的 AI/ML 课题</td><td>Claude Code</td><td><span class="tag">第二批</span></td></tr>
+          <tr data-tags="flow review write"><td><b>Nature Skills</b><br><span class="tag gray">图中 52,750 ★</span></td><td>全流程 / 写作</td><td>精读论文、中英对照、Nature 风格润色、模拟三份互盲审稿、返修回复、投稿级图表</td><td>外文论文精读；预投稿评审；返修</td><td>Claude Code（需 wrapper）/ Codex</td><td><span class="tag">第二批</span></td></tr>
+          <tr data-tags="write review"><td><b>PaperSpine</b><br><span class="tag gray">图中 6,224 ★</span></td><td>写作</td><td>证据账本，贡献优先，结果即验证；12 阶段输出 LaTeX、PDF、Word</td><td>从素材构建论文，或改写已有论文</td><td>Codex / Claude（Web 工作台仅 Windows x64）</td><td><span class="tag">第二批</span></td></tr>
+          <tr data-tags="review"><td><b>Supervisor Skills</b><br><span class="tag gray">图中 12,027 ★</span></td><td>审稿</td><td>导师式问题检查，输出 CRITICAL / MAJOR / MINOR 问题清单，不直接改稿</td><td>投稿前 3–5 天审查；想法评估</td><td>通用 Agent（npx skills add）</td><td><span class="tag">第二批</span></td></tr>
+          <tr data-tags="write"><td><b>Codex Claude Academic Skills</b><br><span class="tag gray">图中 5,773 ★</span></td><td>写作 / 数据</td><td>读文献出报告和 PPT；中文写作；MATLAB/Python 计算与出图</td><td>中文论文、组会汇报、论文配图</td><td>Claude Code + Codex</td><td><span class="tag">第一批</span><span class="tag">第二批</span></td></tr>
+          <tr data-tags="write"><td><b>Humanizer（blader，通用版）</b><br><span class="tag gray">图中 66,247 ★</span></td><td>表达</td><td>去除 AI 写作模式（不是 X 而是 Y、三连排比、过度加粗），保留原意</td><td>博客、报告、说明文档；学术稿建议用学术版</td><td>Claude Code / Codex</td><td><span class="tag">第二批</span></td></tr>
+          <tr data-tags="write"><td><b>academic-humanizer</b></td><td>表达</td><td>学术去 AI 味，保留数字、公式、引文；检查论断与证据匹配</td><td>英文稿、rebuttal、基金申请；中文版见 zkrun、sin0317</td><td>Claude / Codex</td><td><span class="tag">第一批</span></td></tr>
+          <tr data-tags="write review"><td><b>Anti-defensive Writing</b><br><span class="tag gray">图中 5,491 ★</span></td><td>表达</td><td>删除防御性表达，正向界定研究范围，保留必要局限</td><td>摘要、引言、结论；rebuttal 自查</td><td>提示词或 Skill</td><td><span class="tag">第一批</span><span class="tag">第二批</span></td></tr>
+          <tr data-tags="write"><td><b>Research Paper Writing Skills</b><br><span class="tag gray">图中 8,178 ★</span></td><td>写作</td><td>论文结构、论证链、claim–evidence 对照表，每段一个论证任务</td><td>ML / CV / NLP 论文的结构设计</td><td>Claude Code（版本不唯一）</td><td><span class="tag">第二批</span></td></tr>
+          <tr data-tags="search"><td><b>paper-search-mcp</b></td><td>检索与下载</td><td>多源并行检索（arXiv、PubMed、OpenAlex、Crossref 等），下载开放获取 PDF</td><td>在对话中搜文献、批量下载</td><td>MCP（Python）</td><td><span class="tag">第一批</span></td></tr>
+          <tr data-tags="search write"><td><b>AcademicForge</b></td><td>合集</td><td>学术 Skill 选配站与安装器，打包 K-Dense、AI-research-SKILLs 等</td><td>想一次装好一批技能</td><td>Claude Code / OpenCode / Codex</td><td><span class="tag">第一批</span></td></tr>
+          <tr data-tags="medical search write"><td><b>medical-research-skills</b></td><td>医学</td><td>550+ 医学技能：证据检索、方案设计、数据分析、SCI 写作</td><td>临床与生物医学课题</td><td>Claude Code / Codex</td><td><span class="tag">第一批</span></td></tr>
+          <tr data-tags="science"><td><b>Scientific Agent Skills</b><br><span class="tag gray">图中 56,471 ★</span></td><td>自然科学</td><td>177 个科学技能：数据库检索（80 个库）、统计分析、实验设计</td><td>物理、化学、生物等实验数据</td><td>通用 Agent</td><td><span class="tag">第二批</span></td></tr>
+          <tr data-tags="ai write"><td><b>AI Research Skills</b><br><span class="tag gray">图中 14,354 ★</span></td><td>AI 工程</td><td>98 个技能：训练、微调、分布式、评测、ML 论文 LaTeX 模板与引用验证</td><td>机器学习实验与论文</td><td>Claude Code / Codex / Gemini</td><td><span class="tag">第二批</span></td></tr>
+          <tr data-tags="ai code"><td><b>Codex Autoresearch</b><br><span class="tag gray">图中 3,151 ★</span></td><td>计算实验</td><td>固定指标循环：修改 → 验证 → 保留或回滚，每次实验是一次 Git 提交</td><td>测试耗时、内存、loss 等可量化指标</td><td>Codex</td><td><span class="tag">第二批</span></td></tr>
+          <tr data-tags="code"><td><b>Superpowers</b><br><span class="tag gray">图中 314,421 ★</span></td><td>软件工程</td><td>设计 → 计划 → TDD → 系统调试 → 验证</td><td>科研代码、数据处理脚本、仿真程序</td><td>多平台 Agent</td><td><span class="tag">第二批</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="sub" style="margin-top:10px">“图中 ★”为两张截图中的 GitHub 星数，是截图时的数据，不是实时数据。</p>
+  </section>
+
+  <!-- 六、选择指南 -->
+  <section id="scenario">
+    <h2>六、选择指南</h2>
+    <p class="sub">先确定需求和学科，再选对应工具。多数情况下可以组合使用。</p>
+    <div class="scen">
+      <div class="scen-item" style="--c:#e5484d"><h4>想要完整的写作流程</h4><p class="use">Academic Research Skills 或 Nature Skills</p><p>从选题、文献综述到模拟审稿和返修都能覆盖。引用和审稿意见仍需人工核对。</p></div>
+      <div class="scen-item" style="--c:#06b6d4"><h4>自然科学实验数据</h4><p class="use">Scientific Agent Skills</p><p>数据库检索、统计检验、实验设计，适合有实验数据的课题。</p></div>
+      <div class="scen-item" style="--c:#6366f1"><h4>AI / 机器学习</h4><p class="use">AI Research Skills + ARIS</p><p>前者管训练与评测，后者管自动化研究流程。有 GPU 资源时优先考虑。</p></div>
+      <div class="scen-item" style="--c:#a855f7"><h4>论文结构与证据</h4><p class="use">Research Paper Writing Skills、PaperSpine</p><p>适合结构还不稳定，需要明确论断和证据对应关系的阶段。</p></div>
+      <div class="scen-item" style="--c:#f97316"><h4>可量化的性能优化</h4><p class="use">Codex Autoresearch</p><p>指标明确时做反复试验；指标主观或测量很慢时不建议用。</p></div>
+      <div class="scen-item" style="--c:#64748b"><h4>科研代码开发与调试</h4><p class="use">Superpowers</p><p>实验代码和数据处理脚本需要测试与可靠调试时使用。</p></div>
+      <div class="scen-item" style="--c:#0ea5e9"><h4>中文论文与组会</h4><p class="use">Codex Claude Academic Skills</p><p>中文写作、读文献出 PPT、用 MATLAB/Python 出图的三件套。</p></div>
+      <div class="scen-item" style="--c:#ec4899"><h4>表达、去 AI 味与自查</h4><p class="use">Humanizer、Anti-defensive Writing、Supervisor Skills</p><p>投稿前做问题清单，去除 AI 痕迹，减少防御性表达。学术稿优先用学术版。</p></div>
+      <div class="scen-item" style="--c:#22c55e"><h4>医学与生物医学</h4><p class="use">medical-research-skills</p><p>覆盖证据检索、设计、分析和写作。按需安装，不建议整体安装。</p></div>
+      <div class="scen-item" style="--c:#14b8a6"><h4>只需要搜文献和下载</h4><p class="use">paper-search-mcp + Zotero</p><p>检索与下载交给 MCP，文献管理交给 Zotero，写作仍由人完成。</p></div>
+      <div class="scen-item" style="--c:#0f766e"><h4>工科 / 计算机 / 智能体</h4><p class="use"><a href="工科计算机智能体_工作流.html">专题工作流</a>：S2 + PaperQA2 + LaTeX + Paper2Agent</p><p>优先 arXiv/Semantic Scholar 与会稿 LaTeX；复现 Agent 方法用 Paper2Agent；投稿前双层验引。</p></div>
+    </div>
+
+    <h3>典型组合</h3>
+    <div class="panel">
+      <ul>
+        <li><b>中文论文</b>：paper-search-mcp 检索 → Codex Claude Academic Skills 阅读与写作 → Humanizer 表达 → Supervisor Skills 投稿前自查 → 人工逐条核对引文</li>
+        <li><b>英文 SCI 投稿</b>：Zotero + Scite / Citation Checker（存在性+蕴含）→ Nature Skills 精读与写作 → academic-humanizer 去 AI 味 → 模拟审稿 → 返修</li>
+        <li><b>系统综述</b>：Elicit 或 Paperguide Dual Review 做流程；大题录用 ASReview 排序；纳入与停止规则书面记录</li>
+        <li><b>有据综合问答</b>：OpenScholar / PaperQA2 / NotebookLM（自建库）；关键 claim 回原文核对</li>
+        <li><b>复现方法论文</b>：有代码仓库时用 Paper2Agent 转 MCP，再自然语言调用</li>
+        <li><b>AI 实验</b>：AI Research Skills 搭建训练与评测 → ARIS 自动化实验与审稿 → 人工把关结论</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 七、注意事项 -->
+  <section id="notes">
+    <h2>七、注意事项</h2>
+    <div class="two">
+      <div class="panel">
+        <h4>引文与数据</h4>
+        <ul>
+          <li>AI 可能编造不存在的参考文献，或写错 DOI，每条都要点开核对。</li>
+          <li>「带引用的流畅段落」仍可能错引；需要 claim 级或人工回原文。</li>
+          <li>检索工具只负责找论文，不能替代读原文；系统综述中 AI 排序不等于自动纳入。</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h4>期刊与伦理</h4>
+        <ul>
+          <li>期刊对 AI 使用有披露要求：语法检查通常豁免，实质性改写需要声明。</li>
+          <li>去 AI 味工具只改写法，不能替代披露义务。</li>
+          <li>未发表的稿件上传前，确认工具是否用于训练模型。</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h4>许可证与版权</h4>
+        <ul>
+          <li>ARS-Codex 为 CC BY-NC 4.0，仅限非商用。</li>
+          <li>AcademicForge 许可证显示为 Other，使用前需确认。</li>
+          <li>paper-search-mcp 的可选 Sci-Hub 通道涉及版权问题。</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h4>信息时效</h4>
+        <ul>
+          <li>价格、星数和功能变化较快，以官网和仓库为准。</li>
+          <li>部分项目名称对应多个相似仓库（如 Research Paper Writing Skills、Codex Autoresearch、academic-humanizer）。</li>
+          <li>功能矩阵根据 README 整理，没有逐个实际安装测试。</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h4>安全与权限</h4>
+        <ul>
+          <li>Codex Autoresearch 的部分示例会使用绕过审批的参数，使用前确认沙箱设置。</li>
+          <li>ARIS 需要 GPU 服务器和多个模型 API，注意密钥管理。</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h4>未完成的部分</h4>
+        <ul>
+          <li>小红书视频的画面与口播未能获取，视频内容部分仍是推断。</li>
+          <li>需要时可在自己的浏览器登录后，把口播文字或字幕发给我，再补充步骤小结。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 八、链接 -->
+  <section id="links">
+    <h2>八、详细页面</h2>
+    <p class="sub">正式入口是九步页；下列为专题附录或同目录归档清单。</p>
+    <div class="links">
+      <a href="index.html">★ 九步写论文（正式入口）</a>
+      <a href="工科计算机智能体_工作流.html">工科 · 计算机 · 智能体 · 工作流（附录）</a>
+      <a href="工具对比评测手册.html">快速对比评测手册（附录）</a>
+      <a href="如何验证.html">如何验证（附录 · 步 8）</a>
+      <a href="AI论文Skills对比.html">Skills 对比（归档）</a>
+      <a href="研究生科研Skill学科选择.html">学科选 Skill（归档）</a>
+      <a href="AI论文工具_精简版.html">工具精简版（归档）</a>
+      <a href="AI论文工具汇总.md">Markdown 汇总</a>
+      <a href="CS论文工具评测与推荐报告.md">2026-12 评测报告</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>AI 论文工具与 Skills 总汇总 · 数据截至 2026 年 12 月 · 仅供参考，使用前请核对原仓库与官网</footer>
+
+<script>
+  (function () {
+    var buttons = document.querySelectorAll('#filters button');
+    var rows = document.querySelectorAll('#skill-table tbody tr');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        buttons.forEach(function (b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        var f = btn.getAttribute('data-filter');
+        rows.forEach(function (row) {
+          var tags = (row.getAttribute('data-tags') || '').split(' ');
+          row.style.display = (f === 'all' || tags.indexOf(f) !== -1) ? '' : 'none';
+        });
+      });
+    });
+  })();
+</script>
+</body>
+</html>

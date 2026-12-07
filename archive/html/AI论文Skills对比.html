@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 论文 Skills 对比：功能、场景与区别</title>
+<style>
+  :root {
+    --bg: #f6f7fb;
+    --card: #ffffff;
+    --text: #1f2330;
+    --muted: #6b7280;
+    --line: #e5e7eb;
+    --accent: #4f46e5;
+    --c1: #e5484d; --c2: #f59e0b; --c3: #14b8a6; --c4: #8b5cf6;
+    --c5: #3b82f6; --c6: #ec4899; --c7: #22c55e; --c8: #ca8a04;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.65;
+  }
+  header {
+    background: linear-gradient(135deg, #312e81, #4f46e5 60%, #7c3aed);
+    color: #fff; padding: 48px 24px 40px;
+  }
+  header h1 { margin: 0 0 8px; font-size: 30px; }
+  header p { margin: 0; opacity: .9; max-width: 860px; }
+  main { max-width: 1140px; margin: 0 auto; padding: 24px; }
+  section { margin-bottom: 40px; }
+  h2 { font-size: 22px; margin: 0 0 6px; }
+  .sub { color: var(--muted); margin: 0 0 16px; font-size: 14px; }
+  .note {
+    background: #fff8e6; border: 1px solid #f7d98a; color: #7a5a00;
+    padding: 12px 16px; border-radius: 10px; font-size: 14px; margin-bottom: 20px;
+  }
+
+  /* 总览卡片 */
+  .overview { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+  .ov {
+    background: var(--card); border-radius: 12px; padding: 16px;
+    border-left: 6px solid var(--c); box-shadow: 0 1px 2px rgba(0,0,0,.04);
+  }
+  .ov .idx { font-size: 13px; color: var(--muted); }
+  .ov h3 { margin: 2px 0 6px; font-size: 16px; word-break: break-all; }
+  .ov p { margin: 0; font-size: 14px; color: #374151; }
+
+  /* 筛选按钮 */
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .filters button {
+    border: 1px solid var(--line); background: #fff; padding: 6px 14px; border-radius: 999px;
+    cursor: pointer; font-size: 13px; color: var(--text);
+  }
+  .filters button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  /* 详细卡片 */
+  .cards { display: grid; grid-template-columns: 1fr; gap: 18px; }
+  .card {
+    background: var(--card); border-radius: 14px; padding: 22px 24px;
+    border-top: 5px solid var(--c); box-shadow: 0 1px 3px rgba(0,0,0,.05);
+  }
+  .card header.ch { background: none; color: var(--text); padding: 0; }
+  .card-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .card-head .num { font-size: 26px; font-weight: 800; color: var(--c); }
+  .card-head h3 { margin: 0; font-size: 19px; word-break: break-all; }
+  .one-liner { margin: 6px 0 14px; color: #374151; font-size: 15px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .badge {
+    font-size: 12px; padding: 2px 10px; border-radius: 999px;
+    background: #eef2ff; color: #3730a3;
+  }
+  .badge.gray { background: #f3f4f6; color: #374151; }
+  .badge.warn { background: #fff1f2; color: #9f1239; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 760px) { .grid2 { grid-template-columns: 1fr; } }
+  .block h4 { margin: 0 0 6px; font-size: 14px; color: var(--c); }
+  .block ul { margin: 0; padding-left: 18px; font-size: 14px; color: #374151; }
+  .block li { margin-bottom: 4px; }
+  .caution {
+    margin-top: 14px; font-size: 13px; color: #7f1d1d; background: #fef2f2;
+    border-radius: 8px; padding: 10px 12px;
+  }
+  .caution b { color: #991b1b; }
+
+  /* 矩阵 */
+  .matrix-wrap { overflow-x: auto; background: var(--card); border-radius: 14px; box-shadow: 0 1px 3px rgba(0,0,0,.05); }
+  table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+  th, td { padding: 10px 8px; border-bottom: 1px solid var(--line); text-align: center; white-space: nowrap; }
+  th { background: #f9fafb; font-weight: 600; font-size: 12.5px; color: #374151; }
+  td.name { text-align: left; font-weight: 600; padding-left: 14px; }
+  td.name .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; vertical-align: middle; }
+  td.full { color: var(--accent); font-size: 16px; }
+  td.part { color: #d97706; font-size: 16px; }
+  td.none { color: #d1d5db; font-size: 16px; }
+  .legend { font-size: 13px; color: var(--muted); margin-top: 8px; }
+
+  /* 对比表 */
+  .compare-table td, .compare-table th { white-space: normal; text-align: left; vertical-align: top; }
+  .compare-table td.name { white-space: nowrap; }
+
+  /* 选择建议 */
+  .pick { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+  .pick-item { background: var(--card); border-radius: 12px; padding: 16px 18px; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+  .pick-item h4 { margin: 0 0 6px; font-size: 15px; }
+  .pick-item p { margin: 0; font-size: 14px; color: #374151; }
+  .pick-item .use { color: var(--accent); font-weight: 600; }
+
+  .flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 6px; }
+  .flow span { background: #fff; border: 1px solid var(--line); padding: 6px 12px; border-radius: 8px; font-size: 14px; }
+  .flow i { font-style: normal; color: var(--muted); }
+
+  footer { color: var(--muted); font-size: 13px; text-align: center; padding: 24px 0 40px; }
+</style>
+</head>
+<body>
+
+<div style="background:#fff7ed;border-bottom:1px solid #fed7aa;color:#9a3412;padding:10px 20px;font-size:13.5px;text-align:center;">
+  <b>归档页</b> · Skill 功能对比，与九步主路径弱相关。正式入口：
+  <a href="AI论文工具总汇总.html#nine" style="color:#0f766e;font-weight:600;">计算机专业 · 九步写论文</a>
+</div>
+
+<header>
+  <h1>AI 论文 Skills 对比：功能、场景与区别</h1>
+  <p>对比图中列出的 8 个项目。它们多数是面向 Claude Code、Codex 等 Agent 的 SKILL.md 技能包或 MCP 工具，少数是打包安装器。</p>
+</header>
+
+<main>
+
+  <section>
+    <h2>一、总览</h2>
+    <p class="sub">按定位快速区分：全流程 / 写作表达 / 文献检索 / 中文三件套 / 合集 / 医学专用</p>
+    <div class="overview">
+      <div class="ov" style="--c: var(--c1)"><div class="idx">01</div><h3>academic-research-skills</h3><p>Claude Code 下的全流程学术流水线：检索 → 写作 → 模拟审稿 → 修改 → 定稿</p></div>
+      <div class="ov" style="--c: var(--c2)"><div class="idx">02</div><h3>academic-research-skills-codex</h3><p>同一套 ARS 内容的 Codex 原生版，以单个 skill 形式提供</p></div>
+      <div class="ov" style="--c: var(--c3)"><div class="idx">03</div><h3>codex-claude-academic-skills</h3><p>中文科研三件套：读文献生成报告和 PPT，写论文，做科学计算与图表</p></div>
+      <div class="ov" style="--c: var(--c4)"><div class="idx">04</div><h3>anti-defensive-writing</h3><p>删除论文中的防御性表达，让摘要、引言和结论更直接有力</p></div>
+      <div class="ov" style="--c: var(--c5)"><div class="idx">05</div><h3>academic-humanizer</h3><p>去除 AI 腔，保留数字、公式、引文，并检查论断与证据是否匹配</p></div>
+      <div class="ov" style="--c: var(--c6)"><div class="idx">06</div><h3>paper-search-mcp</h3><p>多源学术检索与开放获取 PDF 下载，给 AI 助手接入文献能力的 MCP 服务</p></div>
+      <div class="ov" style="--c: var(--c7)"><div class="idx">07</div><h3>AcademicForge</h3><p>学术 Skill 的选配站和安装器，把多套现成技能打包安装</p></div>
+      <div class="ov" style="--c: var(--c8)"><div class="idx">08</div><h3>medical-research-skills</h3><p>550+ 个医学研究技能，覆盖证据检索、方案设计、数据分析与学术写作</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>二、功能覆盖矩阵</h2>
+    <p class="sub">根据各项目公开的 README 与说明整理，反映的是能力范围，不是实测效果。</p>
+    <div class="matrix-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="text-align:left">项目</th>
+            <th>文献检索</th>
+            <th>阅读理解</th>
+            <th>论文写作</th>
+            <th>表达润色</th>
+            <th>模拟审稿/修改</th>
+            <th>引用核查</th>
+            <th>数据与图表</th>
+            <th>PPT / Office</th>
+            <th>医学专用</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="name"><span class="dot" style="background:var(--c1)"></span>01 academic-research-skills</td>
+            <td class="full">●</td><td class="part">◐</td><td class="full">●</td><td class="part">◐</td><td class="full">●</td><td class="full">●</td><td class="part">◐</td><td class="none">○</td><td class="none">○</td>
+          </tr>
+          <tr>
+            <td class="name"><span class="dot" style="background:var(--c2)"></span>02 academic-research-skills-codex</td>
+            <td class="full">●</td><td class="part">◐</td><td class="full">●</td><td class="part">◐</td><td class="full">●</td><td class="full">●</td><td class="part">◐</td><td class="none">○</td><td class="none">○</td>
+          </tr>
+          <tr>
+            <td class="name"><span class="dot" style="background:var(--c3)"></span>03 codex-claude-academic-skills</td>
+            <td class="part">◐</td><td class="full">●</td><td class="full">●</td><td class="part">◐</td><td class="part">◐</td><td class="part">◐</td><td class="full">●</td><td class="full">●</td><td class="none">○</td>
+          </tr>
+          <tr>
+            <td class="name"><span class="dot" style="background:var(--c4)"></span>04 anti-defensive-writing</td>
+            <td class="none">○</td><td class="none">○</td><td class="part">◐</td><td class="full">●</td><td class="part">◐</td><td class="none">○</td><td class="none">○</td><td class="none">○</td><td class="none">○</td>
+          </tr>
+          <tr>
+            <td class="name"><span class="dot" style="background:var(--c5)"></span>05 academic-humanizer</td>
+            <td class="none">○</td><td class="none">○</td><td class="part">◐</td><td class="full">●</td><td class="part">◐</td><td class="part">◐</td><td class="none">○</td><td class="none">○</td><td class="none">○</td>
+          </tr>
+          <tr>
+            <td class="name"><span class="dot" style="background:var(--c6)"></span>06 paper-search-mcp</td>
+            <td class="full">●</td><td class="part">◐</td><td class="none">○</td><td class="none">○</td><td class="none">○</td><td class="none">○</td><td class="none">○</td><td class="none">○</td><td class="none">○</td>
+          </tr>
+          <tr>
+            <td class="name"><span class="dot" style="background:var(--c7)"></span>07 AcademicForge</td>
+            <td class="part">◐</td><td class="part">◐</td><td class="full">●</td><td class="full">●</td><td class="part">◐</td><td class="part">◐</td><td class="full">●</td><td class="none">○</td><td class="part">◐</td>
+          </tr>
+          <tr>
+            <td class="name"><span class="dot" style="background:var(--c8)"></span>08 medical-research-skills</td>
+            <td class="full">●</td><td class="full">●</td><td class="full">●</td><td class="part">◐</td><td class="part">◐</td><td class="part">◐</td><td class="full">●</td><td class="none">○</td><td class="full">●</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="legend">● 有明确支持 ｜ ◐ 部分支持或仅间接涉及 ｜ ○ 基本不涉及</p>
+  </section>
+
+  <section>
+    <h2>三、逐个详解</h2>
+    <p class="sub">点击上方筛选，可按场景快速定位。</p>
+
+    <div class="filters" id="filters">
+      <button class="active" data-filter="all">全部</button>
+      <button data-filter="flow">全流程</button>
+      <button data-filter="write">写作与表达</button>
+      <button data-filter="search">检索与下载</button>
+      <button data-filter="review">审稿与修改</button>
+      <button data-filter="data">数据与PPT</button>
+      <button data-filter="medical">医学</button>
+      <button data-filter="zh">中文用户</button>
+    </div>
+
+    <div class="cards" id="cards">
+
+      <!-- 01 -->
+      <article class="card" data-tags="flow review" style="--c: var(--c1)">
+        <div class="card-head"><span class="num">01</span><h3>academic-research-skills</h3></div>
+        <p class="one-liner">Claude Code 的学术全流程插件，由 10 阶段流水线统一编排：研究 → 写作 → 完整性检查 → 评审 → 修改 → 复审 → 定稿。</p>
+        <div class="badges">
+          <span class="badge">作者 Imbad0202</span>
+          <span class="badge">平台：Claude Code（v3.7.0+）</span>
+          <span class="badge">插件安装</span>
+          <span class="badge gray">许可证待确认</span>
+        </div>
+        <div class="grid2">
+          <div class="block">
+            <h4>主要功能</h4>
+            <ul>
+              <li><b>Deep Research</b>：文献检索、文献综述、事实核查，支持 PRISMA 系统综述</li>
+              <li><b>Academic Paper</b>：大纲、写作、引用检查、修订、LaTeX 转换</li>
+              <li><b>Academic Paper Reviewer</b>：模拟多视角审稿（期刊匹配审稿人 + 领域审稿人 + 唱反调角色）</li>
+              <li><b>Academic Pipeline</b>：阶段之间会停下来等你确认</li>
+              <li>常用命令：<code>/ars-plan</code>、<code>/ars-lit-review</code>、<code>/ars-outline</code>、<code>/ars-citation-check</code>、<code>/ars-reviewer</code>、<code>/ars-revision-coach</code></li>
+            </ul>
+          </div>
+          <div class="block">
+            <h4>主要场景</h4>
+            <ul>
+              <li>从零开始做一篇论文，需要有人带着走完整个流程</li>
+              <li>投稿前用模拟审稿提前发现问题</li>
+              <li>拿到审稿意见后整理修改路线图</li>
+              <li>大规模文献综述加引用核查</li>
+            </ul>
+          </div>
+        </div>
+        <div class="caution"><b>注意：</b>官方强调 AI 是“副驾驶”，每阶段需要你确认。<code>/ars-full</code> 可以一次性生成整篇论文，但不适合直接用于提交的正文。引用核查和审稿意见也可能出错。</div>
+      </article>
+
+      <!-- 02 -->
+      <article class="card" data-tags="flow review" style="--c: var(--c2)">
+        <div class="card-head"><span class="num">02</span><h3>academic-research-skills-codex</h3></div>
+        <p class="one-liner">与 01 同源。它是 ARS 的 Codex 原生版，把整套工作流打包成一个 skill，在 Codex 中用 <code>$academic-research-suite</code> 调用。</p>
+        <div class="badges">
+          <span class="badge">作者 Imbad0202</span>
+          <span class="badge">平台：Codex</span>
+          <span class="badge">插件安装（codex plugin）</span>
+          <span class="badge warn">CC BY-NC 4.0（非商用）</span>
+        </div>
+        <div class="grid2">
+          <div class="block">
+            <h4>主要功能</h4>
+            <ul>
+              <li>根据任务类型自动路由到六类工作流：文献综述、论文写作、审稿、系统综述筛选、实验规划等</li>
+              <li>内置 ARS 的各子 skill（deep-research、academic-paper、academic-paper-reviewer、academic-pipeline、sr-screener、experiment-agent）</li>
+              <li>强调“人类研究者负责最终主张”</li>
+            </ul>
+          </div>
+          <div class="block">
+            <h4>主要场景</h4>
+            <ul>
+              <li>主要使用 Codex 而非 Claude Code 的用户</li>
+              <li>需要系统综述筛选或实验规划（01 的公开介绍中没有强调这两项）</li>
+            </ul>
+          </div>
+        </div>
+        <div class="caution"><b>区别提示：</b>01 是 Claude Code 的原生插件结构，有多个独立命令；02 是 Codex 下的单个 skill，内部路由。两者的功能主线基本一致，选哪个主要看你用哪个 Agent。</div>
+      </article>
+
+      <!-- 03 -->
+      <article class="card" data-tags="write data zh" style="--c: var(--c3)">
+        <div class="card-head"><span class="num">03</span><h3>codex-claude-academic-skills</h3></div>
+        <p class="one-liner">面向中文科研用户的三件套：读文献、写论文、做科学计算，覆盖从阅读到出图、从写作到答辩 PPT。</p>
+        <div class="badges">
+          <span class="badge">作者 zLanqing</span>
+          <span class="badge">平台：Claude Code + Codex</span>
+          <span class="badge">MIT 许可</span>
+          <span class="badge gray">偏光电工程方向</span>
+        </div>
+        <div class="grid2">
+          <div class="block">
+            <h4>三个子 skill</h4>
+            <ul>
+              <li><b>office-academic-skill</b>：PDF 论文转中文阅读报告（Word），生成组会、答辩 PPT，编辑 DOCX/PPTX</li>
+              <li><b>research-writing-skill</b>：章节撰写、润色、审稿回复，遵循“不编造数据、DOI 和结果”的规范</li>
+              <li><b>scientific-toolkit-skill</b>：MATLAB/Python 数据处理、统计、仿真、期刊级图表，以及 DOI 转 BibTeX</li>
+            </ul>
+          </div>
+          <div class="block">
+            <h4>主要场景</h4>
+            <ul>
+              <li>读完一批论文，要做组会汇报或文献报告</li>
+              <li>写中文论文正文，或回复审稿人</li>
+              <li>用 MATLAB/Python 做仿真和数据分析，再生成论文配图</li>
+              <li>三件套可以串起来用：先算数据出图，再写章节，最后做答辩 PPT</li>
+            </ul>
+          </div>
+        </div>
+        <div class="caution"><b>注意：</b>科学计算部分偏光电信息工程领域（光纤传感、BOTDR 等），其他学科需要自行调整。README 中仍有占位用户名，安装时要用真实仓库地址。</div>
+      </article>
+
+      <!-- 04 -->
+      <article class="card" data-tags="write review" style="--c: var(--c4)">
+        <div class="card-head"><span class="num">04</span><h3>anti-defensive-writing</h3></div>
+        <p class="one-liner">一套写作原则。它不负责检索或生成内容，只帮你删掉“防御性”的表达，比如过度道歉、层层叠加的模糊限定和多余的免责声明。</p>
+        <div class="badges">
+          <span class="badge">Kiterlin / Adkid-Zephyr 等多个仓库</span>
+          <span class="badge">中英双语</span>
+          <span class="badge">提示词或 Skill 形式</span>
+          <span class="badge gray">MIT 许可</span>
+        </div>
+        <div class="grid2">
+          <div class="block">
+            <h4>主要功能</h4>
+            <ul>
+              <li>识别防御性表达：多余免责、重复对冲、自我削弱的贡献陈述</li>
+              <li>把“我们不声称……”改写成正向界定范围：“本研究分析了……”</li>
+              <li>把真正的方法局限集中到方法或局限章节，不散落在摘要和结论里</li>
+              <li>提供可直接复制的提示词（适用于任何 AI）</li>
+            </ul>
+          </div>
+          <div class="block">
+            <h4>主要场景</h4>
+            <ul>
+              <li>改写摘要、引言、结论</li>
+              <li>压缩论文篇幅，决定哪些段落可以删</li>
+              <li>写 rebuttal 前自查，避免在回复里主动给审稿人递刀子</li>
+            </ul>
+          </div>
+        </div>
+        <div class="caution"><b>注意：</b>第三方评测指出，它的“打不赢的指标不设为比赛”“不占优的结果不说输”等规则有争议，用不好可能掩盖研究的真实局限。仓库本身也要求保留影响效度、伦理和可复现性的必要限定，且不能虚构数据或把相关性写成因果。</div>
+      </article>
+
+      <!-- 05 -->
+      <article class="card" data-tags="write review" style="--c: var(--c5)">
+        <div class="card-head"><span class="num">05</span><h3>academic-humanizer</h3></div>
+        <p class="one-liner">学术论文专用的“去 AI 味”工具。它删掉 AI 常见的套话和过度修辞，并检查每个论断是否有证据支撑，同时保证数字、公式和引文不变。</p>
+        <div class="badges">
+          <span class="badge">AIScientists-Dev（英文六层法）</span>
+          <span class="badge">中文版可见 zkrun / sin0317</span>
+          <span class="badge">Claude / Codex / 任意 SKILL.md Agent</span>
+          <span class="badge gray">MIT 许可</span>
+        </div>
+        <div class="grid2">
+          <div class="block">
+            <h4>主要功能</h4>
+            <ul>
+              <li>清理 AI 套话（如 delve、pivotal、“值得注意的是”）和过长的从句堆叠</li>
+              <li>把“显著”“最优”等过强的说法，调整为与证据一致的表述</li>
+              <li>保留学术惯例中合理的对冲语，例如 “suggests”“is consistent with”</li>
+              <li>支持基金申请书（NSF、NIH）的特定写法</li>
+              <li>中文版（sin0317 合并版）还包含中文的 AI 痕迹检测思路</li>
+            </ul>
+          </div>
+          <div class="block">
+            <h4>主要场景</h4>
+            <ul>
+              <li>英文期刊稿、会议稿、rebuttal、相关工作与引言的润色</li>
+              <li>基金申请书的改写</li>
+              <li>中文学位论文或期刊稿的表达润色</li>
+            </ul>
+          </div>
+        </div>
+        <div class="caution"><b>注意：</b>项目明确声明它“不是用来规避 AI 使用披露的工具”。第三方实测（样本很小，只跑了一次）发现，即使不加约束，改写后也可能新增原文没有的说法，所以改完仍要逐句核对。</div>
+      </article>
+
+      <!-- 06 -->
+      <article class="card" data-tags="search" style="--c: var(--c6)">
+        <div class="card-head"><span class="num">06</span><h3>paper-search-mcp</h3></div>
+        <p class="one-liner">一个 Python MCP 服务，可以同时搜索 arXiv、PubMed、OpenAlex、Crossref、Semantic Scholar 等学术源，自动去重，并尝试下载开放获取的 PDF。</p>
+        <div class="badges">
+          <span class="badge">作者 openags</span>
+          <span class="badge">MCP 服务（Python ≥3.10）</span>
+          <span class="badge">MIT 许可</span>
+          <span class="badge gray">也可作为 Claude Code skill 使用</span>
+        </div>
+        <div class="grid2">
+          <div class="block">
+            <h4>主要功能</h4>
+            <ul>
+              <li><code>search_papers</code>：多源并行检索，返回标题、作者、摘要、DOI 和链接</li>
+              <li><code>download_with_fallback</code>：按开放获取渠道依次尝试下载 PDF</li>
+              <li>支持从 DOI 或 OpenAlex ID 获取参考文献和被引文献</li>
+              <li>支持 stdio、SSE、streamable-http 三种传输方式</li>
+            </ul>
+          </div>
+          <div class="block">
+            <h4>主要场景</h4>
+            <ul>
+              <li>让 AI 助手直接在对话中搜索文献，减少手动切换数据库</li>
+              <li>批量下载开放获取论文，供后续阅读或抽取文本</li>
+              <li>为 01、03 等写作流程提供文献来源</li>
+            </ul>
+          </div>
+        </div>
+        <div class="caution"><b>区别提示：</b>它只负责检索和下载，不写作、不改稿。可选的 Sci-Hub 通道涉及版权问题，使用前请自行确认当地法规。</div>
+      </article>
+
+      <!-- 07 -->
+      <article class="card" data-tags="write data" style="--c: var(--c7)">
+        <div class="card-head"><span class="num">07</span><h3>AcademicForge</h3></div>
+        <p class="one-liner">一个“选配站 + 安装器”。它把多套学术 Skill 汇总在一起，按需勾选后一键生成安装命令，本身不写核心内容。</p>
+        <div class="badges">
+          <span class="badge">作者 HughYau</span>
+          <span class="badge">支持 Claude Code / OpenCode / Codex</span>
+          <span class="badge gray">许可证显示为 Other</span>
+        </div>
+        <div class="grid2">
+          <div class="block">
+            <h4>主要功能</h4>
+            <ul>
+              <li>在网页上勾选需要的技能包，生成对应平台的安装命令</li>
+              <li>打包的内容包括：K-Dense 的 scientific-agent-skills、AI-research-SKILLs、humanizer、superpowers、scientific-visualization</li>
+              <li>内置 Claude Science 的 32 个技能，涵盖文献综述、出版级图表、结构预测等</li>
+            </ul>
+          </div>
+          <div class="block">
+            <h4>主要场景</h4>
+            <ul>
+              <li>想一次装好一批学术技能，又不想逐个找仓库的人</li>
+              <li>在 Windows 上使用（提供 PowerShell 安装脚本）</li>
+            </ul>
+          </div>
+        </div>
+        <div class="caution"><b>区别提示：</b>它不是独立的写作工具，技能内容来自别人的仓库。有第三方目录把它评价为“转手打包他人成果”，若需要深入使用，建议直接去原仓库阅读各自的文档。</div>
+      </article>
+
+      <!-- 08 -->
+      <article class="card" data-tags="search write medical" style="--c: var(--c8)">
+        <div class="card-head"><span class="num">08</span><h3>medical-research-skills</h3></div>
+        <p class="one-liner">面向医学与生物医学研究的技能库，超过 550 个 SKILL.md。覆盖证据检索、研究方案设计、数据分析、SCI 写作等环节。</p>
+        <div class="badges">
+          <span class="badge">作者 AIPOCH</span>
+          <span class="badge">支持 Claude Code、Codex</span>
+          <span class="badge">MIT 许可</span>
+          <span class="badge">技能上线前经 MedSkillAudit 审核</span>
+        </div>
+        <div class="grid2">
+          <div class="block">
+            <h4>主要功能</h4>
+            <ul>
+              <li><b>证据洞察</b>：PubMed 检索式构建、证据分级、批判性评价、研究空白识别</li>
+              <li><b>方案设计</b>：研究类型选择、样本量计算、因果推断规划、验证策略</li>
+              <li><b>数据分析</b>：R/Python 生信代码、统计建模、机器学习流程、结果可视化</li>
+              <li><b>学术写作</b>：SCI 稿件的 Methods/Results/Discussion、Meta 分析叙述、摘要、投稿信</li>
+            </ul>
+          </div>
+          <div class="block">
+            <h4>主要场景</h4>
+            <ul>
+              <li>临床研究或基础医学课题的选题、文献检索与设计</li>
+              <li>医学数据分析与 Meta 分析</li>
+              <li>SCI 论文撰写与投稿材料准备</li>
+            </ul>
+          </div>
+        </div>
+        <div class="caution"><b>注意：</b>专门针对医学领域，其他学科用不上。技能数量多，建议按需选择安装，而不是整体安装。涉及临床数据、伦理和统计结论时，仍需人工核实。</div>
+      </article>
+
+    </div>
+  </section>
+
+  <section>
+    <h2>四、主要区别（按维度）</h2>
+    <p class="sub">把 8 个项目放在几个关键维度上对比</p>
+    <div class="matrix-wrap">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th style="text-align:left">维度</th>
+            <th style="text-align:left">01 / 02 ARS</th>
+            <th style="text-align:left">03 中文三件套</th>
+            <th style="text-align:left">04 / 05 写作表达</th>
+            <th style="text-align:left">06 检索 MCP</th>
+            <th style="text-align:left">07 合集</th>
+            <th style="text-align:left">08 医学</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="name">核心定位</td>
+            <td>全流程编排与审稿</td>
+            <td>中文阅读、写作、科学计算</td>
+            <td>改写语言与论断</td>
+            <td>文献检索与下载</td>
+            <td>技能选配与安装</td>
+            <td>医学科研全流程技能库</td>
+          </tr>
+          <tr>
+            <td class="name">使用方式</td>
+            <td>插件命令 / 单 skill 路由</td>
+            <td>三个 skill 分别调用，可串联</td>
+            <td>提示词或 skill，改写文本</td>
+            <td>MCP 服务，在对话中调用</td>
+            <td>网页或脚本生成安装命令</td>
+            <td>按技能文件夹单独安装</td>
+          </tr>
+          <tr>
+            <td class="name">语言侧重</td>
+            <td>英文为主（有中文文档）</td>
+            <td>中文优先</td>
+            <td>英文为主，05 有中文版</td>
+            <td>多源英文数据库</td>
+            <td>不限</td>
+            <td>英文为主</td>
+          </tr>
+          <tr>
+            <td class="name">学科范围</td>
+            <td>通用</td>
+            <td>通用写作 + 偏光电工程计算</td>
+            <td>通用</td>
+            <td>通用</td>
+            <td>综合，取决于所选技能包</td>
+            <td>仅医学与生物医学</td>
+          </tr>
+          <tr>
+            <td class="name">是否动正文内容</td>
+            <td>是（可起草整篇，但官方建议由作者负责）</td>
+            <td>是（起草和润色）</td>
+            <td>是（只改表达，声称不改数据）</td>
+            <td>否</td>
+            <td>取决于所装技能</td>
+            <td>是（写作类技能）</td>
+          </tr>
+          <tr>
+            <td class="name">主要风险点</td>
+            <td>AI 可能编造引文，审稿意见可能漏判</td>
+            <td>科学计算偏特定领域，需自行验证</td>
+            <td>可能过度改写、掩盖真实局限</td>
+            <td>版权（可选的 Sci-Hub 通道）</td>
+            <td>依赖原仓库，质量参差</td>
+            <td>医学结论需人工核实</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>五、怎么选</h2>
+    <p class="sub">先确定你的需求在哪个环节，再选对应的工具。多数情况下可以组合使用。</p>
+    <div class="pick">
+      <div class="pick-item">
+        <h4>想要一套完整的写作流程</h4>
+        <p class="use">选 01（Claude Code）或 02（Codex）</p>
+        <p>从文献综述、写作、模拟审稿到修改定稿都覆盖。遇到引文核查和模拟审稿，建议配合人工复核。</p>
+      </div>
+      <div class="pick-item">
+        <h4>中文论文，需要读文献和做图</h4>
+        <p class="use">选 03</p>
+        <p>读 PDF 生成报告和组会 PPT，写中文章节，用 MATLAB/Python 出图。</p>
+      </div>
+      <div class="pick-item">
+        <h4>只想让文字更直接、少防御感</h4>
+        <p class="use">选 04</p>
+        <p>适合改摘要、引言、结论，写 rebuttal 前自查。注意保留必要的局限。</p>
+      </div>
+      <div class="pick-item">
+        <h4>英文稿有明显的 AI 腔</h4>
+        <p class="use">选 05</p>
+        <p>去套话、保留数字和引文，同时检查论断与证据是否对应。改完仍要逐句核对。</p>
+      </div>
+      <div class="pick-item">
+        <h4>需要在对话里直接搜文献、下下来</h4>
+        <p class="use">选 06</p>
+        <p>作为 MCP 服务接入，负责检索和下载，不负责写作。可以和 01、03 等搭配使用。</p>
+      </div>
+      <div class="pick-item">
+        <h4>想一次装好一批技能</h4>
+        <p class="use">选 07</p>
+        <p>适合快速试用。装完后最好去原仓库确认每个技能的用法。</p>
+      </div>
+      <div class="pick-item">
+        <h4>医学或生物医学课题</h4>
+        <p class="use">选 08</p>
+        <p>覆盖证据检索、设计、分析和写作。按需安装单个技能，不建议整体安装。</p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:28px;font-size:17px">典型组合</h3>
+    <div class="flow">
+      <span>06 检索下载</span><i>→</i>
+      <span>01 / 03 阅读与写作</span><i>→</i>
+      <span>04 / 05 改表达</span><i>→</i>
+      <span>01 引用检查与模拟审稿</span><i>→</i>
+      <span>人工逐条核对引文与数据</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>六、说明</h2>
+    <div class="note">
+      本页内容根据各项目公开的 README、官方文档、更新日志以及第三方评测整理，截至 2026 年 12 月。README 中的功能描述和星标数会随版本变化，使用前请以原仓库为准。部分同名仓库（如 academic-humanizer、anti-defensive-writing）存在多个版本，本页按图片中最可能对应的版本进行描述。
+    </div>
+  </section>
+
+</main>
+
+<footer>AI 论文 Skills 对比 · 仅供参考，使用前请核对原仓库的许可证与使用条款</footer>
+
+<script>
+  (function () {
+    var buttons = document.querySelectorAll('#filters button');
+    var cards = document.querySelectorAll('#cards .card');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        buttons.forEach(function (b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        var f = btn.getAttribute('data-filter');
+        cards.forEach(function (card) {
+          var tags = card.getAttribute('data-tags') || '';
+          var show = f === 'all' || tags.split(' ').indexOf(f) !== -1;
+          card.style.display = show ? '' : 'none';
+        });
+      });
+    });
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>研究生科研 Skill：不同领域怎么选</title>
+<style>
+  :root {
+    --bg: #f6f7fb; --card: #fff; --text: #1f2330; --muted: #6b7280; --line: #e5e7eb; --accent: #4f46e5;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+  header { background: linear-gradient(135deg, #0f172a, #334155 60%, #4f46e5); color: #fff; padding: 46px 24px 38px; }
+  header h1 { margin: 0 0 8px; font-size: 30px; }
+  header p { margin: 0; opacity: .9; max-width: 900px; }
+  main { max-width: 1140px; margin: 0 auto; padding: 24px; }
+  section { margin-bottom: 40px; }
+  h2 { font-size: 22px; margin: 0 0 6px; }
+  .sub { color: var(--muted); margin: 0 0 16px; font-size: 14px; }
+  .note { background: #fff8e6; border: 1px solid #f7d98a; color: #7a5a00; padding: 12px 16px; border-radius: 10px; font-size: 14px; margin-bottom: 20px; }
+  .matrix-wrap { overflow-x: auto; background: var(--card); border-radius: 14px; box-shadow: 0 1px 3px rgba(0,0,0,.05); }
+  table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+  th, td { padding: 10px 8px; border-bottom: 1px solid var(--line); text-align: center; vertical-align: middle; }
+  th { background: #f9fafb; font-weight: 600; font-size: 12.5px; color: #374151; white-space: nowrap; }
+  td.name { text-align: left; font-weight: 600; padding-left: 14px; white-space: nowrap; }
+  td.name .rank { display: inline-block; min-width: 22px; color: var(--muted); font-weight: 400; }
+  td.name .tag { display: inline-block; margin-left: 6px; font-size: 11px; font-weight: 400; color: #3730a3; background: #eef2ff; padding: 1px 7px; border-radius: 999px; }
+  td.stars { font-variant-numeric: tabular-nums; font-weight: 600; }
+  td.full { color: var(--accent); font-size: 16px; }
+  td.part { color: #d97706; font-size: 16px; }
+  td.none { color: #d1d5db; font-size: 16px; }
+  .legend { font-size: 13px; color: var(--muted); margin-top: 8px; }
+
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .filters button { border: 1px solid var(--line); background: #fff; padding: 6px 14px; border-radius: 999px; cursor: pointer; font-size: 13px; color: var(--text); }
+  .filters button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  .cards { display: grid; gap: 16px; }
+  .card { background: var(--card); border-radius: 14px; padding: 20px 24px; border-left: 6px solid var(--c); box-shadow: 0 1px 3px rgba(0,0,0,.05); }
+  .card-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .card-head .num { font-size: 22px; font-weight: 800; color: var(--c); }
+  .card-head h3 { margin: 0; font-size: 18px; word-break: break-all; }
+  .card-head .stars { margin-left: auto; font-size: 14px; color: var(--muted); }
+  .card-head .stars b { color: var(--text); font-size: 16px; }
+  .one-liner { margin: 6px 0 12px; font-size: 15px; color: #374151; }
+  .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .badge { font-size: 12px; padding: 2px 10px; border-radius: 999px; background: #eef2ff; color: #3730a3; }
+  .badge.gray { background: #f3f4f6; color: #374151; }
+  .badge.warn { background: #fff1f2; color: #9f1239; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 760px) { .grid2 { grid-template-columns: 1fr; } }
+  .block h4 { margin: 0 0 6px; font-size: 14px; color: var(--c); }
+  .block ul { margin: 0; padding-left: 18px; font-size: 14px; color: #374151; }
+  .block li { margin-bottom: 4px; }
+  .caution { margin-top: 12px; font-size: 13px; color: #7f1d1d; background: #fef2f2; border-radius: 8px; padding: 9px 12px; }
+
+  .disc { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+  .disc-item { background: var(--card); border-radius: 12px; padding: 16px 18px; box-shadow: 0 1px 2px rgba(0,0,0,.04); border-top: 4px solid var(--c); }
+  .disc-item h4 { margin: 0 0 6px; font-size: 15px; }
+  .disc-item .use { color: var(--accent); font-weight: 600; font-size: 14px; margin: 0 0 6px; }
+  .disc-item p { margin: 0; font-size: 14px; color: #374151; }
+
+  .diff-table td, .diff-table th { text-align: left; vertical-align: top; white-space: normal; }
+  .diff-table td.name { white-space: nowrap; }
+
+  footer { color: var(--muted); font-size: 13px; text-align: center; padding: 24px 0 40px; }
+</style>
+</head>
+<body>
+
+<div style="background:#fff7ed;border-bottom:1px solid #fed7aa;color:#9a3412;padding:10px 20px;font-size:13.5px;text-align:center;">
+  <b>归档页</b> · 按学科选 Skill 的旧清单。CS / 工科日常请走
+  <a href="AI论文工具总汇总.html#nine" style="color:#0f766e;font-weight:600;">计算机专业 · 九步写论文</a>（本页为旧多学科归档）
+</div>
+
+<header>
+  <h1>研究生科研 Skill：不同领域怎么选？</h1>
+  <p>对比图中列出的 13 个 Skill。按“适用领域”分成三类：各领域通用、特定学科、特定任务。星数取自图片，为图片截取时的数据。</p>
+</header>
+
+<main>
+
+  <section>
+    <h2>一、总览</h2>
+    <p class="sub">按图中的排序，并标出适用领域与主要作用</p>
+    <div class="matrix-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="text-align:left">Skill</th>
+            <th>适用领域</th>
+            <th style="text-align:left">主要作用</th>
+            <th>GitHub ★（图中）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="name"><span class="rank">01</span>Academic Research Skills<span class="tag">Claude Code</span></td><td>各领域均适用</td><td style="text-align:left">苏格拉底式选题与论文架构</td><td class="stars">55,840</td></tr>
+          <tr><td class="name"><span class="rank">02</span>Nature Skills<span class="tag">Claude / Codex</span></td><td>各领域均适用</td><td style="text-align:left">论文阅读到投稿的工具箱</td><td class="stars">52,750</td></tr>
+          <tr><td class="name"><span class="rank">03</span>PaperSpine<span class="tag">Codex / Claude</span></td><td>各领域均适用</td><td style="text-align:left">围绕证据组织论文的工作台</td><td class="stars">6,224</td></tr>
+          <tr><td class="name"><span class="rank">04</span>Supervisor Skills<span class="tag">通用 Agent</span></td><td>各领域均适用</td><td style="text-align:left">用导师式问题检查论文</td><td class="stars">12,027</td></tr>
+          <tr><td class="name"><span class="rank">05</span>Codex Claude Academic Skills<span class="tag">中文</span></td><td>各领域均适用</td><td style="text-align:left">中文科研写作与文档工具箱</td><td class="stars">5,773</td></tr>
+          <tr><td class="name"><span class="rank">06</span>Humanizer<span class="tag">去 AI 味</span></td><td>各领域均适用</td><td style="text-align:left">去除 AI 味，清理模板化和空泛表达</td><td class="stars">66,247</td></tr>
+          <tr><td class="name"><span class="rank">07</span>Anti-defensive Writing<span class="tag">写作原则</span></td><td>各领域均适用</td><td style="text-align:left">减少防御性写作</td><td class="stars">5,491</td></tr>
+          <tr><td class="name"><span class="rank">08</span>Scientific Agent Skills<span class="tag">科学计算</span></td><td>自然科学</td><td style="text-align:left">数据库、科学计算、统计与设计</td><td class="stars">56,471</td></tr>
+          <tr><td class="name"><span class="rank">09</span>AI Research Skills<span class="tag">ML 工程</span></td><td>人工智能</td><td style="text-align:left">训练、微调、评测和论文写作</td><td class="stars">14,354</td></tr>
+          <tr><td class="name"><span class="rank">10</span>Research Paper Writing Skills<span class="tag">写作</span></td><td>论文写作</td><td style="text-align:left">结构、论证与证据组织</td><td class="stars">8,178</td></tr>
+          <tr><td class="name"><span class="rank">11</span>Codex Autoresearch<span class="tag">优化循环</span></td><td>计算实验</td><td style="text-align:left">围绕固定指标反复优化</td><td class="stars">3,151</td></tr>
+          <tr><td class="name"><span class="rank">12</span>Auto Research in Sleep (ARIS)<span class="tag">自动科研</span></td><td>AI 研究</td><td style="text-align:left">构思、实验、审核与写作</td><td class="stars">18,872</td></tr>
+          <tr><td class="name"><span class="rank">13</span>Superpowers<span class="tag">软件工程</span></td><td>软件工程</td><td style="text-align:left">开发、测试、排错与验证</td><td class="stars">314,421</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>二、功能覆盖矩阵</h2>
+    <p class="sub">根据各项目公开的 README 与说明整理，反映能力范围，不代表实测效果</p>
+    <div class="matrix-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="text-align:left">Skill</th>
+            <th>选题/文献</th>
+            <th>阅读理解</th>
+            <th>论文架构</th>
+            <th>写作成稿</th>
+            <th>表达/去 AI 味</th>
+            <th>审稿/返修</th>
+            <th>统计与数据</th>
+            <th>实验与训练</th>
+            <th>图表/PPT</th>
+            <th>代码开发</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="name">01 Academic Research Skills</td><td class="full">●</td><td class="part">◐</td><td class="full">●</td><td class="full">●</td><td class="part">◐</td><td class="full">●</td><td class="part">◐</td><td class="none">○</td><td class="none">○</td><td class="none">○</td></tr>
+          <tr><td class="name">02 Nature Skills</td><td class="part">◐</td><td class="full">●</td><td class="part">◐</td><td class="full">●</td><td class="full">●</td><td class="full">●</td><td class="part">◐</td><td class="none">○</td><td class="full">●</td><td class="none">○</td></tr>
+          <tr><td class="name">03 PaperSpine</td><td class="part">◐</td><td class="part">◐</td><td class="full">●</td><td class="full">●</td><td class="part">◐</td><td class="part">◐</td><td class="part">◐</td><td class="none">○</td><td class="full">●</td><td class="none">○</td></tr>
+          <tr><td class="name">04 Supervisor Skills</td><td class="part">◐</td><td class="none">○</td><td class="part">◐</td><td class="none">○</td><td class="part">◐</td><td class="full">●</td><td class="none">○</td><td class="none">○</td><td class="part">◐</td><td class="none">○</td></tr>
+          <tr><td class="name">05 Codex Claude Academic Skills</td><td class="part">◐</td><td class="full">●</td><td class="part">◐</td><td class="full">●</td><td class="part">◐</td><td class="part">◐</td><td class="full">●</td><td class="none">○</td><td class="full">●</td><td class="none">○</td></tr>
+          <tr><td class="name">06 Humanizer</td><td class="none">○</td><td class="none">○</td><td class="none">○</td><td class="part">◐</td><td class="full">●</td><td class="none">○</td><td class="none">○</td><td class="none">○</td><td class="none">○</td><td class="none">○</td></tr>
+          <tr><td class="name">07 Anti-defensive Writing</td><td class="none">○</td><td class="none">○</td><td class="part">◐</td><td class="part">◐</td><td class="full">●</td><td class="part">◐</td><td class="none">○</td><td class="none">○</td><td class="none">○</td><td class="none">○</td></tr>
+          <tr><td class="name">08 Scientific Agent Skills</td><td class="full">●</td><td class="part">◐</td><td class="none">○</td><td class="none">○</td><td class="none">○</td><td class="none">○</td><td class="full">●</td><td class="full">●</td><td class="full">●</td><td class="part">◐</td></tr>
+          <tr><td class="name">09 AI Research Skills</td><td class="full">●</td><td class="part">◐</td><td class="full">●</td><td class="full">●</td><td class="none">○</td><td class="none">○</td><td class="part">◐</td><td class="full">●</td><td class="part">◐</td><td class="full">●</td></tr>
+          <tr><td class="name">10 Research Paper Writing Skills</td><td class="none">○</td><td class="none">○</td><td class="full">●</td><td class="full">●</td><td class="part">◐</td><td class="part">◐</td><td class="none">○</td><td class="none">○</td><td class="none">○</td><td class="none">○</td></tr>
+          <tr><td class="name">11 Codex Autoresearch</td><td class="none">○</td><td class="none">○</td><td class="none">○</td><td class="none">○</td><td class="none">○</td><td class="none">○</td><td class="part">◐</td><td class="full">●</td><td class="none">○</td><td class="full">●</td></tr>
+          <tr><td class="name">12 ARIS（Auto Research in Sleep）</td><td class="full">●</td><td class="part">◐</td><td class="full">●</td><td class="full">●</td><td class="none">○</td><td class="full">●</td><td class="part">◐</td><td class="full">●</td><td class="full">●</td><td class="part">◐</td></tr>
+          <tr><td class="name">13 Superpowers</td><td class="none">○</td><td class="none">○</td><td class="none">○</td><td class="none">○</td><td class="none">○</td><td class="part">◐</td><td class="none">○</td><td class="none">○</td><td class="none">○</td><td class="full">●</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="legend">● 有明确支持 ｜ ◐ 部分或间接支持 ｜ ○ 基本不涉及</p>
+  </section>
+
+  <section>
+    <h2>三、逐个详解</h2>
+    <p class="sub">点击筛选，按使用场景查找</p>
+
+    <div class="filters" id="filters">
+      <button class="active" data-filter="all">全部</button>
+      <button data-filter="general">各领域通用</button>
+      <button data-filter="write">写作与表达</button>
+      <button data-filter="review">审稿与返修</button>
+      <button data-filter="science">自然科学</button>
+      <button data-filter="ai">AI / 计算</button>
+      <button data-filter="code">代码开发</button>
+    </div>
+
+    <div class="cards" id="cards">
+
+      <article class="card" data-tags="general flow review" style="--c:#e5484d">
+        <div class="card-head"><span class="num">01</span><h3>Academic Research Skills</h3><span class="stars"><b>55,840</b> ★</span></div>
+        <p class="one-liner">Claude Code 的学术全流程插件：Deep Research、Academic Paper、模拟审稿与 10 阶段流水线，从选题一直覆盖到定稿。</p>
+        <div class="badges"><span class="badge">作者 Imbad0202</span><span class="badge">Claude Code 插件</span><span class="badge gray">各领域均适用</span></div>
+        <div class="grid2">
+          <div class="block" style="--c:#e5484d"><h4>主要功能</h4><ul>
+            <li>苏格拉底式引导选题（<code>/ars-plan</code>）</li>
+            <li>文献综述、事实核查、PRISMA 系统综述</li>
+            <li>大纲、写作、引用检查、修订、LaTeX 转换</li>
+            <li>多视角模拟审稿，并生成修改路线图</li>
+          </ul></div>
+          <div class="block" style="--c:#e5484d"><h4>主要场景</h4><ul>
+            <li>从选题到投稿的全流程，需要有人带着走完</li>
+            <li>投稿前模拟审稿，提前发现问题</li>
+            <li>拿到审稿意见后整理修改计划</li>
+          </ul></div>
+        </div>
+        <div class="caution">官方强调 AI 是“副驾驶”，每阶段需要你确认。<code>/ars-full</code> 可一次性生成整篇论文，不适合直接用作提交正文。</div>
+      </article>
+
+      <article class="card" data-tags="general review write" style="--c:#f59e0b">
+        <div class="card-head"><span class="num">02</span><h3>Nature Skills</h3><span class="stars"><b>52,750</b> ★</span></div>
+        <p class="one-liner">面向 Nature 风格投稿的技能套件，覆盖精读论文、写作润色、模拟审稿、返修回复和投稿级图表。</p>
+        <div class="badges"><span class="badge">作者 Yuan1z0825</span><span class="badge">Claude Code（wrapper）/ Codex</span><span class="badge gray">各领域均适用</span></div>
+        <div class="grid2">
+          <div class="block" style="--c:#f59e0b"><h4>主要功能</h4><ul>
+            <li><b>nature-reader</b>：图文对应、公式保留的中英对照全文 Markdown</li>
+            <li><b>nature-paper-card</b>：01–16 节结构化精读卡片，区分作者陈述与分析</li>
+            <li><b>nature-reviewer</b>：三份互盲审稿报告</li>
+            <li><b>nature-response</b>：逐条回复、cover letter、标红修改稿</li>
+            <li><b>nature-polishing / writing / figure</b>：润色、写作、投稿级图表</li>
+          </ul></div>
+          <div class="block" style="--c:#f59e0b"><h4>主要场景</h4><ul>
+            <li>精读外文论文并做中英对照</li>
+            <li>预投稿模拟评审</li>
+            <li>收到审稿意见后起草回复</li>
+          </ul></div>
+        </div>
+        <div class="caution">不同子技能的成熟度不同，README 中部分标为 Draft 或 Beta。Claude Code 需要自己写 wrapper，不能直接用脚本安装。</div>
+      </article>
+
+      <article class="card" data-tags="general write" style="--c:#14b8a6">
+        <div class="card-head"><span class="num">03</span><h3>PaperSpine</h3><span class="stars"><b>6,224</b> ★</span></div>
+        <p class="one-liner">以证据为核心的论文写作代理：先把素材登记为证据，再围绕已确认的贡献组织论文，而不是只做润色。</p>
+        <div class="badges"><span class="badge">作者 WUBING2023</span><span class="badge">Codex / Claude Code</span><span class="badge gray">各领域均适用</span></div>
+        <div class="grid2">
+          <div class="block" style="--c:#14b8a6"><h4>主要功能</h4><ul>
+            <li><b>证据账本</b>：给素材、分析结果、数字和引用编号，并绑定到具体的论断</li>
+            <li><b>贡献优先</b>：确认贡献之前不开始实质写作</li>
+            <li><b>结果即验证</b>：每个主要结果都要支持至少一条贡献</li>
+            <li>12 阶段编排，输出 LaTeX、PDF、Word</li>
+            <li>5 个阶段 Skill：study、followwriting、figures、review、deliver</li>
+          </ul></div>
+          <div class="block" style="--c:#14b8a6"><h4>主要场景</h4><ul>
+            <li>从素材或已有论文出发，写期刊、会议、课程报告或竞赛论文</li>
+            <li>需要严格核对论断证据的科研写作</li>
+          </ul></div>
+        </div>
+        <div class="caution">流程较重，需要多次确认贡献和动机。可选的 Web 工作台目前仅支持 Windows x64。</div>
+      </article>
+
+      <article class="card" data-tags="general review" style="--c:#8b5cf6">
+        <div class="card-head"><span class="num">04</span><h3>Supervisor Skills</h3><span class="stars"><b>12,027</b> ★</span></div>
+        <p class="one-liner">以“导师式问题”检查论文。核心是 pre-submission-reviewer，在投稿前几天按严重程度给出问题清单，但不直接改稿。</p>
+        <div class="badges"><span class="badge">作者 HKUSTDial</span><span class="badge">通用 Agent（npx skills add）</span><span class="badge gray">各领域均适用</span></div>
+        <div class="grid2">
+          <div class="block" style="--c:#8b5cf6"><h4>主要功能</h4><ul>
+            <li>从宏观逻辑、写作细节、英语语法、LaTeX、图表质量五个维度审查</li>
+            <li>输出 CRITICAL / MAJOR / MINOR 问题清单，附修改建议</li>
+            <li>可选的查新和引文完整性检查（需要检索能力）</li>
+            <li>另有 idea-evaluator 等 11 个锚点技能，可评估研究想法</li>
+          </ul></div>
+          <div class="block" style="--c:#8b5cf6"><h4>主要场景</h4><ul>
+            <li>投稿前 3–5 天做一次外部审查</li>
+            <li>大改或返修后的自查</li>
+            <li>非英语母语作者检查语法与 Chinglish 表达</li>
+          </ul></div>
+        </div>
+        <div class="caution">它输出的是问题清单，不是改稿结果。没有检索能力时，查新部分会被跳过。</div>
+      </article>
+
+      <article class="card" data-tags="general write" style="--c:#0ea5e9">
+        <div class="card-head"><span class="num">05</span><h3>Codex Claude Academic Skills</h3><span class="stars"><b>5,773</b> ★</span></div>
+        <p class="one-liner">面向中文科研用户的三件套：读文献出报告和 PPT、写中文论文、做科学计算与图表。</p>
+        <div class="badges"><span class="badge">作者 zLanqing</span><span class="badge">Claude Code + Codex</span><span class="badge">MIT 许可</span><span class="badge gray">各领域均适用（计算部分偏光电）</span></div>
+        <div class="grid2">
+          <div class="block" style="--c:#0ea5e9"><h4>三个子技能</h4><ul>
+            <li><b>office-academic-skill</b>：PDF 转阅读报告，生成组会、答辩 PPT</li>
+            <li><b>research-writing-skill</b>：章节撰写、润色、审稿回复</li>
+            <li><b>scientific-toolkit-skill</b>：MATLAB/Python 计算与期刊级图表</li>
+          </ul></div>
+          <div class="block" style="--c:#0ea5e9"><h4>主要场景</h4><ul>
+            <li>中文论文写作和组会汇报</li>
+            <li>用 MATLAB/Python 做仿真并生成论文配图</li>
+          </ul></div>
+        </div>
+        <div class="caution">科学计算部分偏光电信息工程，其他学科需要自行调整。</div>
+      </article>
+
+      <article class="card" data-tags="general write" style="--c:#22c55e">
+        <div class="card-head"><span class="num">06</span><h3>Humanizer</h3><span class="stars"><b>66,247</b> ★</span></div>
+        <p class="one-liner">去除 AI 写作的痕迹，例如“不是 X 而是 Y”的句式、三连排比、过度加粗和空泛表达，同时保留原文的意思。</p>
+        <div class="badges"><span class="badge">推测为 blader/humanizer（通用版）</span><span class="badge">v4.0.0，MIT</span><span class="badge gray">各领域均适用</span></div>
+        <div class="grid2">
+          <div class="block" style="--c:#22c55e"><h4>主要功能</h4><ul>
+            <li>依据 Wikipedia “AI 写作标志”指南，检查 26 类模式</li>
+            <li>先标出痕迹，再重写，最后核对事实、数字、引用是否丢失</li>
+            <li>可以直接处理文件中的文字部分，不改代码和数据</li>
+          </ul></div>
+          <div class="block" style="--c:#22c55e"><h4>主要场景</h4><ul>
+            <li>博客、报告、说明文档的表达润色</li>
+            <li>论文表达的初步去 AI 味（学术稿建议用学术版，如 academic-humanizer）</li>
+          </ul></div>
+        </div>
+        <div class="caution">作者声明它不以绕过 AI 检测器为目标。学术场景中，数字、引文和限定语需人工核对，不能完全交给它。</div>
+      </article>
+
+      <article class="card" data-tags="general write review" style="--c:#ec4899">
+        <div class="card-head"><span class="num">07</span><h3>Anti-defensive Writing</h3><span class="stars"><b>5,491</b> ★</span></div>
+        <p class="one-liner">减少论文中的防御性表达，例如多余的免责声明和层层叠加的模糊限定，让摘要、引言和结论更直接。</p>
+        <div class="badges"><span class="badge">Kiterlin / Adkid-Zephyr 等多个仓库</span><span class="badge gray">各领域均适用</span></div>
+        <div class="grid2">
+          <div class="block" style="--c:#ec4899"><h4>主要功能</h4><ul>
+            <li>删除不必要的免责声明，把“我们不声称……”改为正向界定</li>
+            <li>把真正的方法局限集中到方法或局限章节</li>
+          </ul></div>
+          <div class="block" style="--c:#ec4899"><h4>主要场景</h4><ul>
+            <li>改写摘要、引言、结论</li>
+            <li>rebuttal 前的自查</li>
+          </ul></div>
+        </div>
+        <div class="caution">有第三方评测指出，有些规则可能掩盖真实局限，使用时要保留影响效度、伦理和可复现性的必要限定。</div>
+      </article>
+
+      <article class="card" data-tags="science write" style="--c:#06b6d4">
+        <div class="card-head"><span class="num">08</span><h3>Scientific Agent Skills</h3><span class="stars"><b>56,471</b> ★</span></div>
+        <p class="one-liner">K-Dense 维护的 177 个科学技能，覆盖数据库检索、科学计算、统计分析和实验设计，主要面向自然科学。</p>
+        <div class="badges"><span class="badge">K-Dense-AI</span><span class="badge">177 个技能</span><span class="badge">自然科学</span></div>
+        <div class="grid2">
+          <div class="block" style="--c:#06b6d4"><h4>主要功能</h4><ul>
+            <li><b>database-lookup</b>：覆盖 80 个数据库，检索可复现、可审计</li>
+            <li><b>statistical-analysis</b>：检验选择、假设检查、效应量、功效分析、APA 报告</li>
+            <li><b>experimental-design</b>：随机化、区组、析因设计，避免伪重复</li>
+          </ul></div>
+          <div class="block" style="--c:#06b6d4"><h4>主要场景</h4><ul>
+            <li>物理、化学、生物等实验数据的统计分析</li>
+            <li>实验开始前的设计与样本量规划</li>
+            <li>文献和数据库的精确检索</li>
+          </ul></div>
+        </div>
+        <div class="caution">技能本身强调，数值检查不能证明假设成立，统计结论还需要研究者判断。</div>
+      </article>
+
+      <article class="card" data-tags="ai write" style="--c:#6366f1">
+        <div class="card-head"><span class="num">09</span><h3>AI Research Skills</h3><span class="stars"><b>14,354</b> ★</span></div>
+        <p class="one-liner">Orchestra Research 维护的 98 个 AI 研究工程技能，覆盖模型训练、微调、分布式、评测、推理，以及机器学习论文写作。</p>
+        <div class="badges"><span class="badge">Orchestra-Research</span><span class="badge">98 个技能 / 23 类</span><span class="badge">人工智能</span></div>
+        <div class="grid2">
+          <div class="block" style="--c:#6366f1"><h4>主要功能</h4><ul>
+            <li>微调：Axolotl、LLaMA-Factory、Unsloth、PEFT</li>
+            <li>后训练：TRL、GRPO、OpenRLHF、verl 等</li>
+            <li>分布式训练与推理：DeepSpeed、FSDP、vLLM、SGLang 等</li>
+            <li>评测：lm-evaluation-harness、BigCode、NeMo Evaluator</li>
+            <li>论文写作：NeurIPS、ICML、ICLR、ACL 等 LaTeX 模板，引用验证</li>
+          </ul></div>
+          <div class="block" style="--c:#6366f1"><h4>主要场景</h4><ul>
+            <li>AI 方向的实验从搭建、训练到评测</li>
+            <li>机器学习论文的排版和引用核对</li>
+          </ul></div>
+        </div>
+        <div class="caution">主要面向机器学习工程，对非 AI 方向的研究帮助有限。</div>
+      </article>
+
+      <article class="card" data-tags="write review" style="--c:#a855f7">
+        <div class="card-head"><span class="num">10</span><h3>Research Paper Writing Skills</h3><span class="stars"><b>8,178</b> ★</span></div>
+        <p class="one-liner">这是一类论文写作技能，核心是“结构 + 论证 + 证据”：先画论证链，再写段落，每个主要论断都要有对应证据。</p>
+        <div class="badges"><span class="badge">仓库名称有多个版本</span><span class="badge gray">论文写作</span></div>
+        <div class="grid2">
+          <div class="block" style="--c:#a855f7"><h4>主要功能</h4><ul>
+            <li>先定义问题、缺口、核心论断和局限</li>
+            <li>建立 claim–evidence 对照表，每个论断对应结果、图表或引用</li>
+            <li>每段只承担一个论证任务，段首句点明主旨</li>
+            <li>用“怀疑型审稿人”视角做自查</li>
+          </ul></div>
+          <div class="block" style="--c:#a855f7"><h4>主要场景</h4><ul>
+            <li>ML、CV、NLP 等方向的论文结构设计</li>
+            <li>摘要、引言、方法、实验章节的分节改写</li>
+          </ul></div>
+        </div>
+        <div class="caution">图中的星数对应的具体仓库无法唯一确定，可能是 master-cai、YuanyuanMa03 等版本，请以图中名称搜索为准。</div>
+      </article>
+
+      <article class="card" data-tags="ai code" style="--c:#f97316">
+        <div class="card-head"><span class="num">11</span><h3>Codex Autoresearch</h3><span class="stars"><b>3,151</b> ★</span></div>
+        <p class="one-liner">固定指标循环：修改一处 → 运行验证命令取数 → 指标变好且守护检查通过就保留，否则回滚，直到达到目标。</p>
+        <div class="badges"><span class="badge">leo-lilinxiao / TheGreenCedar 等版本</span><span class="badge gray">计算实验</span></div>
+        <div class="grid2">
+          <div class="block" style="--c:#f97316"><h4>主要功能</h4><ul>
+            <li>每次只改一个受控范围内的内容</li>
+            <li>每次实验都是一次 Git 提交，失败就回滚</li>
+            <li>可设置 Scope（修改范围）、Verify（指标命令）、Guard（守护检查）</li>
+            <li>适用于测试耗时、内存、模型 loss、包体积、报错数等可打印的指标</li>
+          </ul></div>
+          <div class="block" style="--c:#f97316"><h4>主要场景</h4><ul>
+            <li>调参或改进代码，指标可以量化</li>
+            <li>把重复的试错过程交给代理做</li>
+          </ul></div>
+        </div>
+        <div class="caution">只适合有稳定、可复现基准的场景。指标主观或测量很慢时收益有限。部分版本的示例会使用绕过审批的参数，请先确认沙箱和权限设置。</div>
+      </article>
+
+      <article class="card" data-tags="ai flow review" style="--c:#ef4444">
+        <div class="card-head"><span class="num">12</span><h3>Auto Research in Sleep（ARIS）</h3><span class="stars"><b>18,872</b> ★</span></div>
+        <p class="one-liner">Claude Code 的自动科研流水线：从找想法、跑小实验，到对抗式审稿、写论文和写返修，每一步由另一种模型审核。</p>
+        <div class="badges"><span class="badge">wanshuiyin</span><span class="badge">Claude Code</span><span class="badge">跨模型审稿</span><span class="badge gray">AI 研究</span></div>
+        <div class="grid2">
+          <div class="block" style="--c:#ef4444"><h4>主要流程</h4><ul>
+            <li><b>W1 idea-discovery</b>：文献综述 → 8–12 个想法 → 查新 → GPU 小规模验证</li>
+            <li><b>W1.5 experiment-bridge</b>：实现实验、跨模型代码审查、部署、收集结果</li>
+            <li><b>W2 auto-review-loop</b>：审核 → 修复 → 复跑，最多 4 轮</li>
+            <li><b>W3 paper-writing</b>：叙事 → 大纲 → 图表 → LaTeX → PDF</li>
+            <li><b>W4 rebuttal / W5 resubmit</b>：返修与换刊</li>
+          </ul></div>
+          <div class="block" style="--c:#ef4444"><h4>主要场景</h4><ul>
+            <li>有 GPU 服务器的 AI/ML 课题</li>
+            <li>想让多个模型互相审查，减少自我确认偏差</li>
+          </ul></div>
+        </div>
+        <div class="caution">需要 GPU 服务器、多个模型 API 和 LaTeX 环境，配置成本较高。自动化程度高，每一步仍需人工把关。</div>
+      </article>
+
+      <article class="card" data-tags="code" style="--c:#64748b">
+        <div class="card-head"><span class="num">13</span><h3>Superpowers</h3><span class="stars"><b>314,421</b> ★</span></div>
+        <p class="one-liner">面向编码代理的软件开发方法论：先设计，再写计划，再用测试驱动（TDD）开发，最后调试和验证。</p>
+        <div class="badges"><span class="badge">obra/superpowers</span><span class="badge gray">软件工程</span></div>
+        <div class="grid2">
+          <div class="block" style="--c:#64748b"><h4>主要功能</h4><ul>
+            <li>brainstorming：先澄清需求，形成设计文档</li>
+            <li>writing-plans：把任务拆成 2–5 分钟的小步骤</li>
+            <li>test-driven-development：先写失败测试，再写最少代码</li>
+            <li>systematic-debugging：先找根因，再修复，一次只改一处</li>
+            <li>verification-before-completion：确认真的修好才算完成</li>
+          </ul></div>
+          <div class="block" style="--c:#64748b"><h4>主要场景</h4><ul>
+            <li>科研代码、数据处理脚本、仿真程序的开发与调试</li>
+            <li>需要可靠测试和可复现结果的实验代码</li>
+          </ul></div>
+        </div>
+        <div class="caution">它解决的是“怎么写代码”，不处理论文写作本身。适合写代码的研究者，不适合只写论文的人。</div>
+      </article>
+
+    </div>
+  </section>
+
+  <section>
+    <h2>四、主要区别（按维度）</h2>
+    <div class="matrix-wrap">
+      <table class="diff-table">
+        <thead>
+          <tr>
+            <th style="text-align:left">维度</th>
+            <th style="text-align:left">全流程类（01、02、12）</th>
+            <th style="text-align:left">审稿与写作（03、04、10）</th>
+            <th style="text-align:left">表达类（06、07）</th>
+            <th style="text-align:left">学科工具（08、09）</th>
+            <th style="text-align:left">实验与代码（11、13）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="name">核心目标</td><td>从选题做到投稿</td><td>把论文结构和证据做扎实</td><td>让文字更自然、更直接</td><td>提供某学科的数据与计算能力</td><td>自动化实验或规范开发过程</td></tr>
+          <tr><td class="name">人工参与</td><td>每阶段确认</td><td>决定贡献和取舍</td><td>逐句核对</td><td>判断统计与设计</td><td>设定指标和守护条件</td></tr>
+          <tr><td class="name">典型产出</td><td>综述、大纲、初稿、审稿报告、回复</td><td>证据账本、问题清单、论文草稿</td><td>改写后的文字</td><td>检索结果、统计报告、实验设计</td><td>优化后的代码、测试通过的结果</td></tr>
+          <tr><td class="name">主要风险</td><td>编造引文，依赖过重</td><td>流程繁琐，证据绑定成本高</td><td>可能掩盖局限、改动数字</td><td>学科覆盖不均</td><td>指标设计不当导致“优化”偏离目标</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>五、按学科怎么选</h2>
+    <p class="sub">先看学科，再看任务，多数情况下可以组合使用</p>
+    <div class="disc">
+      <div class="disc-item" style="--c:#e5484d">
+        <h4>所有学科（入门首选）</h4>
+        <p class="use">01 Academic Research Skills、02 Nature Skills</p>
+        <p>覆盖选题、写作、模拟审稿和返修，适合第一次系统使用科研 Skill 的同学。</p>
+      </div>
+      <div class="disc-item" style="--c:#06b6d4">
+        <h4>自然科学（物理、化学、生物等）</h4>
+        <p class="use">08 Scientific Agent Skills</p>
+        <p>数据库检索、统计检验、实验设计，适合有实验数据的课题。</p>
+      </div>
+      <div class="disc-item" style="--c:#6366f1">
+        <h4>人工智能 / 机器学习</h4>
+        <p class="use">09 AI Research Skills + 12 ARIS</p>
+        <p>前者负责训练与评测工程，后者负责自动化研究流程。有 GPU 资源的课题优先考虑。</p>
+      </div>
+      <div class="disc-item" style="--c:#a855f7">
+        <h4>论文写作（结构与证据）</h4>
+        <p class="use">10 Research Paper Writing Skills、03 PaperSpine</p>
+        <p>适合论文结构还不稳定、需要明确论断与证据关系的写作阶段。</p>
+      </div>
+      <div class="disc-item" style="--c:#f97316">
+        <h4>计算实验与性能优化</h4>
+        <p class="use">11 Codex Autoresearch</p>
+        <p>指标明确（运行时间、内存、loss）时可以用它做反复试验，指标不稳定时不建议。</p>
+      </div>
+      <div class="disc-item" style="--c:#64748b">
+        <h4>软件工程 / 科研代码</h4>
+        <p class="use">13 Superpowers</p>
+        <p>实验代码和数据处理脚本需要测试和可靠调试时使用。</p>
+      </div>
+      <div class="disc-item" style="--c:#0ea5e9">
+        <h4>中文论文 / 组会汇报</h4>
+        <p class="use">05 Codex Claude Academic Skills</p>
+        <p>中文写作、读文献出 PPT、用 MATLAB/Python 出图三件套。</p>
+      </div>
+      <div class="disc-item" style="--c:#ec4899">
+        <h4>表达与审稿自查（所有学科）</h4>
+        <p class="use">04 Supervisor Skills、06 Humanizer、07 Anti-defensive Writing</p>
+        <p>投稿前做问题清单、去 AI 味、减少防御性表达，都可以与其他 Skill 搭配。</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>六、说明</h2>
+    <div class="note">
+      本页根据各项目公开的 README 与技能说明整理，星数采用图片中的数据，截至 2026 年 12 月。标注“推测”或“版本不确定”的项目，图中名称对应多个相似仓库，请以搜索结果为准。原图的学科分类（各领域均适用、自然科学、人工智能等）是原作者的划分，本页沿用这一分类。
+    </div>
+  </section>
+
+</main>
+
+<footer>研究生科研 Skill 对比 · 仅供参考，使用前请核对原仓库的许可证与使用条款</footer>
+
+<script>
+  (function () {
+    var buttons = document.querySelectorAll('#filters button');
+    var cards = document.querySelectorAll('#cards .card');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        buttons.forEach(function (b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        var f = btn.getAttribute('data-filter');
+        cards.forEach(function (card) {
+          var tags = (card.getAttribute('data-tags') || '').split(' ');
+          card.style.display = (f === 'all' || tags.indexOf(f) !== -1) ? '' : 'none';
+        });
+      });
+    });
+  })();
+</script>
+</body>
+</html>

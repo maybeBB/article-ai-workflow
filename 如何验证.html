@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>如何验证 AI 论文工具输出</title>
+<style>
+  :root {
+    --bg: #f5f7fa; --card: #fff; --text: #1e293b; --muted: #64748b; --line: #e2e8f0;
+    --accent: #0f766e; --ok: #047857; --warn: #b45309; --bad: #b91c1c;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "IBM Plex Sans", "PingFang SC", "Microsoft YaHei", sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+  header {
+    background:
+      radial-gradient(ellipse 70% 50% at 90% 0%, rgba(15,118,110,.4), transparent 55%),
+      linear-gradient(150deg, #0b1220, #134e4a 60%, #0f172a);
+    color: #fff; padding: 40px 24px 32px;
+  }
+  header h1 { margin: 0 0 8px; font-size: 26px; }
+  header p { margin: 0; max-width: 760px; opacity: .92; font-size: 15px; }
+  main { max-width: 960px; margin: 0 auto; padding: 24px; }
+  h2 { font-size: 19px; margin: 28px 0 8px; scroll-margin-top: 16px; }
+  h3 { font-size: 15px; margin: 0 0 6px; }
+  #双层验引, #金标准, #实验验证 { scroll-margin-top: 16px; }
+  .sub { color: var(--muted); font-size: 13.5px; margin: 0 0 12px; }
+  .panel { background: var(--card); border-radius: 12px; padding: 16px 18px; margin-bottom: 12px; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+  .info { background: #ecfeff; border: 1px solid #a5f3fc; color: #155e75; padding: 12px 14px; border-radius: 10px; font-size: 14px; margin: 12px 0; }
+  .note { background: #fff7ed; border: 1px solid #fed7aa; color: #9a3412; padding: 12px 14px; border-radius: 10px; font-size: 14px; margin: 12px 0; }
+  .wrap { overflow-x: auto; background: var(--card); border-radius: 12px; box-shadow: 0 1px 2px rgba(0,0,0,.04); margin-bottom: 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { padding: 9px 11px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  th { background: #f8fafc; color: #334155; white-space: nowrap; font-size: 12.5px; }
+  .ok { color: var(--ok); font-weight: 600; }
+  .warn { color: var(--warn); font-weight: 600; }
+  .bad { color: var(--bad); font-weight: 600; }
+  .tag { display: inline-block; font-size: 11.5px; padding: 1px 8px; border-radius: 999px; background: #ccfbf1; color: #115e59; margin-right: 4px; }
+  .n { display: inline-flex; width: 22px; height: 22px; align-items: center; justify-content: center; border-radius: 50%; background: var(--accent); color: #fff; font-size: 12px; font-weight: 700; margin-right: 6px; }
+  ul { margin: 6px 0 0; padding-left: 18px; font-size: 14px; }
+  li { margin-bottom: 5px; }
+  code { font-size: 12.5px; background: #f1f5f9; padding: 1px 6px; border-radius: 4px; }
+  a { color: #1d4ed8; }
+  footer { color: var(--muted); font-size: 13px; text-align: center; padding: 16px 0 36px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+  label.check { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; margin: 6px 0; }
+  label.check input { margin-top: 3px; }
+</style>
+</head>
+<body>
+
+<div style="background:#ecfeff;border-bottom:1px solid #a5f3fc;color:#155e75;padding:10px 20px;font-size:13.5px;text-align:center;">
+  专题附录 · 挂在九步的 <b>2 / 6 / 8</b>（精读测工具 · 实验表 · 验引）。
+  正式入口：<a href="AI论文工具总汇总.html#nine" style="color:#0f766e;font-weight:600;">计算机专业 · 九步写论文</a>
+</div>
+
+<header>
+  <h1>如何验证</h1>
+  <p>验证不是「感觉挺对」，而是对工具输出做可重复的核对：文献是否存在、论断是否被原文支撑、实验数字是否对得上、工具对比分数是否可信。存在性通过 ≠ 论断被支撑。</p>
+</header>
+
+<main>
+
+  <div class="info">
+    <b>三条铁律：</b>① 能点开原文才算过；② 用你熟的 2–3 篇「金标准」揭穿胡编；③ 存在性通过 ≠ 论断被支撑——两步都要做。
+  </div>
+
+  <h2>1. 先分清：你在验证什么</h2>
+  <div class="wrap">
+    <table>
+      <tr><th>输出类型</th><th>要验证的事</th><th>最快做法</th><th>失败信号</th></tr>
+      <tr>
+        <td>参考文献列表</td>
+        <td>这篇文是否真实存在</td>
+        <td>用标题/DOI 查 Semantic Scholar、DBLP、CrossRef、arXiv</td>
+        <td>搜不到、年份作者对不上、DOI 无效</td>
+      </tr>
+      <tr>
+        <td>正文里的「[x] 说了 Y」</td>
+        <td>原文是否支撑 Y（蕴含）</td>
+        <td>打开 PDF，定位段落；或看工具高亮句是否真相关</td>
+        <td>真论文但段落说的是别的事 / 过度概括</td>
+      </tr>
+      <tr>
+        <td>综合问答 / 综述段</td>
+        <td>事实、对比点、数字是否对</td>
+        <td>对照金标准论文的摘要、表、实验节</td>
+        <td>数据集名错、指标数量级错、把 A 的结果安到 B 上</td>
+      </tr>
+      <tr>
+        <td>实验表 / 基线数字</td>
+        <td>是否来自真实跑分或原文表</td>
+        <td>对照实验日志或原文 Table；无日志则视为不可信</td>
+        <td>说不出配置/种子/切分；和原文表不一致</td>
+      </tr>
+      <tr>
+        <td>工具对比得分</td>
+        <td>评测是否公平可复现</td>
+        <td>同一 PDF 包、同一题、换人抽检 2 题</td>
+        <td>题不同、库不同、只凭手感打分</td>
+      </tr>
+    </table>
+  </div>
+
+  <h2 id="双层验引">2. 双层引用验证（投稿前必做）</h2>
+  <div class="panel">
+    <p><span class="n">1</span><b>层一：存在性</b></p>
+    <ul>
+      <li>把每条引用的标题（或 DOI）粘到 <b>OpenAlex</b> / <b>Crossref</b> / <b>DBLP</b> / <b>arXiv</b>（最小栈主推 OpenAlex）</li>
+      <li>核对：作者、年份、会议/期刊名是否一致</li>
+      <li>可选：Scite Reference Check、Antigravity Citation Checker 做批量初筛</li>
+      <li class="bad">搜不到或元数据对不上 → 删除或改成正确条目，不要「差不多」</li>
+    </ul>
+  </div>
+  <div class="panel">
+    <p><span class="n">2</span><b>层二：论断支撑（蕴含）</b></p>
+    <ul>
+      <li>对 related work / 引言里「带引用的关键句」，打开被引 PDF</li>
+      <li>问自己：原文是否明确支持这句话？还是只沾边、甚至相反？</li>
+      <li>工具若给出「高亮支撑句」，<b>自己读那一句</b>，不要只看勾选状态</li>
+      <li class="warn">真论文但不支撑 → 改表述或换引用；这比假引用更隐蔽</li>
+    </ul>
+  </div>
+  <div class="note">
+    CS 会稿实用抽检：全量做层一；层二至少覆盖 <b>全部强主张句</b> + 随机抽 30% 普通引用。金标准论文相关的句子 100% 手检。
+  </div>
+
+  <h2 id="金标准">3. 用金标准揭穿胡编（测工具是否可信）</h2>
+  <div class="panel">
+    <ol style="margin:0; padding-left:18px; font-size:14px;">
+      <li>选 2–3 篇你读过、记得关键数字的论文（方法名、数据集、主表指标）</li>
+      <li>向工具问固定题，例如：「这篇在 XX 上的主指标是多少？用了什么 backbone？」</li>
+      <li>对照你的笔记 / 原文 Table：
+        <ul>
+          <li class="ok">数字与名称正确，且能指出出处 → 该工具此任务可留用</li>
+          <li class="warn">大意对但数字偏 → 只当草稿，表数据必须手抄原文</li>
+          <li class="bad">张冠李戴或编造 → 淘汰出「事实来源」角色</li>
+        </ul>
+      </li>
+    </ol>
+  </div>
+
+  <h2>4. 按场景的验证清单（可勾选）</h2>
+  <div class="grid">
+    <div class="panel">
+      <h3><span class="tag">检索结果</span></h3>
+      <label class="check"><input type="checkbox"> Top 结果里是否出现你已知的必读文</label>
+      <label class="check"><input type="checkbox"> 随机点开 3 篇，标题与摘要确实相关</label>
+      <label class="check"><input type="checkbox"> 无「看起来像真的」但库里不存在的条目</label>
+      <label class="check"><input type="checkbox"> 年份/会议过滤后结果仍合理</label>
+    </div>
+    <div class="panel">
+      <h3><span class="tag">精读 / RAG 回答</span></h3>
+      <label class="check"><input type="checkbox"> 每条关键事实能点到 PDF 段落</label>
+      <label class="check"><input type="checkbox"> 金标准题数字正确</label>
+      <label class="check"><input type="checkbox"> 对比题的差异点在双方原文都能找到</label>
+      <label class="check"><input type="checkbox"> 模型承认「库中没有」而不是硬编</label>
+    </div>
+    <div class="panel">
+      <h3><span class="tag">Related Work 段落</span></h3>
+      <label class="check"><input type="checkbox"> 每条 bib 层一存在性通过</label>
+      <label class="check"><input type="checkbox"> 强主张句层二支撑通过</label>
+      <label class="check"><input type="checkbox"> 同期重要工作无明显遗漏（对照 S2 引用图）</label>
+      <label class="check"><input type="checkbox"> 无把预印本说成已发表顶会（除非属实）</label>
+    </div>
+    <div class="panel" id="实验验证">
+      <h3><span class="tag">实验 / Agent 复现</span></h3>
+      <label class="check"><input type="checkbox"> 数字来自你的日志或原文表，不是聊天生成</label>
+      <label class="check"><input type="checkbox"> Paper2Agent / 脚本能复现论文声称的主结果量级</label>
+      <label class="check"><input type="checkbox"> 超参、种子、数据切分写进稿或附录</label>
+      <label class="check"><input type="checkbox"> 失败 run 有记录，未被「优化掉」</label>
+    </div>
+  </div>
+
+  <h2>5. 验证「工具对比」本身是否靠谱</h2>
+  <div class="panel">
+    <ul>
+      <li>输入锁定：同一 PDF 包、同一 5 道题、同一 related work 草稿</li>
+      <li>判分标准先写好（见 <a href="工具对比评测手册.html">评测手册</a>），再跑工具，避免事后偏袒手感好的</li>
+      <li>隔天抽 2 道题重判，或请同学盲评工具输出（隐去工具名）</li>
+      <li>只报告你实际测过的维度；没测核查就不要写「引用很安全」</li>
+    </ul>
+  </div>
+
+  <h2>6. 最小验证脚本（10 分钟版）</h2>
+  <div class="panel">
+    <p class="sub">每次用新工具或新模型写完一段带引用的文字，强制走一遍：</p>
+    <ol style="margin:0; padding-left:18px; font-size:14px;">
+      <li>列出文中所有引用键（<code>\cite{}</code> / 作者年）</li>
+      <li>逐条在 Semantic Scholar 打开 → 存在？元数据对？</li>
+      <li>对其中「比较 / 优于 / 首次 / SOTA」类句子，打开 PDF 核对支撑句</li>
+      <li>对出现的每个具体数字，回到实验日志或原文表</li>
+      <li>过不了的：删句、改弱、或换真引用——不要靠改措辞掩饰</li>
+    </ol>
+  </div>
+
+  <div class="info">
+    <b>和评测的关系：</b>「对比」回答谁更好用；「验证」回答输出能不能信。先验证金标准题，再给工具打正确性分数，对比才有意义。
+  </div>
+
+  <p class="sub">
+    <a href="AI论文工具总汇总.html#nine">计算机专业九步入口</a> ·
+    <a href="工具对比评测手册.html">对比评测手册</a> ·
+    <a href="工科计算机智能体_工作流.html">工科·计算机·智能体工作流</a> ·
+    <a href="index.html">index 镜像</a>
+  </p>
+
+</main>
+
+<footer>如何验证 · 存在性 + 蕴含 + 金标准揭穿 · 数字必须回日志或原文表</footer>
+
+</body>
+</html>

@@ -1,0 +1,1429 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>计算机专业论文 · AI 工具与九步工作流</title>
+<style>
+  :root {
+    --bg: #f6f7fb; --card: #fff; --text: #1f2330; --muted: #6b7280; --line: #e5e7eb;
+    --accent: #0f766e; --accent2: #1d4ed8;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+  header { background: linear-gradient(160deg, #0b1220, #134e4a 58%, #0f172a); color: #fff; padding: 52px 24px 44px; }
+  header .brand { margin: 0 0 8px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; opacity: .75; }
+  header h1 { margin: 0 0 10px; font-size: 32px; }
+  header p { margin: 0; opacity: .9; max-width: 920px; }
+  .stack-line {
+    margin-top: 18px; max-width: 920px; font-size: 14px; padding: 12px 14px; border-radius: 10px;
+    background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); line-height: 1.55;
+  }
+  .stack-line code {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 12.5px;
+    background: rgba(0,0,0,.25); padding: 1px 6px; border-radius: 4px;
+  }
+  .flow-entry {
+    display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    margin-top: 16px; padding: 11px 16px; border-radius: 999px;
+    background: #fbbf24; color: #1f2937; text-decoration: none; font-weight: 700; font-size: 15px;
+    box-shadow: 0 8px 24px rgba(0,0,0,.22); border: 1px solid rgba(255,255,255,.35);
+  }
+  .flow-entry:hover { background: #f59e0b; }
+  .flow-entry span { font-weight: 500; font-size: 13px; opacity: .85; }
+  .flow-entry-inline {
+    display: inline-block; margin: 0 0 14px; padding: 10px 14px; border-radius: 10px;
+    background: #ecfdf5; border: 1px solid #6ee7b7; color: #065f46; text-decoration: none; font-weight: 650; font-size: 14px;
+  }
+  .flow-entry-inline:hover { background: #d1fae5; }
+  .stats { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+  .stat { background: rgba(255,255,255,.12); border-radius: 12px; padding: 12px 18px; min-width: 140px; }
+  .stat b { display: block; font-size: 24px; }
+  .stat span { font-size: 13px; opacity: .85; }
+
+  nav.toc { position: sticky; top: 0; z-index: 10; background: rgba(246,247,251,.96); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+  nav.toc ul { list-style: none; margin: 0 auto; padding: 10px 24px; max-width: 1140px; display: flex; flex-wrap: wrap; gap: 8px 12px; font-size: 14px; }
+  nav.toc a { color: var(--accent); text-decoration: none; padding: 4px 2px; }
+  nav.toc a:hover { text-decoration: underline; }
+
+  main { max-width: 1140px; margin: 0 auto; padding: 24px; }
+  section { margin-bottom: 44px; scroll-margin-top: 60px; }
+  h2 { font-size: 23px; margin: 0 0 6px; padding-top: 6px; }
+  h3 { font-size: 17px; margin: 22px 0 10px; }
+  .sub { color: var(--muted); margin: 0 0 16px; font-size: 14px; }
+  .note { background: #fff8e6; border: 1px solid #f7d98a; color: #7a5a00; padding: 12px 16px; border-radius: 10px; font-size: 14px; margin: 14px 0; }
+  .info { background: #eef2ff; border: 1px solid #c7d2fe; color: #312e81; padding: 12px 16px; border-radius: 10px; font-size: 14px; margin: 14px 0; }
+  .panel { background: var(--card); border-radius: 14px; padding: 20px 24px; box-shadow: 0 1px 3px rgba(0,0,0,.05); margin-bottom: 16px; }
+  .panel h4 { margin: 0 0 8px; font-size: 15px; }
+  .panel ul { margin: 0; padding-left: 20px; font-size: 14.5px; color: #374151; }
+  .panel li { margin-bottom: 5px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 800px) { .two { grid-template-columns: 1fr; } }
+
+  table { border-collapse: collapse; width: 100%; font-size: 14px; background: var(--card); border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,.05); }
+  th, td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  th { background: #f9fafb; font-size: 13px; color: #374151; font-weight: 600; white-space: nowrap; }
+  td.nw { white-space: nowrap; }
+  td.step { font-weight: 700; color: var(--accent); white-space: nowrap; font-variant-numeric: tabular-nums; width: 3em; }
+  td.name { font-weight: 600; min-width: 7em; }
+  .wrap { overflow-x: auto; }
+  .tag { display: inline-block; font-size: 12px; padding: 1px 9px; border-radius: 999px; background: #eef2ff; color: #3730a3; margin: 1px 3px 1px 0; }
+  .tag.g { background: #ecfdf5; color: #065f46; }
+  .tag.opt { background: #e2e8f0; color: #334155; }
+  .tag.wf { background: #dbeafe; color: #1e40af; }
+  .tag.human { background: #fffbeb; color: #92400e; border: 1px solid #fde68a; }
+
+  .steps-list { display: grid; gap: 10px; }
+  .step-row {
+    display: grid; grid-template-columns: 48px 1fr; gap: 12px; align-items: start;
+    padding: 14px 16px; background: var(--card); border: 1px solid var(--line);
+    border-left: 4px solid var(--accent); border-radius: 10px; scroll-margin-top: 60px;
+  }
+  .step-row .n { font-size: 22px; font-weight: 700; color: var(--accent); line-height: 1.1; }
+  .step-row h3 { margin: 0 0 4px; font-size: 15.5px; }
+  .step-row > div > p { margin: 0; font-size: 14px; color: #374151; }
+  .tool-map {
+    display: grid; gap: 8px; margin-top: 10px;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+  .tm-block {
+    border: 1px solid var(--line); border-radius: 8px; background: #f8fafc; padding: 10px 12px;
+  }
+  .tm-block.primary { border-color: #a7f3d0; background: #ecfdf5; }
+  .tm-block.optional { border-color: #cbd5e1; background: #f1f5f9; }
+  .tm-block.human { border-color: #fde68a; background: #fffbeb; }
+  .tm-label {
+    font-size: 11.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+    margin: 0 0 6px; color: #64748b;
+  }
+  .tm-block.primary .tm-label { color: #065f46; }
+  .tm-block.optional .tm-label { color: #334155; }
+  .tm-block.human .tm-label { color: #92400e; }
+  .tm-block ul { margin: 0; padding-left: 16px; font-size: 13px; color: #374151; }
+  .tm-block li { margin-bottom: 4px; }
+  .tm-block li b { color: #0f172a; }
+
+  details.deep-panel {
+    margin-top: 8px; border: 1px solid var(--line); border-radius: 8px; background: #f8fafc; padding: 0 12px;
+  }
+  details.deep-panel > summary {
+    cursor: pointer; list-style: none; padding: 10px 0; font-size: 13.5px; color: var(--accent); font-weight: 600;
+  }
+  details.deep-panel > summary::-webkit-details-marker { display: none; }
+  details.deep-panel > summary::before { content: "▸ "; }
+  details.deep-panel[open] > summary::before { content: "▾ "; }
+  details.deep-panel .body { padding: 0 0 12px; font-size: 13.5px; color: #374151; }
+  details.deep-panel .body ul { margin: 6px 0 0; padding-left: 18px; }
+  details.deep-panel .body li { margin-bottom: 4px; }
+  details.deep-panel .body a { color: var(--accent2); }
+  details.deep-panel .body ol { margin: 6px 0 0; padding-left: 20px; }
+  details.deep-panel .body ol li { margin-bottom: 6px; }
+  details.deep-panel .check {
+    margin-top: 8px; padding: 8px 10px; border-radius: 8px; background: #fffbeb; border: 1px solid #fde68a;
+    font-size: 13px; color: #92400e;
+  }
+  details.deep-panel .out {
+    margin-top: 8px; font-size: 13px; color: #065f46; background: #ecfdf5; border: 1px solid #a7f3d0;
+    border-radius: 8px; padding: 8px 10px;
+  }
+
+  details.wf-card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px; margin-bottom: 12px;
+    box-shadow: 0 1px 3px rgba(0,0,0,.05); padding: 0 16px; scroll-margin-top: 60px;
+  }
+  details.wf-card > summary {
+    cursor: pointer; list-style: none; padding: 14px 0; font-size: 15px; font-weight: 700; color: var(--text);
+  }
+  details.wf-card > summary::-webkit-details-marker { display: none; }
+  details.wf-card > summary::before { content: "▸ "; color: var(--accent); }
+  details.wf-card[open] > summary::before { content: "▾ "; }
+  details.wf-card .wf-body { padding: 0 0 16px; font-size: 14px; color: #374151; }
+  details.wf-card .wf-meta { font-size: 13px; color: var(--muted); margin: 0 0 10px; }
+  details.wf-card .wf-sec { margin: 14px 0 0; }
+  details.wf-card .wf-sec:first-child { margin-top: 0; }
+  details.wf-card .wf-sec > h4 {
+    margin: 0 0 8px; font-size: 13px; font-weight: 700; letter-spacing: .03em;
+    color: #0f766e; text-transform: uppercase;
+  }
+  details.wf-card .wf-sec > p { margin: 0 0 8px; }
+  details.wf-card .wf-sec ul, details.wf-card .wf-sec ol { margin: 0; padding-left: 20px; }
+  details.wf-card .wf-sec li { margin-bottom: 6px; }
+  details.wf-card .wf-sec li > ul, details.wf-card .wf-sec li > ol { margin-top: 4px; }
+  details.wf-card .wf-prompt {
+    margin: 8px 0; padding: 10px 12px; border-radius: 8px; background: #f8fafc;
+    border: 1px dashed #cbd5e1; font-size: 13px; color: #334155; white-space: pre-wrap;
+    font-family: ui-monospace, "SF Mono", Menlo, "PingFang SC", "Microsoft YaHei", monospace; line-height: 1.5;
+  }
+  details.wf-card .ban {
+    margin: 10px 0 0; padding: 10px 12px; border-radius: 8px;
+    background: #fef2f2; border: 1px solid #fecaca; color: #9f1239; font-size: 13px;
+  }
+  details.wf-card .ban b { color: #7f1d1d; }
+  details.wf-card .map {
+    margin: 10px 0 0; padding: 8px 10px; border-radius: 8px;
+    background: #eef2ff; border: 1px solid #c7d2fe; color: #312e81; font-size: 13px;
+  }
+  details.wf-card .map a { color: var(--accent2); }
+  details.wf-card ol { margin: 0; padding-left: 20px; }
+  details.wf-card ol li { margin-bottom: 6px; }
+  details.wf-card .check {
+    margin-top: 10px; padding: 8px 10px; border-radius: 8px; background: #fffbeb; border: 1px solid #fde68a;
+    font-size: 13px; color: #92400e;
+  }
+  details.wf-card .out {
+    margin-top: 10px; font-size: 13px; color: #065f46; background: #ecfdf5; border: 1px solid #a7f3d0;
+    border-radius: 8px; padding: 8px 10px;
+  }
+  details.wf-card .src { margin-top: 8px; font-size: 13px; }
+  details.wf-card .src a { color: var(--accent2); }
+  details.wf-card details.wf-step {
+    margin: 8px 0 0; border: 1px solid var(--line); border-radius: 8px; background: #f8fafc; padding: 0 12px;
+  }
+  details.wf-card details.wf-step > summary {
+    cursor: pointer; list-style: none; padding: 8px 0; font-size: 13.5px; font-weight: 600; color: #0f172a;
+  }
+  details.wf-card details.wf-step > summary::-webkit-details-marker { display: none; }
+  details.wf-card details.wf-step > summary::before { content: "▸ "; color: var(--muted); }
+  details.wf-card details.wf-step[open] > summary::before { content: "▾ "; }
+  details.wf-card details.wf-step .step-body { padding: 0 0 10px; font-size: 13.5px; }
+  details.wf-card details.wf-step .step-body p { margin: 0 0 6px; }
+  details.wf-card details.wf-step .step-body ul, details.wf-card details.wf-step .step-body ol {
+    margin: 0; padding-left: 18px;
+  }
+  details.wf-card details.wf-step .step-body li { margin-bottom: 4px; }
+
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; }
+  .filters button { border: 1px solid var(--line); background: #fff; padding: 6px 14px; border-radius: 999px; cursor: pointer; font-size: 13px; color: var(--text); }
+  .filters button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  .scen { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+  .scen-item { background: var(--card); border-radius: 12px; padding: 16px 18px; box-shadow: 0 1px 2px rgba(0,0,0,.04); border-top: 4px solid var(--c, var(--accent)); }
+  .scen-item h4 { margin: 0 0 6px; font-size: 15px; }
+  .scen-item .use { color: var(--accent); font-weight: 600; font-size: 14px; margin: 0 0 6px; }
+  .scen-item p { margin: 0; font-size: 14px; color: #374151; }
+
+  .links a { display: inline-block; margin: 4px 10px 4px 0; padding: 8px 14px; border-radius: 8px; background: var(--card); color: var(--accent); text-decoration: none; border: 1px solid var(--line); font-size: 14px; }
+  .links a:hover { border-color: var(--accent); }
+  .sec-label {
+    display: inline-block; font-size: 12px; font-weight: 600; color: #92400e; background: #fff7ed;
+    border: 1px solid #fed7aa; border-radius: 999px; padding: 2px 10px; margin: 0 0 10px;
+  }
+
+  footer { color: var(--muted); font-size: 13px; text-align: center; padding: 24px 0 40px; }
+  footer code { font-size: 12px; background: #eef2ff; padding: 1px 6px; border-radius: 4px; }
+  @media (max-width: 720px) {
+    .step-row { grid-template-columns: 36px 1fr; }
+    nav.toc ul { font-size: 12.5px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <p class="brand">计算机专业 · CS / 工科计算机</p>
+  <h1>九步写论文 · AI 工具与工作流</h1>
+  <p>专为计算机 / 工科算法 / 智能体课题：按真实写稿顺序（搜集→精读→定主张→写稿→图表→排版→验引→投稿），每一步挂<strong>工具用途</strong>与<strong>可执行工作流</strong>（WF1–WF5 + CS 发现写稿纪律）。打开本页即可跟着做，不必先跳 Markdown。</p>
+  <div class="stack-line">
+    <b>日常最小栈：</b>
+    <code>arXiv + OpenAlex → Zotero → NotebookLM → Cursor → Overleaf</code>
+    → 投稿前 OpenAlex 存在性 + 人工蕴含。定稿走 <b>WF5</b>。
+  </div>
+  <a class="flow-entry" href="workflows/WF0-九步总流程.md">
+    打开总工作流 WF0
+    <span>workflow-first 主入口</span>
+  </a>
+  <a class="flow-entry" href="workflows/diagrams/nine-steps-cs-paper.html" style="margin-left:10px;background:#e2e8f0;color:#0f172a;box-shadow:none;">
+    九步流程图
+    <span>稳定 archify 副本</span>
+  </a>
+  <div class="stats">
+    <div class="stat"><b>9</b><span>写作主路径步骤</span></div>
+    <div class="stat"><b>5</b><span>CS 工作流（WF1–5）</span></div>
+    <div class="stat"><b>本页内嵌</b><span>可执行步骤与检查点</span></div>
+    <div class="stat"><b>2026-12-07</b><span>页面更新日期</span></div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="页面导航">
+  <ul>
+    <li><a href="workflows/WF0-九步总流程.md">总 WF0</a></li>
+    <li><a href="#stack">最小栈</a></li>
+    <li><a href="workflows/diagrams/nine-steps-cs-paper.html">九步流程图</a></li>
+    <li><a href="#nine">九步总表</a></li>
+    <li><a href="#workflows">WF1–5</a></li>
+    <li><a href="#s1">1</a></li>
+    <li><a href="#s2">2</a></li>
+    <li><a href="#s3">3</a></li>
+    <li><a href="#s4">4</a></li>
+    <li><a href="#s5">5</a></li>
+    <li><a href="#s6">6</a></li>
+    <li><a href="#s7">7</a></li>
+    <li><a href="#s8">8</a></li>
+    <li><a href="#s9">9</a></li>
+    <li><a href="#scenario">场景选型</a></li>
+    <li><a href="#tools">CS 工具速查</a></li>
+    <li><a href="#skills">CS Skills</a></li>
+    <li><a href="#reuse">如何复用</a></li>
+    <li><a href="#links">相关页面</a></li>
+  </ul>
+</nav>
+
+<main>
+
+  <section id="reuse">
+    <div class="info" style="margin-bottom:12px;"><b>中心：</b><a href="workflows/WF0-九步总流程.md">workflows/WF0</a> ·
+    <a href="workflows/diagrams/nine-steps-cs-paper.html">九步流程图</a> ·
+    <a href="workflows/README.md">workflows 目录</a>。HTML 仅导航；优化请改 workflows/。</div>
+
+    <span class="sec-label">BYO Agent · 复用本仓库</span>
+    <h2>如何复用本仓库（换智能体即可）</h2>
+    <p class="sub">他人用自己的 Cursor / Claude Code / 其它 Agent 打开本仓，按同一协议写<strong>自己的</strong>论文。协议可复用；实验数据与引用蕴含不能外包给模型。</p>
+    <div class="info">
+      <b>结论：</b>可行。Agent 覆盖大纲 / 清单内正文草稿 / 排版辅助 / 存在性抽检协助；
+      <b>人</b>负责主张批准、实测数字、蕴含验引与投稿终审。入口说明书：
+      <a href="README.md">README.md</a>（人）·
+      <a href="AGENTS.md">AGENTS.md</a>（任意智能体）·
+      课题槽位 <a href="paper_project/README.md">paper_project/</a> ·
+      空白模板 <a href="templates/">templates/</a>。
+    </div>
+    <div class="panel">
+      <h4>最短 5 步</h4>
+      <ul>
+        <li>打开仓库 → 让 Agent 先读 <code>AGENTS.md</code>。</li>
+        <li>把 <code>templates/</code> 复制进 <code>paper_project/</code> 并填写主题、主张、文献锁表、实验日志。</li>
+        <li>指定 WF（WF1 综述 / WF2 会稿 / WF3 系统 / WF4 精读 / WF5 定稿）。</li>
+        <li>产出写入 <code>paper_project/outputs/</code>（勿把仓根示范 <code>outputs/</code> 当新课题数据）。</li>
+        <li>投稿前：OpenAlex 存在性 + <strong>人工蕴含</strong>；可选 Key 见 <a href="SETUP.md">SETUP.md</a> / <code>.env.example</code>。</li>
+      </ul>
+    </div>
+    <div class="note">不要夸大：替换智能体 ≠ 自动生成可投稿终稿；禁止编造实验数字与假文献。详情见 README「Agent 能覆盖到哪一步」。</div>
+  </section>
+
+  <section id="stack">
+    <h2>最小栈（计算机专业先记住这条链）</h2>
+    <p class="sub">面向 CS / 工科会稿。工具越少越好用；医学式 PRISMA 全家桶、空库「一键带参考文献成稿」默认不进栈。</p>
+    <div class="info">
+      <b>成品向结论：</b>WF5（合并投稿）为定稿首选；单流程里 WF2 最像会稿骨架，WF3 最像系统文，WF1 最好讲。PaperQA2 已装通，有 API Key 后可与 NotebookLM 并列或交叉验证——本页不编造未测分数。
+    </div>
+    <div class="wrap">
+      <table>
+        <thead>
+          <tr><th>环节</th><th>主推</th><th>可选 / 备注</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>发现 / 锁表</td><td>arXiv、OpenAlex</td><td>S2 网页快览；ResearchRabbit 扩图</td></tr>
+          <tr><td>文献库（非 AI）</td><td>Zotero → BibTeX</td><td>统一 PDF 与元数据</td></tr>
+          <tr><td>精读综合</td><td>NotebookLM（只喂你的库）</td><td>PaperQA2（需 Key）；禁止空库聊天当事实源</td></tr>
+          <tr><td>主张 / 写稿</td><td>主张清单 + Cursor（WF2）</td><td>WF4 先证据；WF3 嵌系统章</td></tr>
+          <tr><td>作图（非 AI）</td><td>TikZ 示意；OriginLab 实测</td><td>勿用未实测数据画 ROC/柱状图</td></tr>
+          <tr><td>排版（非 AI）</td><td>Overleaf / XeLaTeX</td><td>Writefull 只做语言层</td></tr>
+          <tr><td>核查</td><td>OpenAlex 存在性 + 人工蕴含</td><td>存在性 ≠ 蕴含；Scite 可辅助</td></tr>
+          <tr><td>定稿</td><td>WF5</td><td>按缺口叠加 WF2 / WF3 / WF1</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="nine">
+    <h2>九步总表</h2>
+    <a class="flow-entry-inline" href="workflows/WF0-九步总流程.md">打开总工作流 WF0（Markdown 主路径）</a>
+    <a class="flow-entry-inline" href="workflows/diagrams/nine-steps-cs-paper.html" style="margin-left:8px;">查看可探索流程图 → 九步主路径 · 主推/可选 · WF 挂载</a>
+    <p class="sub">主区按真实写作顺序 1→9。绿标=主推，灰标=可选，黄标=非 AI / 人工。行内「展开」为摘要；可照着做的完整 WF 见 <a href="#workflows">WF1–5 专区</a>（锚点 <code>#wf1</code>…<code>#wf5</code>）。</p>
+    <div class="wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>步</th>
+            <th>写作动作</th>
+            <th>主推工具（用途）</th>
+            <th>可选 / 边界</th>
+            <th>工作流</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="step">1</td>
+            <td class="name">搜集 · 筛选 · 入库</td>
+            <td><span class="tag g">arXiv</span> 跟新预印本<br><span class="tag g">OpenAlex</span> 验真锁文献表</td>
+            <td><span class="tag opt">S2</span> 网页快览 · <span class="tag opt">ResearchRabbit</span> 扩图<br><span class="tag human">Zotero</span> PDF/Bib 入库（非 AI）</td>
+            <td><a href="#s1">展开</a> · CS 发现</td>
+          </tr>
+          <tr>
+            <td class="step">2</td>
+            <td class="name">精读 · 跨篇证据综合</td>
+            <td><span class="tag g">NotebookLM</span> 只问你上传的 PDF，点回原文</td>
+            <td><span class="tag opt">PaperQA2</span> 有 API Key 后交叉验证<br>无库聊天不当事实源</td>
+            <td><a href="#s2">展开</a> · <span class="tag wf">WF4</span></td>
+          </tr>
+          <tr>
+            <td class="step">3</td>
+            <td class="name">定主张 · 落大纲</td>
+            <td><span class="tag human">主张清单</span> 能写/不能写边界（人工）<br><span class="tag g">Cursor</span>+<span class="tag wf">WF2</span> 按清单落大纲与 related work</td>
+            <td><span class="tag wf">WF4</span> 先跑证据段再落笔<br>（证据不够时用，勿空库起稿）</td>
+            <td><a href="#s3">展开</a> · <span class="tag wf">WF2</span></td>
+          </tr>
+          <tr>
+            <td class="step">4</td>
+            <td class="name">写正文各章</td>
+            <td><span class="tag g">Cursor</span> 按主张清单+实验计划写章节（与仓库同屏）</td>
+            <td><span class="tag wf">WF3</span> 系统/毕设实现章<br><span class="tag wf">WF1</span> 综述叙事</td>
+            <td><a href="#s4">展开</a> · WF3/WF1</td>
+          </tr>
+          <tr>
+            <td class="step">5</td>
+            <td class="name">做示意图 · 实测图</td>
+            <td><span class="tag human">TikZ</span> 架构/流程示意<br><span class="tag human">OriginLab</span> 实测曲线（二者均非 AI）</td>
+            <td>Cursor/Codex 可协助改图样式<br>边界：勿编未测曲线 / ROC</td>
+            <td><a href="#s5">展开</a></td>
+          </tr>
+          <tr>
+            <td class="step">6</td>
+            <td class="name">表格 · 实验表述</td>
+            <td><span class="tag human">实验日志 / 原文 Table</span> 数字来源（非 AI）</td>
+            <td><span class="tag opt">Cursor</span> 只排版表述，不编基线数字<br>边界：无日志不写结果句</td>
+            <td><a href="#s6">展开</a></td>
+          </tr>
+          <tr>
+            <td class="step">7</td>
+            <td class="name">模板 · 排版成 PDF</td>
+            <td><span class="tag human">Overleaf</span> / XeLaTeX 套会议模板+BibTeX（非 AI 排版）</td>
+            <td><span class="tag opt">Writefull</span> 只做英文语言层<br>不当检索器、不当验引器</td>
+            <td><a href="#s7">展开</a></td>
+          </tr>
+          <tr>
+            <td class="step">8</td>
+            <td class="name">验存在性 · 验蕴含</td>
+            <td><span class="tag g">OpenAlex</span> 层一：标题/DOI 存在性<br><span class="tag human">人工回 PDF</span> 层二：论断蕴含</td>
+            <td><span class="tag opt">Scite</span> Smart Citations 辅助<br>不能替代人工蕴含</td>
+            <td><a href="#s8">展开</a></td>
+          </tr>
+          <tr>
+            <td class="step">9</td>
+            <td class="name">修订 · 合并 · 投稿</td>
+            <td><span class="tag wf">WF5</span> 定稿总流程（锁引+系统+润色→排版→再验引）</td>
+            <td><span class="tag wf">WF2</span> 锁引 · <span class="tag wf">WF3</span> 系统 · <span class="tag wf">WF1</span> 润色<br>按缺哪块选，勿堆写作产品</td>
+            <td><a href="#s9">展开</a> · <span class="tag wf">WF5</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="workflows">
+    <h2>五套 CS 工作流（WF1–WF5）</h2>
+    <p class="sub">面板默认折叠。展开后按「场景 → 前置输入 → 分步操作 → 产出 → 验收」照着做；九步里只留摘要，完整步骤以本专区为准。源 Markdown 仅作归档链接。</p>
+    <div class="wrap" style="margin-bottom:16px;">
+      <table>
+        <thead>
+          <tr><th>ID</th><th>名称</th><th>主场景</th><th>主工具链</th><th>挂九步</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="nw"><a href="#wf1"><span class="tag wf">WF1</span></a></td><td class="name"><a href="#wf1">文献综述轻量库内</a></td><td>开题 / 组会综述</td><td>arXiv → NotebookLM/笔记 → Cursor → OpenAlex 抽检</td><td><a href="#s4">步 4</a> · <a href="#s9">步 9</a></td></tr>
+          <tr><td class="nw"><a href="#wf2"><span class="tag wf">WF2</span></a></td><td class="name"><a href="#wf2">主张可核会稿</a></td><td>会议 related work / 短文骨架</td><td>OpenAlex 锁表 → 主张清单 → Cursor → 双层验引</td><td><a href="#s3">步 3</a></td></tr>
+          <tr><td class="nw"><a href="#wf3"><span class="tag wf">WF3</span></a></td><td class="name"><a href="#wf3">工程系统论文</a></td><td>系统 / 毕设实现篇</td><td>实验计划 → 仓库对齐 → Cursor → Overleaf</td><td><a href="#s4">步 4</a> · <a href="#s7">步 7</a></td></tr>
+          <tr><td class="nw"><a href="#wf4"><span class="tag wf">WF4</span></a></td><td class="name"><a href="#wf4">检索增强精读</a></td><td>多篇证据综合后再写段</td><td>建库 → PaperQA2/NotebookLM → 落笔 → 回链</td><td><a href="#s2">步 2</a> · <a href="#s3">步 3</a></td></tr>
+          <tr><td class="nw"><a href="#wf5"><span class="tag wf">WF5</span></a></td><td class="name"><a href="#wf5">端到端投稿合并</a></td><td>投稿定稿</td><td>WF2+WF3+WF1 → Overleaf → 再验引</td><td><a href="#s9">步 9</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ========== WF1 ========== -->
+    <details class="wf-card" id="wf1">
+      <summary><span class="tag wf">WF1</span> 文献综述轻量库内</summary>
+      <div class="wf-body">
+        <div class="wf-sec">
+          <h4>适用场景 / 何时用</h4>
+          <ul>
+            <li>计算机专业<strong>开题报告、组会综述、领域摸底</strong>：讲清「领域怎么回事」。</li>
+            <li>不强求会稿级 English related work；要严 related work 请改走 <a href="#wf2">WF2</a>。</li>
+            <li>定稿时也可用 WF1 的「库内叙事」润色引言（见 <a href="#wf5">WF5</a> 第 3 步）。</li>
+          </ul>
+        </div>
+        <div class="wf-sec">
+          <h4>前置输入（准备什么）</h4>
+          <ul>
+            <li>研究问题 1–2 句 + 关键词（中英各一组，如 <code>watermark</code> + <code>large language model</code>）。</li>
+            <li>可下载的 PDF 或 arXiv 链接（至少 3–8 篇种子）。</li>
+            <li>笔记工具任选其一：NotebookLM 笔记本 / 本地 Obsidian / 仓库内 Markdown 笔记。</li>
+            <li>产出目录建议：<code>outputs/wf1_lit_review/</code>。</li>
+          </ul>
+        </div>
+        <div class="wf-sec">
+          <h4>分步操作（照着做）</h4>
+          <details class="wf-step">
+            <summary>① 找种子 — arXiv 网页或 API</summary>
+            <div class="step-body">
+              <ol>
+                <li>在 arXiv 用关键词筛近 1–2 年 CS 预印本；记下题名、作者、arXiv id。</li>
+                <li>本仓库可跑本地探针：<code>scripts/run_local_probes.py</code>（产出 <code>arxiv_hits.json</code>）。</li>
+                <li>只把「会读 / 会写进综述」的条目列入种子表；未读的只可列题名，不可展开方法细节。</li>
+              </ol>
+            </div>
+          </details>
+          <details class="wf-step">
+            <summary>② 扩图（可选）— ResearchRabbit / Connected Papers</summary>
+            <div class="step-body">
+              <p>从 1–2 篇强相关种子扩 related；扩出来的新文仍须下载入库后才能写细节。无时间可跳过，直接用 arXiv 列表。</p>
+            </div>
+          </details>
+          <details class="wf-step">
+            <summary>③ 入库精读 — NotebookLM 或本地笔记</summary>
+            <div class="step-body">
+              <ol>
+                <li>上传 PDF + 自己的阅读笔记到 NotebookLM（或写入本地笔记库）。</li>
+                <li>向库提问：主贡献、评测协议、失败模式、与你课题的差距——要求答案指出材料出处。</li>
+                <li>把可靠要点整理成「库内证据笔记」（带出处页码/段落）。</li>
+              </ol>
+              <div class="wf-prompt">NotebookLM / 库内提问摘要：
+请仅依据本笔记本材料回答：① 各文主贡献一句话；② 评测数据集与指标；③ 与「私有化部署审计」相关的差距。每条答案末尾标明来源文件名；材料没有的写「库内未见」。</div>
+            </div>
+          </details>
+          <details class="wf-step">
+            <summary>④ 起草 — Cursor 写成中文综述体</summary>
+            <div class="step-body">
+              <p>在 Cursor 打开证据笔记 + 输出文件，用下列约束扩写：</p>
+              <div class="wf-prompt">你是 CS 开题/组会综述助手。仅使用我粘贴/打开的库内笔记与文献列表。
+结构必须是：摘要 → 背景 → 技术路线对比 → 小结与开题切入点。
+纪律：① 未入库文献不得编造方法细节；② 未读预印本只列题名；③ 定量数字必须带来源；④ 用中文，引用用 [题名, 年] 或 arXiv id。</div>
+              <ol>
+                <li>生成后人工扫一遍：每段是否都能指回笔记/PDF。</li>
+                <li>示例成品：<code>outputs/wf1_lit_review/paper_sample.md</code>。</li>
+              </ol>
+            </div>
+          </details>
+          <details class="wf-step">
+            <summary>⑤ 抽检 — OpenAlex 存在性</summary>
+            <div class="step-body">
+              <ol>
+                <li>对文中出现的公开文献（有 DOI/题名）在 OpenAlex 查存在性与年份。</li>
+                <li>零命中或元数据明显不对 → 删句或改标「待核」；不要靠模型「感觉像真的」。</li>
+              </ol>
+            </div>
+          </details>
+        </div>
+        <div class="out"><b>产出物：</b>中文综述样章 + 种子/抽检记录（例：<code>outputs/wf1_lit_review/paper_sample.md</code>、<code>arxiv_hits.json</code>）</div>
+        <div class="check">
+          <b>验收 / 检查点：</b>
+          <ul>
+            <li>通过：结构完整；关键句能回链到库；OpenAlex 抽检无假 DOI。</li>
+            <li>失败：出现库外细节或假引 → 回步骤 ③ 补入库，或删句；勿用空库聊天「补文献」。</li>
+            <li>NotebookLM 需浏览器账号时：可用本地笔记 + Cursor「库内限定综合」等价替代。</li>
+          </ul>
+        </div>
+        <div class="map"><b>对应九步：</b>主挂 <a href="#s4">步 4 写正文</a>（综述叙事）；定稿润色见 <a href="#s9">步 9</a>。<a href="#s4">九步摘要</a> · 完整以本卡为准。</div>
+        <div class="ban"><b>禁区：</b>禁止无库聊天编文献；禁止对未精读预印本展开方法/数字；假 DOI 被抓出即删，不「先留着再说」。</div>
+        <p class="src">完整源：<a href="workflows/WF1_文献综述轻量库内.md">workflows/WF1_文献综述轻量库内.md</a></p>
+      </div>
+    </details>
+
+    <!-- ========== WF2 ========== -->
+    <details class="wf-card" id="wf2">
+      <summary><span class="tag wf">WF2</span> 主张可核会稿</summary>
+      <div class="wf-body">
+        <div class="wf-sec">
+          <h4>适用场景 / 何时用</h4>
+          <ul>
+            <li><strong>会议短文 / 期刊</strong>对 related work 要求严：每条关键论断可回溯到 DOI/arXiv，或标明 <code>[工程]</code>。</li>
+            <li>定主张、落大纲、写 Abstract / 贡献句 / Related Work 骨架时（九步步 3）。</li>
+            <li>「带引用的流畅段落」仍可能错引——本流程用主张清单把可写边界锁死。</li>
+          </ul>
+        </div>
+        <div class="wf-sec">
+          <h4>前置输入（准备什么）</h4>
+          <ul>
+            <li>已筛选的种子文献表（题名、年、DOI/arXiv id）——最好先经 <a href="#s1">步 1</a>。</li>
+            <li>空的主张清单模板：C1…Cn，每条预留来源类型栏。</li>
+            <li>工程能力边界说明（哪些是已实现、只能标 <code>[工程]</code>）。</li>
+            <li>产出目录建议：<code>outputs/wf2_claim_checked/</code>。</li>
+          </ul>
+        </div>
+        <div class="wf-sec">
+          <h4>分步操作（照着做）</h4>
+          <details class="wf-step">
+            <summary>① 锁文献表 — OpenAlex / Crossref</summary>
+            <div class="step-body">
+              <ol>
+                <li>对每条种子用 OpenAlex（或 Crossref）确认：题名、年份、DOI 存在且一致。</li>
+                <li>虚构题名应零命中（本仓库探针示例：DeepProvenance-LLM → 0）。</li>
+                <li>通过的条目才允许进入主张清单的 <code>[文献]</code> 来源。</li>
+              </ol>
+            </div>
+          </details>
+          <details class="wf-step">
+            <summary>② 写主张清单 C1…Cn（人工批准）</summary>
+            <div class="step-body">
+              <p>每条主张一行，绑定来源类型：</p>
+              <ul>
+                <li><code>[文献]</code> — 有 DOI/arXiv，且你已确认原文支撑句。</li>
+                <li><code>[工程]</code> — 来自本仓库实现/笔记，不冒充外部论文。</li>
+                <li><code>[待核]</code> — 还没读原文或还没跑实验；<strong>禁止写入正文</strong>。</li>
+              </ul>
+              <div class="wf-prompt">主张清单格式示例：
+C1 [文献] KGW 用绿名单偏置采样，可用 z-test 做模型无关检测（arXiv:2301.10226）
+C2 [文献] SynthID-Text 在生产侧报告可检测性与质量权衡（DOI:…）
+C3 [工程] InfoSample 用 36-bit 帧编码 16-bit 业务 ID（仓库 docs/…）
+C4 [待核] 删 50% token 后 ID 恢复率 ≥ x%  ← 未测，勿写进结果</div>
+              <p>人逐条勾选「可写入正文」后，才进入下一步。</p>
+            </div>
+          </details>
+          <details class="wf-step">
+            <summary>③ Cursor 按清单写会稿章节</summary>
+            <div class="step-body">
+              <div class="wf-prompt">按下列已批准主张清单写英文 Abstract、Introduction（含 Contributions）、Related Work。
+硬约束：① 禁止出现清单外文献名/DOI；② [待核] 条目不得进入正文；③ [工程] 主张必须标明工程来源，勿伪造成论文引用；④ 定量结果表一律 [待实测] 除非清单给出实测值。
+（下方粘贴 C1…Cn）</div>
+              <ol>
+                <li>在 Cursor 打开清单 + 输出 Markdown，生成后 diff 检查是否漏进清单外引用。</li>
+                <li>示例：<code>outputs/wf2_claim_checked/paper_sample.md</code>。</li>
+              </ol>
+            </div>
+          </details>
+          <details class="wf-step">
+            <summary>④ 双层核查 — 存在性 + 人工蕴含</summary>
+            <div class="step-body">
+              <ol>
+                <li><b>层一存在性：</b>OpenAlex 批量查标题/DOI（可参考 <code>openalex_existence.json</code>）。</li>
+                <li><b>层二蕴含：</b>强主张句 100% 手开摘要/原文找支撑句。真论文假论断（错引）必须人工剔除。</li>
+                <li>零命中 → 删引；存在但不支撑 → 改写或删 claim。</li>
+              </ol>
+            </div>
+          </details>
+          <details class="wf-step">
+            <summary>⑤（可选）Writefull — 仅语言层</summary>
+            <div class="step-body">
+              <p>英文语法/学术用词润色。不负责找文献、不负责验引。改完若动了 claim 表述，再抽检蕴含。</p>
+            </div>
+          </details>
+        </div>
+        <div class="out"><b>产出物：</b>主张清单 + 会稿骨架（Abstract / 贡献 / Related Work）+ 存在性探针（例：<code>outputs/wf2_claim_checked/</code>）</div>
+        <div class="check">
+          <b>验收 / 检查点：</b>
+          <ul>
+            <li>通过：每条关键句能指回清单；虚构论文名零命中；错引已人工剔除。</li>
+            <li>失败：流畅但清单外引用 → 回步骤 ②/③ 锁边界；存在性过但论断飘 → 回步骤 ④ 读原文。</li>
+          </ul>
+        </div>
+        <div class="map"><b>对应九步：</b>主挂 <a href="#s3">步 3 定主张·落大纲</a>；验引细节见 <a href="#s8">步 8</a>。<a href="#s3">九步摘要</a> · 完整以本卡为准。</div>
+        <div class="ban"><b>禁区：</b>未批准 claim 不进正文；工具「存在」≠ 论断被支撑；禁止用通用写作产品空库生成带假引用的大纲。</div>
+        <p class="src">完整源：<a href="workflows/WF2_主张可核会稿.md">workflows/WF2_主张可核会稿.md</a></p>
+      </div>
+    </details>
+
+    <!-- ========== WF3 ========== -->
+    <details class="wf-card" id="wf3">
+      <summary><span class="tag wf">WF3</span> 工程系统论文</summary>
+      <div class="wf-body">
+        <div class="wf-sec">
+          <h4>适用场景 / 何时用</h4>
+          <ul>
+            <li><strong>系统 / 算法实现论文、毕设实验章</strong>：架构、算法、评测协议必须与仓库实现对齐。</li>
+            <li>CS 系统文价值在「可部署、可测、边界诚实」，不是文采。</li>
+            <li>需要 Markdown 同步稿 + Overleaf 投稿源时（九步步 4 + 步 7）。</li>
+          </ul>
+        </div>
+        <div class="wf-sec">
+          <h4>前置输入（准备什么）</h4>
+          <ul>
+            <li>仓库 docs / 实现笔记 / 挂载说明（只写已实现能力）。</li>
+            <li>空白实验计划表：E1…En（条件、指标、结果位）。</li>
+            <li>可选：已批准的主张清单中 <code>[工程]</code> 条目（来自 <a href="#wf2">WF2</a>）。</li>
+            <li>产出目录：<code>outputs/wf3_systems/</code>；LaTeX 样例：<code>overleaf_infosample/</code>。</li>
+          </ul>
+        </div>
+        <div class="wf-sec">
+          <h4>分步操作（照着做）</h4>
+          <details class="wf-step">
+            <summary>① 实验计划先于正文</summary>
+            <div class="step-body">
+              <ol>
+                <li>列出 E1…En：条件（数据/攻击/配置）、指标、预期记录方式。</li>
+                <li>结果列统一写 <code>[待实测]</code>——禁止事后用模型填数。</li>
+              </ol>
+              <div class="wf-prompt">实验计划表头：
+| ID | Condition | Metric | Result |
+| E1 | Clean re-upload | ID recovery, confidence | [待实测] |
+| E2 | Delete 10/25/50% | confidence curve | [待实测] |</div>
+            </div>
+          </details>
+          <details class="wf-step">
+            <summary>② 对齐工程 — 对照仓库</summary>
+            <div class="step-body">
+              <ol>
+                <li>打开 docs / InfoSample 笔记 / vLLM 挂载说明等，勾选「正文允许出现的能力」。</li>
+                <li>未实现的模块：可写进「未来工作」或标待做，勿写成已上线能力。</li>
+              </ol>
+            </div>
+          </details>
+          <details class="wf-step">
+            <summary>③ Cursor 写成系统论文结构</summary>
+            <div class="step-body">
+              <div class="wf-prompt">按系统论文结构写中文或中英混排章节：需求 → 架构 → 算法/帧设计 → 实现（服务挂载） → 评测协议（含 E 表） → 结论与边界。
+约束：① 只使用我提供的仓库笔记与已勾选能力；② 结果表保持 [待实测]；③ 每条系统主张末尾标注对应代码/文档路径；④ 禁止编造检出率、吞吐、准确率。</div>
+              <p>示例：<code>outputs/wf3_systems/paper_sample.md</code>。</p>
+            </div>
+          </details>
+          <details class="wf-step">
+            <summary>④ 成稿载体 — Markdown + Overleaf</summary>
+            <div class="step-body">
+              <ol>
+                <li>保留 Markdown 同步稿便于 diff；投稿源放入 <code>overleaf_infosample/</code>（或会议模板）。</li>
+                <li>Overleaf Compiler 选 <b>XeLaTeX</b>；本机无 XeLaTeX 时上传 Overleaf 编译即可。</li>
+                <li>改 author、实测表、bib：只写入已核文献与已测数字。</li>
+              </ol>
+            </div>
+          </details>
+          <details class="wf-step">
+            <summary>⑤ 主张对工程抽检</summary>
+            <div class="step-body">
+              <ol>
+                <li>把正文里每条系统主张列成检查表，在代码或笔记中找对应点。</li>
+                <li>找不到对应实现 → 删句或降级为「设计意图 / 待实现」。</li>
+              </ol>
+            </div>
+          </details>
+        </div>
+        <div class="out"><b>产出物：</b>系统论文样章 + 可编译 LaTeX（例：<code>outputs/wf3_systems/</code> · <code>overleaf_infosample/</code>）</div>
+        <div class="check">
+          <b>验收 / 检查点：</b>
+          <ul>
+            <li>通过：架构/协议与仓库一致；结果位无臆造数字；主张可指回代码/笔记。</li>
+            <li>失败：文实不符 → 回步骤 ②；结果表被模型填数 → 整表打回 <code>[待实测]</code> 并重跑实验。</li>
+          </ul>
+        </div>
+        <div class="map"><b>对应九步：</b>主挂 <a href="#s4">步 4 写正文</a> 与 <a href="#s7">步 7 排版</a>；作图/表格纪律见 <a href="#s5">步 5</a>、<a href="#s6">步 6</a>。<a href="#s4">九步摘要</a> · 完整以本卡为准。</div>
+        <div class="ban"><b>禁区：</b>禁止编造检出率等实测数字；示意（TikZ）勿冒充实测曲线；实验计划必须先于报告正文。</div>
+        <p class="src">完整源：<a href="workflows/WF3_工程系统论文.md">workflows/WF3_工程系统论文.md</a></p>
+      </div>
+    </details>
+
+    <!-- ========== WF4 ========== -->
+    <details class="wf-card" id="wf4">
+      <summary><span class="tag wf">WF4</span> 检索增强精读</summary>
+      <div class="wf-body">
+        <div class="wf-sec">
+          <h4>适用场景 / 何时用</h4>
+          <ul>
+            <li><strong>多篇文献证据综合</strong>：先问答、定位原文句，再写对比段 / related work。</li>
+            <li>九步步 2（精读）与步 3（证据不够时先跑本流程，勿空库起稿）。</li>
+            <li>与 WF1 区别：WF4 强调「有出处的证据段」；WF1 强调开题/组会综述叙事。</li>
+          </ul>
+        </div>
+        <div class="wf-sec">
+          <h4>前置输入（准备什么）</h4>
+          <ul>
+            <li>金标准 PDF 2–5 篇（你熟悉、能用来揭穿胡编的固定题更好）。</li>
+            <li>建库位置二选一：NotebookLM 笔记本，或 <code>optional/paperqa2-probe/papers/</code>。</li>
+            <li>对比题清单（方法差异 / 评测协议 / 失败模式）。</li>
+            <li>产出目录：<code>outputs/wf4_rag_synthesis/</code>。</li>
+          </ul>
+        </div>
+        <div class="wf-sec">
+          <h4>分步操作（照着做）</h4>
+          <details class="wf-step">
+            <summary>① 建库</summary>
+            <div class="step-body">
+              <ol>
+                <li>将 PDF + 笔记放入 NotebookLM，或复制到 <code>optional/paperqa2-probe/papers/</code>。</li>
+                <li>库外材料不要混入「已验证」文件夹，以免问答串味。</li>
+              </ol>
+            </div>
+          </details>
+          <details class="wf-step">
+            <summary>② 本地可读性探针（无 API 也能做）</summary>
+            <div class="step-body">
+              <ol>
+                <li>用 pypdf 等确认 PDF 可抽文本（扫描版需 OCR，否则 RAG 必挂）。</li>
+                <li>本仓库示例命中句见 <code>outputs/wf4_rag_synthesis/kgw_pdf_first_pages.txt</code>。</li>
+              </ol>
+            </div>
+          </details>
+          <details class="wf-step">
+            <summary>③ 有据问答 — PaperQA2 / NotebookLM</summary>
+            <div class="step-body">
+              <div class="wf-prompt">请仅依据库内材料对比：A 与 B 在检测是否需要模型权重/API、主指标、主要失败模式上的差异。
+每条结论必须引用原文句子或笔记段落；材料不足写「库内未见」，禁止补全外部常识当事实。</div>
+              <ol>
+                <li>PaperQA2：本机已可装；完整 <code>ask</code> 需 OPENAI/ANTHROPIC API Key。</li>
+                <li>无 Key：用 NotebookLM 或「打开 PDF + Cursor 库内限定」等价。</li>
+                <li>对照原文 Table 抽检数字；张冠李戴的答案淘汰出事实源角色。</li>
+              </ol>
+            </div>
+          </details>
+          <details class="wf-step">
+            <summary>④ 落笔 — 只写有证据的要点</summary>
+            <div class="step-body">
+              <ol>
+                <li>把通过抽检的要点写成 related work / 方法对比段。</li>
+                <li>无证据处留白或标 <code>[待核]</code>，不要用模型补故事。</li>
+                <li>示例：<code>outputs/wf4_rag_synthesis/paper_sample.md</code>。</li>
+              </ol>
+            </div>
+          </details>
+          <details class="wf-step">
+            <summary>⑤ 回链 — 保留原文摘录</summary>
+            <div class="step-body">
+              <p>在证据笔记或附录保留「原文句 / 笔记段落」摘录与文件名，便于步 8 / 投稿前复核。</p>
+            </div>
+          </details>
+        </div>
+        <div class="out"><b>产出物：</b>带出处的证据笔记 / 综合样段（例：<code>outputs/wf4_rag_synthesis/</code>）</div>
+        <div class="check">
+          <b>验收 / 检查点：</b>
+          <ul>
+            <li>通过：数字对且能指出处；对比段每句可回链。</li>
+            <li>失败：PDF 抽不出字 → 先 OCR/换文本版；ask 无 Key → 改 NotebookLM；胡编出处 → 淘汰该工具路径。</li>
+          </ul>
+        </div>
+        <div class="map"><b>对应九步：</b>主挂 <a href="#s2">步 2 精读</a>；证据段不够时在 <a href="#s3">步 3</a> 先跑本流程。<a href="#s2">九步摘要</a> · 完整以本卡为准。</div>
+        <div class="ban"><b>禁区：</b>无库通用聊天不当事实源；无证据处不写对比句；PaperQA2 未配置 Key 时不要假装已跑通完整 RAG。</div>
+        <p class="src">完整源：<a href="workflows/WF4_检索增强精读.md">workflows/WF4_检索增强精读.md</a></p>
+      </div>
+    </details>
+
+    <!-- ========== WF5 ========== -->
+    <details class="wf-card" id="wf5">
+      <summary><span class="tag wf">WF5</span> 端到端投稿合并</summary>
+      <div class="wf-body">
+        <div class="wf-sec">
+          <h4>适用场景 / 何时用</h4>
+          <ul>
+            <li>把「可核主张 + 工程系统 + 可读叙事」合成<strong>接近投稿</strong>的中英合并稿。</li>
+            <li>定稿首选；缺哪块补哪块（WF2 锁引 / WF3 系统 / WF1 润色），勿同时堆一堆写作订阅。</li>
+            <li>对应九步步 9：合并 → 排版 → 再验引。</li>
+          </ul>
+        </div>
+        <div class="wf-sec">
+          <h4>前置输入（准备什么）</h4>
+          <ul>
+            <li><a href="#wf2">WF2</a> 产出：已核 Abstract、贡献句、references、主张清单。</li>
+            <li><a href="#wf3">WF3</a> 产出：架构 / 实现 / 评测协议表（及 Overleaf 草稿）。</li>
+            <li><a href="#wf1">WF1</a> 可用的库内综述笔记（用于润色引言，仍不出库外文献）。</li>
+            <li>会议/期刊模板；产出：<code>outputs/wf5_submission/</code> · <code>overleaf_infosample/</code>。</li>
+          </ul>
+        </div>
+        <div class="wf-sec">
+          <h4>分步操作（照着做）— 顺序固定</h4>
+          <details class="wf-step">
+            <summary>① 用 WF2 固定英文 Abstract、贡献、已核 references</summary>
+            <div class="step-body">
+              <p>先锁引用与贡献边界，再允许嵌系统细节。若 related work 仍飘，先完整跑一遍 <a href="#wf2">WF2</a>，不要边合并边加新文献。</p>
+            </div>
+          </details>
+          <details class="wf-step">
+            <summary>② 嵌 WF3 的架构 / 实现 / 评测协议表</summary>
+            <div class="step-body">
+              <ol>
+                <li>把系统章、帧设计、服务挂载、E 表嵌入正文对应节。</li>
+                <li>冲突时以仓库实现与 <code>[工程]</code> 清单为准，不以「写起来顺」为准。</li>
+              </ol>
+            </div>
+          </details>
+          <details class="wf-step">
+            <summary>③ 用 WF1 可读叙事润色引言</summary>
+            <div class="step-body">
+              <div class="wf-prompt">在不新增库外文献、不改已核贡献句的前提下，润色 Introduction 叙事：问题动机 → 现有路线不足 → 本文切入点。
+允许调整段落顺序与衔接句；禁止引入未在 references / 主张清单中的论文名。</div>
+            </div>
+          </details>
+          <details class="wf-step">
+            <summary>④ 导出 Overleaf</summary>
+            <div class="step-body">
+              <ol>
+                <li>同步到 <code>overleaf_infosample/main.tex</code> + <code>refs.bib</code>（或会议模板）。</li>
+                <li>Compiler：XeLaTeX；检查图表、作者、致谢、篇幅。</li>
+                <li>示例合并稿：<a href="合并稿_信息化文本水印系统.md">合并稿_信息化文本水印系统.md</a> · <code>outputs/wf5_submission/paper_sample.md</code>。</li>
+              </ol>
+            </div>
+          </details>
+          <details class="wf-step">
+            <summary>⑤ 投稿前再验引 + 可选语言层</summary>
+            <div class="step-body">
+              <ol>
+                <li>OpenAlex <strong>全量</strong>存在性 + 关键句人工蕴含（再跑 <a href="#s8">步 8</a>）。</li>
+                <li>英文可选 Writefull：只改语言；改完若动 claim，再抽检蕴含。</li>
+                <li>按会议政策披露 AI 使用；人工上传投稿系统。</li>
+              </ol>
+            </div>
+          </details>
+        </div>
+        <div class="out"><b>产出物：</b>接近投稿的合并稿 + PDF + LaTeX 源（例：<code>outputs/wf5_submission/</code> · <code>overleaf_infosample/</code>）</div>
+        <div class="check">
+          <b>验收 / 检查点：</b>
+          <ul>
+            <li>通过：合并顺序为「锁引 → 嵌系统 → 润色」；步 8 全量通过；无未测数字进结果表。</li>
+            <li>失败：引用又飘 → 回 WF2；系统章与代码不符 → 回 WF3；引言引入新文献 → 删句或补锁文献表。</li>
+          </ul>
+        </div>
+        <div class="map"><b>对应九步：</b>主挂 <a href="#s9">步 9 修订·合并·投稿</a>；合并后必再跑 <a href="#s8">步 8</a>。<a href="#s9">九步摘要</a> · 完整以本卡为准。</div>
+        <div class="ban"><b>禁区：</b>不要颠倒合并顺序（先润色再锁引易夹带假引）；定稿阶段勿再堆写作产品；缺哪块补哪块。</div>
+        <p class="src">完整源：<a href="workflows/WF5_端到端投稿合并.md">workflows/WF5_端到端投稿合并.md</a></p>
+      </div>
+    </details>
+  </section>
+
+  <section id="detail">
+    <h2>九步展开（工具 + 就近工作流）</h2>
+    <p class="sub">与上表一一对应。绿块=主推、灰块=可选、黄块=非 AI / 人工。就近「可执行摘要」默认可折叠；分步提示词、验收回退以<strong>上方</strong> <a href="#workflows">WF1–5 专区</a>为准。</p>
+
+    <div class="steps-list">
+      <article class="step-row" id="s1">
+        <div class="n">01</div>
+        <div>
+          <h3>搜集 · 筛选 · 入库</h3>
+          <p>先用研究问题找候选，再锁「可写进稿」的文献表，PDF 统一入库。这一步解决「有哪些真文献」，不解决「它说了什么」。</p>
+          <div class="tool-map">
+            <div class="tm-block primary">
+              <div class="tm-label">主推 AI / 检索</div>
+              <ul>
+                <li><b>arXiv</b> — 跟新预印本、按关键词/类别扫近 1–2 年候选</li>
+                <li><b>OpenAlex</b> — 验真、补元数据、锁可写文献表、抓假引</li>
+              </ul>
+            </div>
+            <div class="tm-block optional">
+              <div class="tm-label">可选 · 何时用</div>
+              <ul>
+                <li><b>Semantic Scholar</b> — 人手网页快览 TLDR/引用量（API 曾 429，勿依赖自动化）</li>
+                <li><b>ResearchRabbit</b> — 有 3–5 篇种子后扩 related 图谱；别一上来空搜扩图</li>
+                <li><b>Consensus / Scholar Labs</b> — 仅「有没有人做过 X」边界快答，不当引用源</li>
+              </ul>
+            </div>
+            <div class="tm-block human">
+              <div class="tm-label">非 AI / 人工</div>
+              <ul>
+                <li><b>Zotero</b> — PDF + BibTeX 入库，标签「方法/基线/评测/应用」</li>
+              </ul>
+            </div>
+          </div>
+          <details class="deep-panel" open>
+            <summary>可执行 · CS 发现工作流（对应工科附录 §发现）</summary>
+            <div class="body">
+              <ol>
+                <li><b>摸清问题与 SOTA</b> — 英文研究问题在 arXiv / Semantic Scholar 搜；看 TLDR、引用量、近 2 年会（NeurIPS / ICML / ICLR / ACL / AAAI / CVPR 等）。</li>
+                <li><b>种子扩图</b> — 选 3–5 篇核心论文；ResearchRabbit / Connected Papers 扩 related；PDF 进 Zotero，标签按「方法 / 基线 / 评测 / 应用」。</li>
+                <li><b>锁表</b> — OpenAlex 核对题名/DOI；不确定边界时可用 Consensus 快答，但不当引用源。</li>
+                <li><b>Agent 可选</b> — 仓库 Skill <a href="#skills">paper-search-mcp</a> 多源检索下载，仍须人工锁表。</li>
+              </ol>
+              <div class="out"><b>产出：</b>可写文献表 + Zotero 库（PDF/Bib）</div>
+              <div class="check"><b>边界：</b>不做医学式 PRISMA 全家桶；CS 短文 related work 不是 Cochrane 流程。</div>
+              <ul>
+                <li>外链补充：<a href="工科计算机智能体_工作流.html#发现">工科 CS 工作流 · 发现段</a></li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <article class="step-row" id="s2">
+        <div class="n">02</div>
+        <div>
+          <h3>精读 · 跨篇证据综合</h3>
+          <p>只对你已入库的 PDF 做有据问答：方法差异、评测协议、失败模式。每条关键结论能点回原文段落——这一步产「证据笔记」，不直接成稿。</p>
+          <div class="tool-map">
+            <div class="tm-block primary">
+              <div class="tm-label">主推 AI</div>
+              <ul>
+                <li><b>NotebookLM</b> — 只喂你的库；跨篇问「差异/协议/失败模式」，答案点回段落</li>
+              </ul>
+            </div>
+            <div class="tm-block optional">
+              <div class="tm-label">可选 · 边界</div>
+              <ul>
+                <li><b>PaperQA2</b> — 本仓库已装通；有 API Key 后与 NotebookLM 交叉验证</li>
+                <li><b>OpenScholar</b> — 大规模 OA 综合备选；用前先跑金标准题</li>
+                <li>边界：无库通用聊天不当事实源、不编文献</li>
+              </ul>
+            </div>
+            <div class="tm-block human">
+              <div class="tm-label">非 AI / 人工</div>
+              <ul>
+                <li><b>金标准抽检</b> — 用你熟的 2–3 篇固定题揭穿胡编（主指标/backbone/数据集）</li>
+              </ul>
+            </div>
+          </div>
+          <details class="deep-panel">
+            <summary>可执行摘要 · <span class="tag wf">WF4</span>（完整步骤见上方专区）</summary>
+            <div class="body">
+              <ol>
+                <li>建库：金标准 PDF + 笔记 → NotebookLM 或 <code>optional/paperqa2-probe/papers/</code>。</li>
+                <li>pypdf 确认可抽文本；无 API 也能做可读性探针。</li>
+                <li>有据问答（PaperQA2 <code>ask</code> / NotebookLM）：方法差异 / 评测协议 / 失败模式，必须指出处。</li>
+                <li>对照原文 Table 抽检数字；只把有证据的要点写成「证据笔记」，暂不空库成稿。</li>
+                <li>回链：附录保留原文句摘录，供步 8 复核。</li>
+              </ol>
+              <div class="out"><b>产出：</b>带出处的证据笔记 / 综合样段（<code>outputs/wf4_rag_synthesis/</code>）</div>
+              <div class="check"><b>检查点：</b>数字对且能指出处 → 可留用；张冠李戴 → 淘汰；无 Key 时用 NotebookLM 等价。</div>
+              <ul>
+                <li><b>详见上方完整 WF：</b><a href="#wf4">#wf4 检索增强精读</a>（含提示词摘要、失败回退）</li>
+                <li>验证：<a href="如何验证.html#金标准">如何验证 · 金标准</a></li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <article class="step-row" id="s3">
+        <div class="n">03</div>
+        <div>
+          <h3>定主张 · 落大纲</h3>
+          <p>先划「能写 / 不能写」边界，再落贡献列表与章节大纲。会稿 related work 走 WF2；证据段不够时先 WF4，不要空库起稿。</p>
+          <div class="tool-map">
+            <div class="tm-block primary">
+              <div class="tm-label">主推</div>
+              <ul>
+                <li><b>主张清单</b>（人工）— 列出可写 claim、禁写数字/对比、待测项</li>
+                <li><b>Cursor + WF2</b> — 按清单落大纲、贡献句、related work 骨架</li>
+              </ul>
+            </div>
+            <div class="tm-block optional">
+              <div class="tm-label">可选 · 何时用</div>
+              <ul>
+                <li><b>WF4</b> — 需要先产出「有出处的证据段」再落笔时</li>
+                <li>边界：勿用通用写作产品空库生成「带假引用的大纲」</li>
+              </ul>
+            </div>
+            <div class="tm-block human">
+              <div class="tm-label">非 AI / 人工</div>
+              <ul>
+                <li><b>批准主张</b> — 清单里每条 claim 由人勾选「可写入正文」后，Cursor 才能写</li>
+              </ul>
+            </div>
+          </div>
+          <details class="deep-panel">
+            <summary>可执行摘要 · <span class="tag wf">WF2</span>（完整步骤见上方专区）</summary>
+            <div class="body">
+              <ol>
+                <li>OpenAlex / Crossref 锁文献表（题名、年、DOI）；虚构题名应零命中。</li>
+                <li>写主张清单 C1…Cn，标注 <code>[文献]</code> / <code>[工程]</code> / <code>[待核]</code>；人勾选「可写入」后才往下。</li>
+                <li>Cursor 只按清单写 Abstract / 贡献句 / Related Work；清单外文献与 <code>[待核]</code> 禁止出现。</li>
+                <li>双层核查：存在性（OpenAlex）+ 关键句人工蕴含；错引（真文假论断）必须手剔。</li>
+              </ol>
+              <div class="out"><b>产出：</b>主张清单 + 会稿骨架（<code>outputs/wf2_claim_checked/</code>）</div>
+              <div class="check"><b>检查点：</b>存在 ≠ 蕴含；未批准 claim 不进正文。</div>
+              <ul>
+                <li><b>详见上方完整 WF：</b><a href="#wf2">#wf2 主张可核会稿</a>（含清单格式与 Cursor 提示词）</li>
+                <li>评测：<a href="archive/reports/CS论文工具评测与推荐报告.md">评测与推荐报告</a></li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <article class="step-row" id="s4">
+        <div class="n">04</div>
+        <div>
+          <h3>写正文各章</h3>
+          <p>按已批准的主张清单与实验计划写章节；与代码/笔记同屏。纪律比文采重要：未批准的数字与对比句不进正文。</p>
+          <div class="tool-map">
+            <div class="tm-block primary">
+              <div class="tm-label">主推 AI</div>
+              <ul>
+                <li><b>Cursor</b> — 分节起草方法/实验/讨论；对照仓库与主张清单改稿</li>
+              </ul>
+            </div>
+            <div class="tm-block optional">
+              <div class="tm-label">可选 · 何时用</div>
+              <ul>
+                <li><b>WF3</b> — 系统文 / 毕设实现章：架构、帧、保护规则、评测协议对齐实现</li>
+                <li><b>WF1</b> — 引言/综述叙事需要更顺时（开题/组会向）</li>
+                <li>边界：不要用「一键成稿」产品绕过主张清单</li>
+              </ul>
+            </div>
+            <div class="tm-block human">
+              <div class="tm-label">非 AI / 人工</div>
+              <ul>
+                <li><b>实验计划 / 代码</b> — 实现细节与结果边界以仓库与日志为准</li>
+              </ul>
+            </div>
+          </div>
+          <details class="deep-panel">
+            <summary>可执行摘要 · <span class="tag wf">WF3</span> / <span class="tag wf">WF1</span>（完整步骤见上方专区）</summary>
+            <div class="body">
+              <p><b>系统 / 毕设（WF3）：</b></p>
+              <ol>
+                <li>先列实验计划 E1…En，结果位统一 <code>[待实测]</code>——禁止模型填数。</li>
+                <li>对照仓库 docs，只写已实现能力；未实现勿写成已上线。</li>
+                <li>Cursor 按「需求→架构→算法→实现→评测协议→结论」成章；主张末标注代码/文档路径。</li>
+                <li>Markdown 同步 + Overleaf（XeLaTeX）；每条系统主张对工程抽检。</li>
+              </ol>
+              <p style="margin-top:10px;"><b>开题 / 组会综述（WF1）：</b></p>
+              <ol>
+                <li>arXiv 找种子 → 入库精读（NotebookLM/笔记）→ Cursor「摘要→背景→路线→小结」。</li>
+                <li>未读预印本只列题名；OpenAlex 抽检公开文献存在性。</li>
+              </ol>
+              <div class="out"><b>产出：</b>章节 Markdown；系统文可进 <code>overleaf_infosample/</code></div>
+              <div class="check"><b>检查点：</b>未批准数字/对比句不进正文；文实不符则打回对齐工程。</div>
+              <ul>
+                <li><b>详见上方完整 WF：</b><a href="#wf3">#wf3</a> · <a href="#wf1">#wf1</a>（含提示词与验收回退）</li>
+                <li><a href="工科计算机智能体_工作流.html#写稿">CS 工作流 §写稿</a></li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <article class="step-row" id="s5">
+        <div class="n">05</div>
+        <div>
+          <h3>做示意图 · 实测图</h3>
+          <p>示意与实测分工：架构/流程用 TikZ；曲线/柱状等结果图必须来自实测数据。本步几乎不靠 AI「发明图」，最多协助改图样式。</p>
+          <div class="tool-map">
+            <div class="tm-block human">
+              <div class="tm-label">主推 · 非 AI</div>
+              <ul>
+                <li><b>TikZ</b> — 架构 / 数据流 / 帧结构示意（进 Overleaf）</li>
+                <li><b>OriginLab</b> — 实测曲线与实验图（数据来自日志）</li>
+              </ul>
+            </div>
+            <div class="tm-block optional">
+              <div class="tm-label">可选 AI · 边界</div>
+              <ul>
+                <li><b>Codex / Cursor</b> — 可协助改 TikZ 代码或 Origin 绘图脚本；不生成未测数据</li>
+                <li>边界：无实测数据不画 ROC / 对比柱状「结果图」；示意勿冒充实测</li>
+              </ul>
+            </div>
+            <div class="tm-block primary" style="border-color:#fecaca;background:#fef2f2;">
+              <div class="tm-label" style="color:#9f1239;">硬纪律</div>
+              <ul>
+                <li>勿编未测曲线；AI 出的「好看图」若无数可核 = 不可用</li>
+              </ul>
+            </div>
+          </div>
+          <details class="deep-panel">
+            <summary>可执行 · 作图检查点</summary>
+            <div class="body">
+              <ol>
+                <li>示意（架构/数据流/帧结构）→ TikZ；实测曲线 → OriginLab 或等价绘图。</li>
+                <li>数据只来自实验日志；无数据不画「结果图」。</li>
+                <li>本仓库样例图见 <a href="overleaf_infosample/README.md">overleaf_infosample</a>。</li>
+              </ol>
+              <div class="check"><b>检查点：</b>示意与实测分轨；改图样式可用 AI，编数据不可用。</div>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <article class="step-row" id="s6">
+        <div class="n">06</div>
+        <div>
+          <h3>表格 · 实验表述</h3>
+          <p>表中数字必须来自实验日志或原文 Table。说不出配置 / 种子 / 切分的结果视为不可信。AI 只帮你把已有数字写清楚，不事后编基线。</p>
+          <div class="tool-map">
+            <div class="tm-block human">
+              <div class="tm-label">主推 · 非 AI</div>
+              <ul>
+                <li><b>实验日志</b> — 配置、指标、失败 run、种子与切分</li>
+                <li><b>原文 Table</b> — related work / 对比表数字从被引论文抄核</li>
+              </ul>
+            </div>
+            <div class="tm-block optional">
+              <div class="tm-label">可选 AI · 边界</div>
+              <ul>
+                <li><b>Cursor</b> — 把日志整理成 LaTeX 表 / 结果段措辞；禁止让模型填未知数字</li>
+                <li>边界：聊天模型事后编基线 = 直接淘汰该段</li>
+              </ul>
+            </div>
+            <div class="tm-block primary" style="border-color:#fecaca;background:#fef2f2;">
+              <div class="tm-label" style="color:#9f1239;">硬纪律</div>
+              <ul>
+                <li>只写有日志（或原文表）的结果；无出处数字不进稿</li>
+              </ul>
+            </div>
+          </div>
+          <details class="deep-panel">
+            <summary>可执行 · 实验验证清单</summary>
+            <div class="body">
+              <ol>
+                <li>数字来自日志或原文表，不是聊天生成。</li>
+                <li>超参、种子、数据切分写进稿或附录；失败 run 有记录。</li>
+                <li>智能体课题额外记录：工具调用轨迹、MCP/技能版本、温度。</li>
+              </ol>
+              <div class="check"><b>检查点：</b>说不出配置/种子/切分 → 该结果不可信，删或降级为 <code>[待实测]</code>。</div>
+              <ul>
+                <li>外链：<a href="如何验证.html#实验验证">如何验证 · 实验清单</a></li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <article class="step-row" id="s7">
+        <div class="n">07</div>
+        <div>
+          <h3>模板 · 排版成 PDF</h3>
+          <p>套会议/期刊模板 + BibTeX，输出可投稿 PDF。排版本身是工程步骤；语言润色是可选附加层。</p>
+          <div class="tool-map">
+            <div class="tm-block human">
+              <div class="tm-label">主推 · 非 AI 排版</div>
+              <ul>
+                <li><b>Overleaf</b> — 在线套模板、协作、编译 PDF（首选）</li>
+                <li><b>本机 XeLaTeX</b> — 离线编译；中文/复杂字体时常用</li>
+              </ul>
+            </div>
+            <div class="tm-block optional">
+              <div class="tm-label">可选 AI · 边界</div>
+              <ul>
+                <li><b>Writefull</b> — 只做英文语法/学术用词；不当检索器、不当验引器</li>
+                <li><b>Cursor</b> — 可改 .tex / .bib 结构错误；不负责「编参考文献」</li>
+              </ul>
+            </div>
+            <div class="tm-block primary">
+              <div class="tm-label">本仓库样例</div>
+              <ul>
+                <li><b>overleaf_infosample/</b> — Compiler 选 XeLaTeX；改 author / 实测表 / bib</li>
+              </ul>
+            </div>
+          </div>
+          <details class="deep-panel">
+            <summary>可执行 · Overleaf / XeLaTeX（对应 WF3 成稿载体）</summary>
+            <div class="body">
+              <ol>
+                <li>上传或打开 <code>overleaf_infosample/</code>；Compiler 选 <b>XeLaTeX</b>。</li>
+                <li>改 author、实测表、bib；只写入已核文献与已测数字。</li>
+                <li>可选 Writefull：仅语言层；编译出 PDF 后进入步 8。</li>
+              </ol>
+              <div class="out"><b>产出：</b>可投稿 PDF + 可复现源文件</div>
+              <ul>
+                <li>样例：<a href="overleaf_infosample/README.md">Overleaf README</a> · <a href="工科计算机智能体_工作流.html#排版">CS 工作流 §排版</a></li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <article class="step-row" id="s8">
+        <div class="n">08</div>
+        <div>
+          <h3>验存在性 · 验蕴含</h3>
+          <p><b>层一存在性：</b>标题/DOI 能命中，元数据一致。<b>层二蕴含：</b>正文「[x] 说了 Y」在原文有支撑句。两步都要做；存在性通过 ≠ 论断被支撑。</p>
+          <div class="tool-map">
+            <div class="tm-block primary">
+              <div class="tm-label">主推</div>
+              <ul>
+                <li><b>OpenAlex</b> — 层一：批量查标题/DOI 是否存在、年份作者是否一致</li>
+                <li><b>人工回 PDF</b> — 层二：强主张句 100% 手开原文找支撑句</li>
+              </ul>
+            </div>
+            <div class="tm-block optional">
+              <div class="tm-label">可选 · 边界</div>
+              <ul>
+                <li><b>Scite</b> — Smart Citations 辅助看支持/反对语境；不能替代人工蕴含</li>
+                <li><b>Crossref / DBLP / arXiv</b> — 存在性补查通道</li>
+                <li>边界：工具标「存在」≠ 你的 claim 被支撑</li>
+              </ul>
+            </div>
+            <div class="tm-block human">
+              <div class="tm-label">人工抽检比例</div>
+              <ul>
+                <li>强主张 / 核心对比句：100% 回 PDF；普通引用可抽检约 30%</li>
+              </ul>
+            </div>
+          </div>
+          <details class="deep-panel" open>
+            <summary>可执行 · 双层验引工作流</summary>
+            <div class="body">
+              <ol>
+                <li><b>层一</b> — OpenAlex / Crossref / DBLP / arXiv 查存在性与元数据；零命中条目删除或改标 <code>[待核]</code>。</li>
+                <li><b>层二</b> — 强主张句 100% 手开 PDF 找支撑句；普通引用抽检约 30%。</li>
+                <li>可选 Scite 看支持/反对语境，仍不能替代人工蕴含。</li>
+              </ol>
+              <div class="check"><b>检查点：</b>存在性通过 ≠ 论断被支撑；假引用靠 OpenAlex，错引用靠人。</div>
+              <ul>
+                <li>外链：<a href="如何验证.html#双层验引">如何验证 · 双层验引</a></li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <article class="step-row" id="s9">
+        <div class="n">09</div>
+        <div>
+          <h3>修订 · 合并 · 投稿</h3>
+          <p>定稿不是再堆写作产品，而是把对的约束叠在一起：锁引用、嵌系统章、润色引言 → 排版 → 再跑一遍步 8。</p>
+          <div class="tool-map">
+            <div class="tm-block primary">
+              <div class="tm-label">主推 AI 工作流</div>
+              <ul>
+                <li><b>WF5</b> — 端到端定稿：合并 WF2 锁引 + WF3 系统 + WF1 润色 → Overleaf → 双层验引</li>
+              </ul>
+            </div>
+            <div class="tm-block optional">
+              <div class="tm-label">按缺口选用</div>
+              <ul>
+                <li><b>WF2</b> — related work / 引用还飘 → 锁引</li>
+                <li><b>WF3</b> — 系统章与实现不对齐 → 嵌系统</li>
+                <li><b>WF1</b> — 引言综述读起来涩 → 库内润色叙事</li>
+                <li>边界：缺哪块补哪块，勿同时开一堆「AI 写作」订阅</li>
+              </ul>
+            </div>
+            <div class="tm-block human">
+              <div class="tm-label">非 AI / 收尾</div>
+              <ul>
+                <li><b>Overleaf</b> 出终稿 PDF · <b>步 8</b> 再验一遍 · 投稿系统人工上传</li>
+              </ul>
+            </div>
+          </div>
+          <details class="deep-panel">
+            <summary>可执行摘要 · <span class="tag wf">WF5</span>（完整步骤见上方专区）</summary>
+            <div class="body">
+              <ol>
+                <li>用 <a href="#wf2">WF2</a> 固定英文 Abstract、贡献句、已核 references（先锁边界）。</li>
+                <li>嵌 <a href="#wf3">WF3</a> 的架构 / 实现 / 评测协议表（冲突以仓库为准）。</li>
+                <li>用 <a href="#wf1">WF1</a> 润色引言叙事（仍不出库外文献、不改已核贡献句）。</li>
+                <li>导出 Overleaf（XeLaTeX）→ <strong>再跑</strong><a href="#s8">步 8</a> 全量存在性 + 关键句蕴含。</li>
+                <li>英文可选 Writefull（只改语言）；按会议政策披露 AI；人工上传投稿系统。</li>
+              </ol>
+              <div class="out"><b>产出：</b>接近投稿的合并稿 + PDF（<code>outputs/wf5_submission/</code>）</div>
+              <div class="check"><b>检查点：</b>顺序固定「锁引 → 嵌系统 → 润色」；颠倒顺序易夹带假引。</div>
+              <ul>
+                <li><b>详见上方完整 WF：</b><a href="#wf5">#wf5 端到端投稿合并</a></li>
+                <li>示例：<a href="合并稿_信息化文本水印系统.md">合并稿示例</a></li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </article>
+    </div>
+
+    <div class="note">
+      <b>硬约束：</b>禁止空库编文献；禁止编实测表；假引用靠 OpenAlex，错引用靠人。黄块环节（Zotero / TikZ / OriginLab / 实验日志 / 人工蕴含）不是「缺 AI」，而是这一步本来就不该交给模型瞎编。本页不填写未实测的对比分数——要比请按评测手册自己跑。
+    </div>
+  </section>
+
+  <section id="scenario">
+    <h2>计算机专业场景选型</h2>
+    <p class="sub">只列 CS / 工科会稿常见场景；按缺口组合 WF，不要做成跨学科总门户。</p>
+    <div class="scen">
+      <div class="scen-item" style="--c:#0f766e">
+        <h4>硕博会稿（有实验）</h4>
+        <p class="use"><a href="#nine">九步</a> + <a href="#wf5">WF5</a></p>
+        <p>arXiv+OpenAlex → Zotero → NotebookLM → Cursor → Overleaf；定稿合并 WF2/WF3/WF1 后再验引。</p>
+      </div>
+      <div class="scen-item" style="--c:#1d4ed8">
+        <h4>会议短文 / Related Work</h4>
+        <p class="use"><a href="#wf2">WF2</a></p>
+        <p>主张清单锁边界；OpenAlex 抓假引；关键句人工蕴含。</p>
+      </div>
+      <div class="scen-item" style="--c:#b45309">
+        <h4>系统 / 毕设实现章</h4>
+        <p class="use"><a href="#wf3">WF3</a></p>
+        <p>实验计划先于正文；主张对齐仓库；结果位无日志不写。</p>
+      </div>
+      <div class="scen-item" style="--c:#6366f1">
+        <h4>开题 / 组会综述</h4>
+        <p class="use"><a href="#wf1">WF1</a></p>
+        <p>库内综合 + Cursor 叙事；OpenAlex 抽检；不追求会稿 English 骨架。</p>
+      </div>
+      <div class="scen-item" style="--c:#0ea5e9">
+        <h4>多篇证据对比后再写</h4>
+        <p class="use"><a href="#wf4">WF4</a></p>
+        <p>NotebookLM / PaperQA2 有据问答 → 落笔；无证据处不写。</p>
+      </div>
+      <div class="scen-item" style="--c:#a855f7">
+        <h4>智能体 / 工具调用课题</h4>
+        <p class="use">九步 + Paper2Agent（可选）</p>
+        <p>有官方 repo 时用 Paper2Agent 复现；自研记录 MCP 轨迹与评测切分；主张对齐实测。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="tools">
+    <span class="sec-label">附录 · CS 速查</span>
+    <h2>计算机专业常用 AI 工具（精简）</h2>
+    <p class="sub">只保留会稿主路径会碰到的工具；医学系统综述全家桶、跨学科写作产品不列。</p>
+    <div class="wrap">
+      <table>
+        <thead><tr><th>类别</th><th>工具</th><th>CS 用途</th><th>备注</th></tr></thead>
+        <tbody>
+          <tr><td class="nw">发现</td><td>arXiv · OpenAlex · Semantic Scholar</td><td>预印本跟新、验真锁表、TLDR 快览</td><td>主推栈</td></tr>
+          <tr><td class="nw">扩图</td><td>ResearchRabbit / Connected Papers</td><td>有种子后扩 related</td><td>可选</td></tr>
+          <tr><td class="nw">精读 RAG</td><td>NotebookLM · PaperQA2</td><td>只问已入库 PDF；跨篇对比</td><td>PaperQA2 需 Key</td></tr>
+          <tr><td class="nw">写稿</td><td>Cursor + WF1–5</td><td>与仓库同屏；按主张清单写</td><td>主推</td></tr>
+          <tr><td class="nw">验引</td><td>OpenAlex · Scite · DBLP</td><td>存在性 + 辅助语境；蕴含仍靠人</td><td>步 8</td></tr>
+          <tr><td class="nw">排版</td><td>Overleaf / XeLaTeX · Writefull</td><td>会议模板；语言层润色</td><td>Writefull 不当检索器</td></tr>
+          <tr><td class="nw">管理</td><td>Zotero</td><td>PDF + BibTeX</td><td>非 AI</td></tr>
+          <tr><td class="nw">Agent 复现</td><td>Paper2Agent · paper-search-mcp</td><td>论文+代码转 MCP；对话内检索下载</td><td>可选</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="skills">
+    <span class="sec-label">附录 · CS Skills</span>
+    <h2>与 CS 写论文相关的 Skill（精简）</h2>
+    <p class="sub">去掉医学 / 纯自然科学大包；保留写作、检索、AI 实验与科研代码相关项。</p>
+    <div class="filters" id="filters">
+      <button class="active" data-filter="all">全部</button>
+      <button data-filter="write">写作</button>
+      <button data-filter="search">检索</button>
+      <button data-filter="ai">AI / 实验</button>
+      <button data-filter="code">代码</button>
+      <button data-filter="review">审稿自查</button>
+    </div>
+    <div class="wrap">
+      <table id="skill-table">
+        <thead>
+          <tr><th>名称</th><th>主要功能</th><th>CS 场景</th></tr>
+        </thead>
+        <tbody>
+          <tr data-tags="write review"><td><b>Research Paper Writing Skills</b></td><td>结构、论证链、claim–evidence 对照</td><td>ML / CV / NLP 结构设计</td></tr>
+          <tr data-tags="write"><td><b>academic-humanizer</b></td><td>学术去 AI 味，保留数字/公式/引文</td><td>英文稿、rebuttal</td></tr>
+          <tr data-tags="write review"><td><b>Anti-defensive Writing</b></td><td>删防御性表达，正向界定范围</td><td>摘要、引言、结论自查</td></tr>
+          <tr data-tags="review"><td><b>Supervisor Skills</b></td><td>导师式 CRITICAL/MAJOR/MINOR 清单</td><td>投稿前 3–5 天自查</td></tr>
+          <tr data-tags="search"><td><b>paper-search-mcp</b></td><td>多源检索 + OA PDF 下载</td><td>Agent 对话里搜 arXiv/OpenAlex</td></tr>
+          <tr data-tags="ai write"><td><b>AI Research Skills</b></td><td>训练、评测、ML 论文 LaTeX 与引用验证</td><td>机器学习实验与论文</td></tr>
+          <tr data-tags="ai"><td><b>Codex Autoresearch</b></td><td>固定指标循环：改→验→保留或回滚</td><td>可量化性能优化</td></tr>
+          <tr data-tags="code"><td><b>Superpowers</b></td><td>设计→计划→TDD→调试→验证</td><td>科研代码与数据处理脚本</td></tr>
+          <tr data-tags="write"><td><b>Codex Claude Academic Skills</b></td><td>读文献出报告/PPT；中文写作；出图脚本</td><td>中文论文、组会</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="links">
+    <h2>相关页面（CS 主路径）</h2>
+    <p class="sub">本页是计算机专业正式入口；下列为专题附录。旧「全学科 / 学科选 Skill」页已降级为归档，不再挂主路径。</p>
+    <div class="links">
+      <a href="workflows/diagrams/nine-steps-cs-paper.html">★ 九步流程图（可探索 HTML）</a>
+      <a href="#nine">★ 九步总表（本页）</a>
+      <a href="#workflows">★ WF1–5（本页内嵌）</a>
+      <a href="工科计算机智能体_工作流.html">工科 CS 工作流附录</a>
+      <a href="如何验证.html">如何验证（步 2/6/8）</a>
+      <a href="工具对比评测手册.html">评测手册 · 自测对比</a>
+      <a href="archive/reports/CS论文工具评测与推荐报告.md">2026-12 评测报告</a>
+      <a href="SETUP.md">环境 SETUP</a>
+      <a href="README.md">★ README · 如何复用</a>
+      <a href="AGENTS.md">★ AGENTS.md · 给智能体</a>
+      <a href="paper_project/README.md">paper_project 课题槽位</a>
+      <a href="templates/">templates 空白模板</a>
+      <a href="index.html">index.html（镜像入口）</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  计算机专业论文 · AI 工具与九步工作流 · 更新 2026-12-07 · 仅供参考，使用前请核对原仓库与官网<br>
+  本地预览：浏览器打开本目录 <code>AI论文工具总汇总.html</code>（或 <code>index.html</code>）
+</footer>
+
+<script>
+  (function () {
+    var buttons = document.querySelectorAll('#filters button');
+    var rows = document.querySelectorAll('#skill-table tbody tr');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        buttons.forEach(function (b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        var f = btn.getAttribute('data-filter');
+        rows.forEach(function (row) {
+          var tags = (row.getAttribute('data-tags') || '').split(' ');
+          row.style.display = (f === 'all' || tags.indexOf(f) !== -1) ? '' : 'none';
+        });
+      });
+    });
+  })();
+</script>
+</body>
+</html>

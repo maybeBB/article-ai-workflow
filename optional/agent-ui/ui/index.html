@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>九步写论文 · Agent 工作台</title>
+  <meta name="description" content="论文九步 Agent 工作台：可插拔 Provider（OpenAI / Codex / Cursor / Claude / Custom）">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-mode="landing">
+
+  <div class="view is-active landing" data-view="landing">
+    <div class="landing-top">
+      <span class="hero-kicker" style="margin:0">CS · 工科 · 可插拔 Agent</span>
+      <nav class="landing-links" aria-label="次要入口">
+        <a href="../AI论文工具总汇总.html">总汇总详情</a>
+        <a href="../agent-server/README.md">服务端说明</a>
+        <a href="../AGENTS.md">AGENTS.md</a>
+        <a href="../README.md">复用说明</a>
+      </nav>
+    </div>
+
+    <div class="hero">
+      <div class="hero-copy">
+        <p class="hero-kicker">协议不变 · 执行器可换</p>
+        <h1 class="brand">九步写论文<span>Agent 工作台</span></h1>
+        <p class="hero-lead">
+          流程图入口 + 可输入对话台。写作纪律来自 AGENTS.md；后端可切换 OpenAI / Custom / Anthropic / Codex / Cursor。
+        </p>
+        <div class="cta-row">
+          <button type="button" class="btn-enter" id="btn-enter">进入 Agent 工作台</button>
+          <a class="btn-ghost" href="../AI论文工具总汇总.html#nine">打开总汇总表</a>
+        </div>
+      </div>
+
+      <div class="flow-stage" aria-label="九步流程图">
+        <div class="flow-board">
+          <div class="flow-board-label">
+            <span>九步主路径</span>
+            <span>点击步骤直接进入</span>
+          </div>
+          <div class="flow-grid" role="list"></div>
+          <div class="flow-rail">
+            <span class="dot" aria-hidden="true"></span>
+            <span>先启动 agent-server · 再选自己的 Provider</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="landing-foot">
+      他人用 Codex / Claude / 代理 API 均可：换 Provider，不换协议。禁止编造文献与实验数字；验引蕴含须人工。
+    </p>
+  </div>
+
+  <div class="view workspace" data-view="workspace" id="workspace">
+    <aside class="side" aria-label="步骤导航">
+      <div class="side-brand">
+        <button type="button" data-home title="返回主页">九步写论文</button>
+        <small id="side-runtime">Agent 工作台 · 可插拔</small>
+      </div>
+      <div class="provider-chip" id="provider-chip" title="当前 Provider">
+        <span class="pc-dot" id="provider-dot"></span>
+        <span id="provider-label">检测中…</span>
+      </div>
+      <nav class="step-nav" aria-label="九步"></nav>
+      <div class="side-actions">
+        <button type="button" class="side-btn" id="btn-settings">Provider 设置</button>
+        <button type="button" class="side-btn" id="btn-export-json">导出 JSON</button>
+        <button type="button" class="side-btn" id="btn-export-md">导出 MD</button>
+        <button type="button" class="side-btn accent" id="btn-copy-prompt">复制给 IDE Agent</button>
+      </div>
+      <div class="side-links">
+        <a href="../agent-server/README.md" target="_blank" rel="noopener">如何配置 / 启动</a>
+        <a href="../AGENTS.md" target="_blank" rel="noopener">写作协议</a>
+        <a href="#" data-home>← 返回主页</a>
+      </div>
+    </aside>
+
+    <div class="bench">
+      <header class="bench-top">
+        <div class="mobile-bar" aria-label="移动端步骤">
+          <button type="button" class="home-btn" data-home>主页</button>
+        </div>
+        <div class="bench-meta">
+          <div class="bench-title-row">
+            <span class="step-pill" id="bench-pill">STEP 01</span>
+            <h2 id="bench-title">搜集 · 筛选 · 入库</h2>
+            <span class="run-status" id="run-status" data-state="idle">空闲</span>
+          </div>
+          <p class="bench-sub" id="bench-sub"></p>
+        </div>
+        <div class="bench-tools">
+          <button type="button" class="tool-btn" id="btn-toggle-form" aria-expanded="true">表单槽位</button>
+          <button type="button" class="tool-btn" id="btn-clear-chat">清对话</button>
+          <button type="button" class="tool-btn" id="btn-settings-top">设置</button>
+        </div>
+      </header>
+
+      <div class="bench-body">
+        <section class="chat-pane" aria-label="对话流">
+          <div class="chat-stream" id="chat-stream" role="log" aria-live="polite"></div>
+          <form class="composer" id="composer" autocomplete="off">
+            <div class="composer-hint">
+              <span>Enter 发送 · Shift+Enter 换行 · 真调用所选 Provider</span>
+              <span class="save-dot" id="save-status">已保存</span>
+            </div>
+            <div class="composer-row">
+              <textarea id="composer-input" rows="2" placeholder="向当前步骤的 Agent 提问…" aria-label="输入消息"></textarea>
+              <button type="submit" class="btn-send" id="btn-send">发送</button>
+            </div>
+            <div class="composer-quick" id="quick-replies"></div>
+          </form>
+        </section>
+
+        <aside class="form-pane" id="form-pane" aria-label="本步表单槽位">
+          <div class="form-pane-head">
+            <h3>本步可编辑槽位</h3>
+            <p>localStorage 持久化；发送时注入 Agent 上下文。</p>
+          </div>
+          <div class="form-fields" id="form-fields"></div>
+          <div class="form-foot">
+            <button type="button" class="side-btn" id="btn-ask-check">让 Agent 检查本步</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- Provider 设置抽屉 -->
+  <div class="modal" id="settings-modal" hidden>
+    <div class="modal-backdrop" data-close-settings></div>
+    <div class="modal-card" role="dialog" aria-labelledby="settings-title">
+      <header class="modal-head">
+        <h2 id="settings-title">Provider 设置</h2>
+        <button type="button" class="tool-btn" data-close-settings>关闭</button>
+      </header>
+      <p class="modal-lead">
+        换智能体只换执行器。API Key 写在仓库根 <code>.env</code>，不会进前端打包。此处只选 provider / 模型 / Base URL。
+      </p>
+      <form id="settings-form" class="settings-form">
+        <label>
+          <span>Provider</span>
+          <select id="set-provider" name="provider">
+            <option value="openai">openai — OpenAI Chat Completions</option>
+            <option value="custom">custom — 任意 OpenAI 兼容端点</option>
+            <option value="anthropic">anthropic — Claude API</option>
+            <option value="codex">codex — Codex SDK / CLI（可选）</option>
+            <option value="cursor">cursor — Cursor SDK（可选）</option>
+          </select>
+        </label>
+        <label>
+          <span>模型 ID</span>
+          <input id="set-model" name="model" placeholder="如 gpt-4o-mini / claude-sonnet-4-5 / composer-2.5" />
+        </label>
+        <label>
+          <span>API Base URL（openai / custom）</span>
+          <input id="set-base" name="baseUrl" placeholder="https://api.openai.com/v1 或代理地址" />
+        </label>
+        <div class="health-box" id="health-box">正在检测…</div>
+        <div class="modal-actions">
+          <button type="button" class="side-btn" id="btn-refresh-health">刷新健康检查</button>
+          <button type="submit" class="btn-enter" style="padding:10px 18px;font-size:14px">保存偏好</button>
+        </div>
+      </form>
+      <details class="setup-hint">
+        <summary>他人用 Codex / 非 Cursor 最短步骤</summary>
+        <ol>
+          <li>复制 <code>.env.example</code> → <code>.env</code>，填入对应 Key（Codex 用本机登录；OpenAI 填 <code>OPENAI_API_KEY</code>）。</li>
+          <li><code>cd agent-server && npm start</code>（可选再 <code>npm i @openai/codex-sdk</code>）。</li>
+          <li>打开本页 → 设置里选 <code>openai</code> / <code>codex</code> / <code>custom</code>。</li>
+          <li>写作协议始终读 <code>AGENTS.md</code>，与用哪家模型无关。</li>
+        </ol>
+      </details>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
