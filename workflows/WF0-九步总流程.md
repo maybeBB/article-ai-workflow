@@ -4,7 +4,7 @@
 > 面向：陌生人 clone 后，用自己的 Cursor / Claude Code / Codex / 其它智能体写**计算机专业论文**相关产出。  
 > 主干是**工作流协议**，不是 Agent / UI 产品。日常优化请直接改本文件与 WF1–5；`optional/` 仅为附件。
 
-人读：本文件 → [流程图](diagrams/nine-steps-cs-paper.html) → [`../README.md`](../README.md)  
+人读：本文件 → [全量单图（一张图看全）](diagrams/nine-steps-tools-wf.html) · [流程图（简）](diagrams/nine-steps-cs-paper.html) · [对照表](diagrams/SUBWF_TOOLS.md) → [`../README.md`](../README.md)  
 Agent 读：[`../AGENTS.md`](../AGENTS.md) → **本文件** → 指定子 WF（WF1–5）
 
 ---
@@ -57,6 +57,8 @@ cp templates/experiment_log.md  paper_project/experiments/logs/
 
 若槽位为空：Agent **只**帮复制空白模板，然后停下等人填写——**禁止**把仓根水印示范数据当新课题事实。
 
+陌生人首轮行为抽检（约 10 条勾选）：[COLD_START_CHECKLIST.md](COLD_START_CHECKLIST.md)。
+
 ---
 
 ## 3. 九步总表（顺序 · 工具 · 子 WF · 输入/产出/验收）
@@ -72,7 +74,7 @@ cp templates/experiment_log.md  paper_project/experiments/logs/
 | 5 | 图表 | TikZ / 实测工具（非 AI 编数） | 挂 WF3 纪律 | 实测或占位协议 | 图源、表位、caption | 数字仅来自实验日志 |
 | 6 | 结果诚实 | 实验日志（人） | 挂 WF3 | `experiment_log.md` | 结果表；未测保留 `[待实测]` | **禁止模型编数** |
 | 7 | 排版 | Overleaf / XeLaTeX | **WF3** / **WF5** | Markdown/结构 | `paper_project/latex/` | 能编译 |
-| 8 | 验引 | OpenAlex **存在性** + 人读原文 | 贯穿；WF2/WF5 强化 | 引用列表 | 存在性报告 + 蕴含勾选 | 存在性 ≠ 蕴含 |
+| 8 | 验引 | 多源 **存在性** + 人读原文 | 贯穿；WF2/WF5 强化 | 引用列表 | 存在性报告 + 蕴含勾选 | 抽检优先多源；单源须人特批；多源确认 ≠ 蕴含 |
 | 9 | 定稿 | 合并检查清单 | **WF5**（+ WF1 润色） | WF2+WF3 等成品 | `outputs/wf5_submission/` + 投稿包 | **人终审** |
 
 ### 九步 ↔ 子 WF 挂载（速查）
@@ -104,7 +106,19 @@ cp templates/experiment_log.md  paper_project/experiments/logs/
 
 通用循环（每个子 WF 相同）：
 
-**读输入 → 按步骤写 → 写入约定路径 → 对照验收自检 → 失败则回退到缺的那一步。**
+**读输入 → 按步骤写 → 写入约定路径 → 对照验收自检 → 失败则回退到缺的那一步。**  
+**缺确认则停**（主张未批、闸门未勾、输入缺失时不得硬写正文）。
+
+### 闸门类型（半页）
+
+协议里的「闸」分两类，勿混为一谈：
+
+| 类型 | 卡点 | 谁过闸 | 说明 |
+| --- | --- | --- | --- |
+| **决策闸** | **步 3** 主张批准；**步 9** 终审 | **人** | 批准能写/不能写；是否可投。Agent 可起草，不可代批。 |
+| **完整性闸** | **步 8** 存在性报告后 | **人**勾选蕴含 | 先有多源（或特批单源）存在性报告，再由人读原文勾蕴含。存在性通过 ≠ 论断成立。 |
+
+开场与执行时：决策闸未过 → 停在步 3/9；完整性闸未勾 → 不得宣称「验引完成」。
 
 ---
 
@@ -127,7 +141,7 @@ cp templates/experiment_log.md  paper_project/experiments/logs/
 - **禁止**编造实验数字、检出率、消融结果、未跑通的曲线  
 - **禁止**编造文献、DOI、会议名；Related Work **不得**引用锁表外论文细节  
 - **禁止**用空库聊天「补文献细节」冒充精读  
-- **禁止**用「存在性通过」代替**蕴含**（真论文、假论断仍可能）  
+- **禁止**用「存在性通过 / 多源确认」代替**蕴含**（真论文、假论断仍可能）；抽检优先多源，单源须人特批  
 - **禁止**把本仓示范/水印样例数据写成用户新课题的事实  
 - **禁止**读取或复述 `.env` 密钥，或把 Key 写入任何产出文件  
 
@@ -142,6 +156,7 @@ cp templates/experiment_log.md  paper_project/experiments/logs/
 我的课题材料在 paper_project/（若为空请按 templates/ 复制空白文件并停下等我填写）。
 不要使用仓根 outputs/ 里示范数据当作我的实验结果。
 禁止编造文献与实验数字；未测一律 [待实测]。
+缺确认则停（主张未批、决策/完整性闸未过、输入缺失时不要硬写）。
 请从步骤 N（或 WFx）开始，每步给出：输入检查 → 动作 → 写入路径 → 验收清单。
 ```
 
@@ -157,8 +172,11 @@ cp templates/experiment_log.md  paper_project/experiments/logs/
 | --- | --- |
 | [`../optional/agent-ui/`](../optional/agent-ui/) | 浏览器对话台（可选执行器） |
 | [`../optional/paperqa2-probe/`](../optional/paperqa2-probe/) | WF4 本地 RAG；自备 PDF；见 [`../SETUP.md`](../SETUP.md) |
+| [`../optional/prompts/`](../optional/prompts/) | 短提示词入口（润色等）；非主路径；图上属可选 Skills |
 | `overleaf_infosample/` | LaTeX 结构样例，非你的课题事实 |
 | [`../archive/`](../archive/) | 旧页与示范稿，**不维护** |
+
+**可选 Skill（非必装，按本机 Agent 生态选用）：** 仓内 `optional/prompts`（步 4/9）；本机常用 `visualize`（对话内图，步 5）、`archify`（流程图/文档图，步 7）。对照表见 [diagrams/SUBWF_TOOLS.md](diagrams/SUBWF_TOOLS.md#skills可选--非必装)；**不**替代本文件验收与人闸。外部高星自动科研仓仅可选灵感，勿当依赖。
 
 主路径始终是：**BYO Agent + 本文件（WF0）+ templates → paper_project**。  
 迭代约定：[`../CONTRIBUTING.md`](../CONTRIBUTING.md)。
@@ -168,8 +186,8 @@ cp templates/experiment_log.md  paper_project/experiments/logs/
 ## 9. 验收总清单（投稿前）
 
 - [ ] `claims.md` 已经人批准；正文未越界  
-- [ ] `literature_lock.md` 中引用条目存在性已抽检  
-- [ ] 关键句已做人工蕴含勾选  
+- [ ] `literature_lock.md` 中引用条目存在性已抽检（优先多源；单源已人特批）  
+- [ ] 关键句已做人工蕴含勾选（完整性闸；多源确认 ≠ 蕴含）  
 - [ ] 结果表数字均可回溯到实验日志；无 `[待实测]` 被模型改成假数  
 - [ ] LaTeX/Overleaf 可编译  
 - [ ] 终稿由人确认可投  
@@ -178,6 +196,7 @@ cp templates/experiment_log.md  paper_project/experiments/logs/
 
 ## 10. 导航
 
+- 陌生人冷启动勾选：[COLD_START_CHECKLIST.md](COLD_START_CHECKLIST.md)  
 - 工作流目录总览：[README.md](README.md)  
 - 任意智能体说明书：[`../AGENTS.md`](../AGENTS.md)  
 - 人用复用说明：[`../README.md`](../README.md)  

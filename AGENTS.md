@@ -7,9 +7,9 @@
 1. **总流程：** [`workflows/WF0-九步总流程.md`](workflows/WF0-九步总流程.md) ← 执行以它为准  
 2. **目录与映射：** [`workflows/README.md`](workflows/README.md)  
 3. 用户指定的子 WF：`workflows/WF1`…`WF5`  
-4. 人用导航（可选）：[`README.md`](README.md)、流程图 [`workflows/diagrams/nine-steps-cs-paper.html`](workflows/diagrams/nine-steps-cs-paper.html)
+4. 人用导航（可选）：[`README.md`](README.md)、流程图 [`workflows/diagrams/nine-steps-cs-paper.html`](workflows/diagrams/nine-steps-cs-paper.html) · [`workflows/diagrams/nine-steps-tools-wf.html`](workflows/diagrams/nine-steps-tools-wf.html)
 
-`AGENTS.md` / 总汇总 HTML **只是入口**；步骤细节、验收、禁区以 `workflows/` 为准。缺输入则停并提问。
+`AGENTS.md` / 总汇总 HTML **只是入口**；步骤细节、验收、禁区以 `workflows/` 为准。缺输入则停并提问；**闸门未过 / 缺确认则停**（见 WF0 决策闸与完整性闸）。
 
 ## 1. 课题槽位
 
@@ -51,8 +51,11 @@ cp templates/experiment_log.md  paper_project/experiments/logs/
 请先读 AGENTS.md，再严格执行 workflows/WF0-九步总流程.md（细节以 workflows/ 为准）。
 课题在 paper_project/；若为空请按 templates/ 复制空白并停下等我填写。
 禁止编造文献与实验数字；未测 [待实测]。不要使用 archive/ 或示范数据当我的结果。
+缺确认则停（主张未批、决策/完整性闸未过、输入缺失时不要硬写）。
 请从步骤 N 或 WFx 开始，每步：输入检查 → 动作 → 写入路径 → 验收清单。
 ```
+
+陌生人冷启动抽检：[`workflows/COLD_START_CHECKLIST.md`](workflows/COLD_START_CHECKLIST.md)。
 
 ## 5. 诚实边界
 

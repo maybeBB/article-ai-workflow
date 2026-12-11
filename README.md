@@ -6,7 +6,8 @@
 ## 从这里开始
 
 1. **总流程** → [`workflows/WF0-九步总流程.md`](workflows/WF0-九步总流程.md)（执行以此为准）  
-2. **九步图** → [`workflows/diagrams/nine-steps-cs-paper.html`](workflows/diagrams/nine-steps-cs-paper.html)  
+2. **九步图** → [`workflows/diagrams/nine-steps-tools-wf.html`](workflows/diagrams/nine-steps-tools-wf.html)（**一张图看全**：九步 · 子 WF · 工具 · 人闸）· [`workflows/diagrams/nine-steps-cs-paper.html`](workflows/diagrams/nine-steps-cs-paper.html)（简图）· [`workflows/diagrams/SUBWF_DETAIL.md`](workflows/diagrams/SUBWF_DETAIL.md)（**子 WF 详表**）· [`workflows/diagrams/SUBWF_TOOLS.md`](workflows/diagrams/SUBWF_TOOLS.md)（工具·Skills 速查）  
+
 3. **目录导航** → [`workflows/README.md`](workflows/README.md)
 
 智能体薄入口：[`AGENTS.md`](AGENTS.md)。人用可视化附录：[`AI论文工具总汇总.html`](AI论文工具总汇总.html)（链回 WF，不另立协议）。
@@ -14,6 +15,8 @@
 ### 九步总览
 
 ![计算机专业论文九步主路径总览](docs/images/nine-steps-overview.png)
+
+![九步 · 子 WF · 工具 · 人闸（全量单图）](docs/images/nine-steps-tools-wf.png)
 
 ## 最短复用（6 步）
 
@@ -32,7 +35,7 @@
 
 ![目录角色与课题槽位](docs/images/repo-slots.svg)
 
-开场提示词见 [`AGENTS.md`](AGENTS.md) 第 4 节或 WF0 第 7 节。
+开场提示词见 [`AGENTS.md`](AGENTS.md) 第 4 节或 WF0 第 7 节。陌生人冷启动勾选：[`workflows/COLD_START_CHECKLIST.md`](workflows/COLD_START_CHECKLIST.md)。
 
 ## 一句话边界
 
@@ -59,6 +62,8 @@
 完整表、禁区、验收：只维护在 [`workflows/WF0-九步总流程.md`](workflows/WF0-九步总流程.md)。
 
 ## 子工作流（WF1–WF5）
+
+可开跑详表（入检 · 关键步 · 写入 · 验收 · 人闸）：[`workflows/diagrams/SUBWF_DETAIL.md`](workflows/diagrams/SUBWF_DETAIL.md)。全量图引导视图「只看子 WF」见 [`workflows/diagrams/nine-steps-tools-wf.html`](workflows/diagrams/nine-steps-tools-wf.html)。
 
 <a id="sub-wf"></a>
 
@@ -121,7 +126,8 @@ WF2 主张 + WF3 系统（可选 WF1 润色）合成投稿包 → `wf5_submissio
 
 ## 可选附件（非主路径）
 
-需要浏览器对话台时见 [`optional/agent-ui/`](optional/agent-ui/)；需要本地 PaperQA 时见 [`optional/paperqa2-probe/`](optional/paperqa2-probe/) 与 [`SETUP.md`](SETUP.md)。  
+需要浏览器对话台时见 [`optional/agent-ui/`](optional/agent-ui/)；需要本地 PaperQA 时见 [`optional/paperqa2-probe/`](optional/paperqa2-probe/) 与 [`SETUP.md`](SETUP.md)；短提示词入口见 [`optional/prompts/`](optional/prompts/)（非主路径）。  
+纪律增量索引（多源验引 / 闸门 / 跟写≠证据 / 冷启动清单 / optional prompts 等）见 [`workflows/README.md`](workflows/README.md#discipline-index)；入口仍以 WF0 为准。  
 主路径始终是：**BYO Agent + `workflows/` + `templates/` → `paper_project/`**。
 
 密钥：复制 `.env.example` → `.env`（已被 gitignore）。**勿提交 `.env`。**

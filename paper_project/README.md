@@ -32,3 +32,11 @@ cp ../templates/experiment_log.md  experiments/logs/
 | 仓根 `outputs/`、`合并稿_*.md`、水印相关 md | **示范**，默认只读 |
 
 LaTeX 可参考 [`../overleaf_infosample/`](../overleaf_infosample/)，复制到 `latex/` 后替换正文与 `refs.bib`。
+
+## 当前课题状态（2026-12-08）
+
+**全流程草稿 + `[模拟]` 数；待实测替换 + 人终审。不可投。**
+
+- 正文：`outputs/wf3_systems/manuscript.md`  
+- 合并稿：`outputs/wf5_submission/`  
+- 模拟数：`experiments/logs/experiment_log.md`
