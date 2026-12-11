@@ -1,0 +1,4 @@
+condition,keep_rate_pct,fluency_likert,trace_success_pct
+无保护整篇改写,62,3.9,83
+改写+规则写回,94,3.6,83
+分段硬保护,98,3.2,75

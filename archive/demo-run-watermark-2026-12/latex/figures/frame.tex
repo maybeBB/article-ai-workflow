@@ -1,0 +1,54 @@
+% Standalone figure: InfoSample 36-bit frame
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{ctex}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usetikzlibrary{arrows.meta,calc,positioning}
+
+\begin{document}
+\begin{tikzpicture}[
+  font=\small\sffamily,
+  >=Latex,
+  bitbox/.style={
+    draw=#1!65!black, fill=#1!12, minimum height=1.15cm,
+    align=center, inner sep=2pt, font=\footnotesize\sffamily
+  }
+]
+  \def\H{1.15cm}
+  % widths proportional to bit lengths: 4 : 16 : 16  (total 36)
+  \def\Wv{1.6cm}
+  \def\Wi{4.8cm}
+  \def\Wh{4.8cm}
+
+  \node[bitbox=blue, minimum width=\Wv, minimum height=\H] (ver)
+    {\textbf{ver}\\4\,bit};
+  \node[bitbox=teal, minimum width=\Wi, minimum height=\H, anchor=west] (id)
+    at (ver.east) {\textbf{id}\\16\,bit};
+  \node[bitbox=orange, minimum width=\Wh, minimum height=\H, anchor=west] (hmac)
+    at (id.east) {\textbf{HMAC$_{16}$}\\16\,bit};
+
+  % braces / bit rulers
+  \draw[thick] ([yshift=3pt]ver.north west) -- ([yshift=3pt]hmac.north east);
+  \foreach \x/\lab in {0/0, 1.6/4, 6.4/20, 11.2/36} {
+    \draw[thick] (\x, 0.575+0.03) -- ++(0,0.18);
+    \node[font=\scriptsize\sffamily, above=1pt] at (\x, 0.575+0.18) {\lab};
+  }
+  \node[font=\footnotesize\sffamily, above=18pt] at (5.6, 0.575)
+    {单帧 $\mathrm{frame}=\mathrm{ver}\,\|\,\mathrm{id}\,\|\,\mathrm{HMAC}_{16}$（共 36\,bit）};
+
+  % annotations
+  \node[font=\footnotesize\sffamily, align=center, below=10pt of ver]
+    (a1) {载荷版本\\当前 $=1$};
+  \node[font=\footnotesize\sffamily, align=center, below=10pt of id]
+    (a2) {业务短 ID\\$0\ldots 65535$};
+  \node[font=\footnotesize\sffamily, align=center, below=10pt of hmac]
+    (a3) {HMAC-SHA256\\截断 16\,bit};
+
+  \draw[->, gray!55!black] (ver) -- (a1);
+  \draw[->, gray!55!black] (id) -- (a2);
+  \draw[->, gray!55!black] (hmac) -- (a3);
+
+  \node[font=\footnotesize\sffamily, gray!45!black, align=center, below=1.55cm of id]
+    {长文本中帧循环重复；解码端对齐后可按位多数票，再验证 HMAC};
+\end{tikzpicture}
+\end{document}

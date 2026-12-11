@@ -28,5 +28,7 @@
 ## 不要做的事
 
 - 不要把试跑数字写进 WF 当「标准结果」。  
-- 不要提交 `.env`、密钥、`config.local.json`、`.venv`。  
+- 不要提交 `.env`、密钥、`config.local.json`、`.venv`、`local/`、`.tools/`。  
 - 不要另起一套与 `workflows/` 冲突的 Agent/UI 流程文档。
+
+对外分享前见 [`SHARING.md`](SHARING.md)：槽位保持模板态；示范试跑只进 `archive/`。

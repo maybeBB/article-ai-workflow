@@ -42,6 +42,15 @@ tmp/
 # archify 生成缓存（稳定流程图在 workflows/diagrams/）
 .archify/
 
+# 本机工具与私有物料（分享前勿打包）
+.tools/
+.venv-docx/
+**/.venv-docx/
+local/
+
+# 课题槽位内个人工程软链（路径因人而异）
+paper_project/docs/engineering_repo
+
 # PaperQA / LLM 本地索引与缓存（可重建）
 **/.paperqa/
 **/.litellm_cache/

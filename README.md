@@ -110,8 +110,15 @@ WF2 主张 + WF3 系统（可选 WF1 润色）合成投稿包 → `wf5_submissio
 | `AI论文工具总汇总.html` | 人用可视化导航（链回 WF） |
 | `overleaf_infosample/` | LaTeX 结构样例（非课题事实） |
 | `optional/` | 可选执行器 / RAG 探针（**非主路径**） |
-| `archive/` | 旧页与示范稿（**不维护**） |
+| `archive/` | 旧页与示范稿（**不维护**）；含一次试跑快照供观摩 |
 | `outputs/` | 空占位；试跑勿当协议 |
+| `SHARING.md` | **分享给他人前**的自检与接收方说明 |
+| `local/` | 本机私有（gitignore；学校 Word 等勿提交） |
+
+## 分享给他人
+
+见 [`SHARING.md`](SHARING.md)：推送前清空槽位私稿、勿带 `.env` / `local/` / `.tools/`；接收方按「最短复用」填 `paper_project/` 即可。  
+观摩完整试跑效果（含模拟 PDF）：[`archive/demo-run-watermark-2026-12/`](archive/demo-run-watermark-2026-12/)——**不可当作新课题事实**。
 
 ## 如何优化本项目
 
@@ -134,5 +141,5 @@ WF2 主张 + WF3 系统（可选 WF1 润色）合成投稿包 → `wf5_submissio
 
 ## 安全
 
-- `.env` / 密钥 / `config.local.json` / `.venv` / `.archify` 已忽略  
-- 公开推送前确认工作区没有真实 Key、大体积 venv、个人试跑数据
+- `.env` / 密钥 / `config.local.json` / `.venv` / `.archify` / `.tools/` / `local/` 已忽略  
+- 公开推送前确认工作区没有真实 Key、大体积 venv、学校私有 Word、个人试跑数据（步骤见 [`SHARING.md`](SHARING.md)）

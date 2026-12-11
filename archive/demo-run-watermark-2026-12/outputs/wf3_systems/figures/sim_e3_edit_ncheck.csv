@@ -1,0 +1,4 @@
+condition,N_check_mean,N_check_sem,confidence_mean,confidence_sem
+原件(E2基线),8.7,0.35,0.93,0.01
+删句后,4.2,0.40,0.46,0.04
+同义替换后,3.1,0.38,0.35,0.05

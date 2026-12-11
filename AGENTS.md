@@ -22,7 +22,7 @@ cp templates/literature_lock.md paper_project/literature/
 cp templates/experiment_log.md  paper_project/experiments/logs/
 ```
 
-产出写到 `paper_project/outputs/`。仓根 `outputs/`、`archive/`、示范稿**不是**新课题事实源。
+产出写到 `paper_project/outputs/`。仓根 `outputs/`、`archive/`（含 `demo-run-*` 试跑快照）、示范稿**不是**新课题事实源。分享约定见 [`SHARING.md`](SHARING.md)。
 
 ## 2. 九步 ↔ 子 WF（摘要，细节见 WF0）
 
