@@ -242,7 +242,7 @@
 <header>
   <p class="brand">计算机专业 · CS / 工科计算机</p>
   <h1>九步写论文 · AI 工具与工作流</h1>
-  <p>专为计算机 / 工科算法 / 智能体课题：按真实写稿顺序（搜集→精读→定主张→写稿→图表→排版→验引→投稿），每一步挂<strong>工具用途</strong>与<strong>可执行工作流</strong>（WF1–WF5 + CS 发现写稿纪律）。打开本页即可跟着做，不必先跳 Markdown。</p>
+  <p>面向计算机 / 工科算法 / 智能体课题。按写稿顺序（搜集→精读→定主张→写稿→图表→排版→验引→投稿）列出每一步的<strong>工具用途</strong>和<strong>可执行工作流</strong>（WF1–WF5 + CS 发现写稿纪律）。可先照本页做；细节与闸门以 <code>workflows/</code> 里的 Markdown 为准。</p>
   <div class="stack-line">
     <b>日常最小栈：</b>
     <code>arXiv + OpenAlex → Zotero → NotebookLM → Cursor → Overleaf</code>
@@ -250,7 +250,7 @@
   </div>
   <a class="flow-entry" href="workflows/WF0-九步总流程.md">
     打开总工作流 WF0
-    <span>workflow-first 主入口</span>
+    <span>Markdown 主入口</span>
   </a>
   <a class="flow-entry" href="workflows/diagrams/nine-steps-cs-paper.html" style="margin-left:10px;background:#e2e8f0;color:#0f172a;box-shadow:none;">
     九步流程图
@@ -301,11 +301,11 @@
     <a href="workflows/README.md">workflows 目录</a>。HTML 仅导航；优化请改 workflows/。</div>
 
     <span class="sec-label">BYO Agent · 复用本仓库</span>
-    <h2>如何复用本仓库（换智能体即可）</h2>
-    <p class="sub">他人用自己的 Cursor / Claude Code / 其它 Agent 打开本仓，按同一协议写<strong>自己的</strong>论文。协议可复用；实验数据与引用蕴含不能外包给模型。</p>
+    <h2>如何复用本仓库</h2>
+    <p class="sub">用自己的 Cursor / Claude Code / 其它 Agent 打开本仓，按同一协议写<strong>自己的</strong>论文即可。协议可复用；实验数据与引用蕴含不能交给模型代劳。</p>
     <div class="info">
-      <b>结论：</b>可行。Agent 覆盖大纲 / 清单内正文草稿 / 排版辅助 / 存在性抽检协助；
-      <b>人</b>负责主张批准、实测数字、蕴含验引与投稿终审。入口说明书：
+      Agent 可协助大纲、清单内正文草稿、排版辅助、存在性抽检；
+      <b>人</b>负责主张批准、实测数字、蕴含验引与投稿终审。入口：
       <a href="README.md">README.md</a>（人）·
       <a href="AGENTS.md">AGENTS.md</a>（任意智能体）·
       课题槽位 <a href="paper_project/README.md">paper_project/</a> ·
@@ -321,14 +321,14 @@
         <li>投稿前：OpenAlex 存在性 + <strong>人工蕴含</strong>；可选 Key 见 <a href="SETUP.md">SETUP.md</a> / <code>.env.example</code>。</li>
       </ul>
     </div>
-    <div class="note">不要夸大：替换智能体 ≠ 自动生成可投稿终稿；禁止编造实验数字与假文献。详情见 README「Agent 能覆盖到哪一步」。</div>
+    <div class="note">换智能体不会自动产出可投稿终稿。禁止编造实验数字与假文献。边界见 README「Agent 能覆盖到哪一步」。</div>
   </section>
 
   <section id="stack">
     <h2>最小栈（计算机专业先记住这条链）</h2>
-    <p class="sub">面向 CS / 工科会稿。工具越少越好用；医学式 PRISMA 全家桶、空库「一键带参考文献成稿」默认不进栈。</p>
+    <p class="sub">面向 CS / 工科会稿。默认只保留这条短链；医学式 PRISMA 全家桶、空库「一键带参考文献成稿」不进栈。</p>
     <div class="info">
-      <b>成品向结论：</b>WF5（合并投稿）为定稿首选；单流程里 WF2 最像会稿骨架，WF3 最像系统文，WF1 最好讲。PaperQA2 已装通，有 API Key 后可与 NotebookLM 并列或交叉验证——本页不编造未测分数。
+      <b>怎么选：</b>定稿优先 WF5（合并投稿）。单流程时：会稿骨架用 WF2，系统文用 WF3，综述叙事用 WF1。PaperQA2 已装通，有 API Key 后可与 NotebookLM 并列或交叉验证。本页不写未测分数。
     </div>
     <div class="wrap">
       <table>
@@ -383,7 +383,7 @@
           <a href="workflows/WF2_主张可核会稿.md">WF2 定主张与大纲</a>
           <span class="map">九步 3 · 验引见 8 · <a href="#wf2">展开</a></span>
         </h3>
-        <p><span class="k">解决：</span>会议短文/严 related work——每条论断可回溯 DOI 或标 <code>[工程]</code>。</p>
+        <p><span class="k">解决：</span>会议短文 / 严 related work：每条论断可回溯 DOI，或标 <code>[工程]</code>。</p>
         <p><span class="k">输入：</span>文献锁表 + 人批准主张清单 → <span class="k">产出：</span><code>paper_project/outputs/wf2_claim_checked/</code></p>
         <p><span class="k">验收：</span>正文不越清单；存在性通过；关键句已人工蕴含。</p>
       </article>
@@ -498,7 +498,7 @@
 
   <section id="workflows">
     <h2>五套 CS 工作流（WF1–WF5）</h2>
-    <p class="sub">面板默认折叠。展开后按「场景 → 前置输入 → 分步操作 → 产出 → 验收」照着做；九步里只留摘要，完整步骤以本专区为准。源 Markdown 仅作归档链接。</p>
+    <p class="sub">面板默认折叠。展开后按「场景 → 前置输入 → 分步操作 → 产出 → 验收」执行；九步区只留摘要，完整步骤以本专区为准。源 Markdown 作对照链接。</p>
     <div class="wrap" style="margin-bottom:16px;">
       <table>
         <thead>
@@ -558,7 +558,7 @@
             <div class="step-body">
               <ol>
                 <li>上传 PDF + 自己的阅读笔记到 NotebookLM（或写入本地笔记库）。</li>
-                <li>向库提问：主贡献、评测协议、失败模式、与你课题的差距——要求答案指出材料出处。</li>
+                <li>向库提问：主贡献、评测协议、失败模式、与你课题的差距；要求答案指出材料出处。</li>
                 <li>把可靠要点整理成「库内证据笔记」（带出处页码/段落）。</li>
               </ol>
               <div class="wf-prompt">NotebookLM / 库内提问摘要：
@@ -598,7 +598,7 @@
           </ul>
         </div>
         <div class="map"><b>对应九步：</b>主挂 <a href="#s4">步 4 写正文</a>（综述叙事）；定稿润色见 <a href="#s9">步 9</a>。<a href="#s4">九步摘要</a> · 完整以本卡为准。</div>
-        <div class="ban"><b>禁区：</b>禁止无库聊天编文献；禁止对未精读预印本展开方法/数字；假 DOI 被抓出即删，不「先留着再说」。</div>
+        <div class="ban"><b>禁区：</b>禁止无库聊天编文献；禁止对未精读预印本展开方法/数字；假 DOI 一经确认即删。</div>
         <p class="src">完整源：<a href="workflows/WF1_文献综述轻量库内.md">workflows/WF1_文献综述轻量库内.md</a></p>
       </div>
     </details>
@@ -612,13 +612,13 @@
           <ul>
             <li><strong>会议短文 / 期刊</strong>对 related work 要求严：每条关键论断可回溯到 DOI/arXiv，或标明 <code>[工程]</code>。</li>
             <li>定主张、落大纲、写 Abstract / 贡献句 / Related Work 骨架时（九步步 3）。</li>
-            <li>「带引用的流畅段落」仍可能错引——本流程用主张清单把可写边界锁死。</li>
+            <li>「带引用的流畅段落」仍可能错引；本流程用主张清单锁死可写边界。</li>
           </ul>
         </div>
         <div class="wf-sec">
           <h4>前置输入（准备什么）</h4>
           <ul>
-            <li>已筛选的种子文献表（题名、年、DOI/arXiv id）——最好先经 <a href="#s1">步 1</a>。</li>
+            <li>已筛选的种子文献表（题名、年、DOI/arXiv id）；最好先经 <a href="#s1">步 1</a>。</li>
             <li>空的主张清单模板：C1…Cn，每条预留来源类型栏。</li>
             <li>工程能力边界说明（哪些是已实现、只能标 <code>[工程]</code>）。</li>
             <li>产出目录建议：<code>outputs/wf2_claim_checked/</code>。</li>
@@ -704,7 +704,7 @@ C4 [待核] 删 50% token 后 ID 恢复率 ≥ x%  ← 未测，勿写进结果<
           <h4>适用场景 / 何时用</h4>
           <ul>
             <li><strong>系统 / 算法实现论文、毕设实验章</strong>：架构、算法、评测协议必须与仓库实现对齐。</li>
-            <li>CS 系统文价值在「可部署、可测、边界诚实」，不是文采。</li>
+            <li>CS 系统文看重可部署、可测、边界诚实；文采次要。</li>
             <li>需要 Markdown 同步稿 + Overleaf 投稿源时（九步步 4 + 步 7）。</li>
           </ul>
         </div>
@@ -724,7 +724,7 @@ C4 [待核] 删 50% token 后 ID 恢复率 ≥ x%  ← 未测，勿写进结果<
             <div class="step-body">
               <ol>
                 <li>列出 E1…En：条件（数据/攻击/配置）、指标、预期记录方式。</li>
-                <li>结果列统一写 <code>[待实测]</code>——禁止事后用模型填数。</li>
+                <li>结果列统一写 <code>[待实测]</code>；禁止事后用模型填数。</li>
               </ol>
               <div class="wf-prompt">实验计划表头：
 | ID | Condition | Metric | Result |
@@ -874,8 +874,8 @@ C4 [待核] 删 50% token 后 ID 恢复率 ≥ x%  ← 未测，勿写进结果<
         <div class="wf-sec">
           <h4>适用场景 / 何时用</h4>
           <ul>
-            <li>把「可核主张 + 工程系统 + 可读叙事」合成<strong>接近投稿</strong>的中英合并稿。</li>
-            <li>定稿首选；缺哪块补哪块（WF2 锁引 / WF3 系统 / WF1 润色），勿同时堆一堆写作订阅。</li>
+            <li>把可核主张、系统章与可读叙事合成中英合并稿，目标是接近可投稿状态。</li>
+            <li>定稿优先走本流程；缺哪块补哪块（WF2 锁引 / WF3 系统 / WF1 润色），不要同时堆一堆写作订阅。</li>
             <li>对应九步步 9：合并 → 排版 → 再验引。</li>
           </ul>
         </div>
@@ -1004,7 +1004,7 @@ C4 [待核] 删 50% token 后 ID 恢复率 ≥ x%  ← 未测，勿写进结果<
         <div class="n">02</div>
         <div>
           <h3>精读 · 跨篇证据综合</h3>
-          <p>只对你已入库的 PDF 做有据问答：方法差异、评测协议、失败模式。每条关键结论能点回原文段落——这一步产「证据笔记」，不直接成稿。</p>
+          <p>只对已入库的 PDF 做有据问答：方法差异、评测协议、失败模式。每条关键结论要能点回原文段落。产出是「证据笔记」，不是成稿。</p>
           <div class="tool-map">
             <div class="tm-block primary">
               <div class="tm-label">主推 AI</div>
@@ -1099,7 +1099,7 @@ C4 [待核] 删 50% token 后 ID 恢复率 ≥ x%  ← 未测，勿写进结果<
         <div class="n">04</div>
         <div>
           <h3>写正文各章</h3>
-          <p>按已批准的主张清单与实验计划写章节；与代码/笔记同屏。纪律比文采重要：未批准的数字与对比句不进正文。</p>
+          <p>按已批准的主张清单与实验计划写章节，并与代码/笔记同屏。未批准的数字与对比句不进正文。</p>
           <div class="tool-map">
             <div class="tm-block primary">
               <div class="tm-label">主推 AI</div>
@@ -1127,7 +1127,7 @@ C4 [待核] 删 50% token 后 ID 恢复率 ≥ x%  ← 未测，勿写进结果<
             <div class="body">
               <p><b>系统 / 毕设（WF3）：</b></p>
               <ol>
-                <li>先列实验计划 E1…En，结果位统一 <code>[待实测]</code>——禁止模型填数。</li>
+                <li>先列实验计划 E1…En，结果位统一 <code>[待实测]</code>；禁止模型填数。</li>
                 <li>对照仓库 docs，只写已实现能力；未实现勿写成已上线。</li>
                 <li>Cursor 按「需求→架构→算法→实现→评测协议→结论」成章；主张末标注代码/文档路径。</li>
                 <li>Markdown 同步 + Overleaf（XeLaTeX）；每条系统主张对工程抽检。</li>
@@ -1152,7 +1152,7 @@ C4 [待核] 删 50% token 后 ID 恢复率 ≥ x%  ← 未测，勿写进结果<
         <div class="n">05</div>
         <div>
           <h3>做示意图 · 实测图</h3>
-          <p>示意与实测分工：架构/流程用 TikZ；曲线/柱状等结果图必须来自实测数据。本步几乎不靠 AI「发明图」，最多协助改图样式。</p>
+          <p>示意与实测分开：架构/流程用 TikZ；曲线/柱状等结果图必须来自实测数据。本步不靠 AI 发明图，最多协助改样式。</p>
           <div class="tool-map">
             <div class="tm-block human">
               <div class="tm-label">主推 · 非 AI</div>
@@ -1193,7 +1193,7 @@ C4 [待核] 删 50% token 后 ID 恢复率 ≥ x%  ← 未测，勿写进结果<
         <div class="n">06</div>
         <div>
           <h3>表格 · 实验表述</h3>
-          <p>表中数字必须来自实验日志或原文 Table。说不出配置 / 种子 / 切分的结果视为不可信。AI 只帮你把已有数字写清楚，不事后编基线。</p>
+          <p>表中数字必须来自实验日志或原文 Table。说不清配置 / 种子 / 切分的结果不可信。AI 只帮整理已有数字的表述，不事后编基线。</p>
           <div class="tool-map">
             <div class="tm-block human">
               <div class="tm-label">主推 · 非 AI</div>
@@ -1326,7 +1326,7 @@ C4 [待核] 删 50% token 后 ID 恢复率 ≥ x%  ← 未测，勿写进结果<
         <div class="n">09</div>
         <div>
           <h3>修订 · 合并 · 投稿</h3>
-          <p>定稿不是再堆写作产品，而是把对的约束叠在一起：锁引用、嵌系统章、润色引言 → 排版 → 再跑一遍步 8。</p>
+          <p>定稿是把已核对的部分叠起来：锁引用、嵌系统章、润色引言 → 排版 → 再跑一遍步 8。缺哪块补哪块，不必再开一堆写作订阅。</p>
           <div class="tool-map">
             <div class="tm-block primary">
               <div class="tm-label">主推 AI 工作流</div>
@@ -1373,7 +1373,7 @@ C4 [待核] 删 50% token 后 ID 恢复率 ≥ x%  ← 未测，勿写进结果<
     </div>
 
     <div class="note">
-      <b>硬约束：</b>禁止空库编文献；禁止编实测表；假引用靠 OpenAlex，错引用靠人。黄块环节（Zotero / TikZ / OriginLab / 实验日志 / 人工蕴含）不是「缺 AI」，而是这一步本来就不该交给模型瞎编。本页不填写未实测的对比分数——要比请按评测手册自己跑。
+      <b>硬约束：</b>禁止空库编文献；禁止编实测表；假引用靠 OpenAlex，错引用靠人。黄块环节（Zotero / TikZ / OriginLab / 实验日志 / 人工蕴含）由人或非 AI 工具完成，不要交给模型编造。本页不填未实测的对比分数；要比请按评测手册自行实测。
     </div>
   </section>
 
@@ -1469,7 +1469,7 @@ C4 [待核] 删 50% token 后 ID 恢复率 ≥ x%  ← 未测，勿写进结果<
 
   <section id="links">
     <h2>相关页面（CS 主路径）</h2>
-    <p class="sub">本页是计算机专业正式入口；下列为专题附录。旧「全学科 / 学科选 Skill」页已降级为归档，不再挂主路径。</p>
+    <p class="sub">本页是计算机专业主入口；下列为专题附录。旧「全学科 / 学科选 Skill」页已放进归档，不再挂主路径。</p>
     <div class="links">
       <a href="workflows/diagrams/nine-steps-cs-paper.html">★ 九步流程图（可探索 HTML）</a>
       <a href="#nine">★ 九步总表（本页）</a>
